@@ -1,0 +1,118 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --background: #f7f4ef;
+  --surface: #ffffff;
+  --foreground: #171717;
+  --muted: #f0ece5;
+  --muted-foreground: #6e6a64;
+  --border: #e7e1d8;
+  --input: #ded7cd;
+  --ring: #8c6a36;
+  --champagne: #c9a86a;
+  --champagne-foreground: #2b2622;
+  --champagne-soft: #f1e7d4;
+  --dark: #2b2622;
+  --dark-foreground: #fffdf8;
+  --destructive: #b42318;
+  --destructive-foreground: #ffffff;
+  --success: #237a57;
+  --success-soft: #e2f1ea;
+  --admin-background: #f5f3ef;
+
+  /* Radios contenidos: una joyería se lee mejor con formas precisas que con píldoras. */
+  --shape-control: 0.125rem;
+  --shape-card: 0.25rem;
+  --shape-media: 0.125rem;
+  --shape-panel: 0.25rem;
+
+  --elevation-soft: 0 2px 8px rgb(43 38 34 / 0.06);
+  --elevation-card:
+    0 2px 4px rgb(43 38 34 / 0.04),
+    0 12px 32px rgb(43 38 34 / 0.07);
+  --elevation-lifted: 0 18px 48px rgb(43 38 34 / 0.12);
+
+  --container-max: 80rem;
+  --section-space: clamp(4rem, 8vw, 6rem);
+  --page-gutter: clamp(1rem, 3vw, 2rem);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-champagne: var(--champagne);
+  --color-champagne-foreground: var(--champagne-foreground);
+  --color-champagne-soft: var(--champagne-soft);
+  --color-dark: var(--dark);
+  --color-dark-foreground: var(--dark-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-admin-background: var(--admin-background);
+
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-cormorant);
+
+  --radius-control: var(--shape-control);
+  --radius-card: var(--shape-card);
+  --radius-media: var(--shape-media);
+  --radius-panel: var(--shape-panel);
+
+  --shadow-soft: var(--elevation-soft);
+  --shadow-card: var(--elevation-card);
+  --shadow-lifted: var(--elevation-lifted);
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--background);
+}
+
+body {
+  min-width: 320px;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.6;
+  text-rendering: optimizeLegibility;
+}
+
+button,
+a,
+input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: var(--champagne-soft);
+  color: var(--dark);
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

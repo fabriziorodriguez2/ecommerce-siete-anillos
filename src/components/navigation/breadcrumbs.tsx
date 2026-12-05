@@ -1,0 +1,40 @@
+import Link from "next/link";
+
+type BreadcrumbItem = {
+  label: string;
+  href?: string;
+};
+
+type BreadcrumbsProps = {
+  items: BreadcrumbItem[];
+};
+
+function Breadcrumbs({ items }: BreadcrumbsProps) {
+  return (
+    <nav aria-label="Migas de pan">
+      <ol className="flex min-h-11 flex-wrap items-center gap-1 text-sm text-muted-foreground">
+        {items.map((item, index) => {
+          const current = index === items.length - 1;
+
+          return (
+            <li key={`${item.label}-${index}`} className="flex items-center gap-1">
+              {index > 0 ? <span aria-hidden="true">/</span> : null}
+              {item.href && !current ? (
+                <Link className="inline-flex min-h-11 items-center px-1 hover:underline" href={item.href}>
+                  {item.label}
+                </Link>
+              ) : (
+                <span className="px-1 py-2 text-foreground" aria-current={current ? "page" : undefined}>
+                  {item.label}
+                </span>
+              )}
+            </li>
+          );
+        })}
+      </ol>
+    </nav>
+  );
+}
+
+export { Breadcrumbs };
+export type { BreadcrumbItem };

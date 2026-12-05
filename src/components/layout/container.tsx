@@ -1,0 +1,18 @@
+import * as React from "react";
+
+import { cn } from "@/lib/utils";
+
+function Container({ className, ...props }: React.ComponentProps<"div">) {
+  return (
+    <div
+      className={cn("mx-auto w-full max-w-[var(--container-max)] px-[var(--page-gutter)]", className)}
+      {...props}
+    />
+  );
+}
+
+function Section({ className, ...props }: React.ComponentProps<"section">) {
+  return <section className={cn("py-[var(--section-space)]", className)} {...props} />;
+}
+
+export { Container, Section };

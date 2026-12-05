@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum ProductStatus {
+  DRAFT
+  ACTIVE
+  ARCHIVED
+
+  @@map("product_status")
+}
+
+enum ProductMaterial {
+  SILVER_925
+  SILVER_950
+  SILVER_GOLD
+  STONES
+
+  @@map("product_material")
+}
+
+enum OrderStatus {
+  AWAITING_CONTACT
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+
+  @@map("order_status")
+}
+
+enum InventoryMovementType {
+  OPENING_BALANCE
+  MANUAL_ADJUSTMENT
+  ORDER_CONFIRMATION
+  ORDER_CANCELLATION
+
+  @@map("inventory_movement_type")
+}
+
+model User {
+  id                String   @id @default(uuid()) @db.Uuid
+  email             String   @unique @db.VarChar(320)
+  name              String   @db.VarChar(120)
+  passwordHash      String   @map("password_hash")
+  isActive          Boolean  @default(true) @map("is_active")
+  passwordChangedAt DateTime @default(now()) @map("password_changed_at") @db.Timestamptz(6)
+  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  inventoryMovements InventoryMovement[]
+  orderStatusHistory OrderStatusHistory[]
+  settingsUpdates    StoreSettings[]
+
+  @@map("admin_users")
+}
+
+model AuthThrottle {
+  keyHash         String    @id @map("key_hash") @db.VarChar(64)
+  windowStartedAt DateTime  @map("window_started_at") @db.Timestamptz(6)
+  attemptCount    Int       @default(0) @map("attempt_count")
+  blockedUntil    DateTime? @map("blocked_until") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([updatedAt])
+  @@map("auth_throttles")
+}
+
+model PublicThrottle {
+  keyHash         String    @id @map("key_hash") @db.VarChar(64)
+  windowStartedAt DateTime  @map("window_started_at") @db.Timestamptz(6)
+  attemptCount    Int       @default(0) @map("attempt_count")
+  blockedUntil    DateTime? @map("blocked_until") @db.Timestamptz(6)
+  updatedAt       DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  @@index([updatedAt])
+  @@map("public_throttles")
+}
+
+model Category {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  slug        String   @unique @db.VarChar(120)
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  products Product[]
+
+  @@index([isActive, sortOrder])
+  @@map("categories")
+}
+
+model Product {
+  id          String          @id @default(uuid()) @db.Uuid
+  categoryId  String          @map("category_id") @db.Uuid
+  sku         String          @unique @db.VarChar(64)
+  name        String          @db.VarChar(160)
+  slug        String          @unique @db.VarChar(180)
+  description String
+  material    ProductMaterial @default(SILVER_925)
+  priceMinor  BigInt          @map("price_minor") @db.BigInt
+  currency    String          @default("UYU") @db.Char(3)
+  stockOnHand Int             @default(0) @map("stock_on_hand")
+  status      ProductStatus   @default(DRAFT)
+  isFeatured  Boolean         @default(false) @map("is_featured")
+  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  category           Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images             ProductImage[]
+  orderItems         OrderItem[]
+  inventoryMovements InventoryMovement[]
+
+  @@index([status, categoryId, createdAt(sort: Desc)])
+  @@index([isFeatured, status])
+  @@index([material, status])
+  @@map("products")
+}
+
+model ProductImage {
+  id                 String   @id @default(uuid()) @db.Uuid
+  productId          String   @map("product_id") @db.Uuid
+  cloudinaryPublicId String   @unique @map("cloudinary_public_id") @db.VarChar(255)
+  secureUrl          String   @map("secure_url")
+  altText            String   @map("alt_text") @db.VarChar(240)
+  width              Int
+  height             Int
+  format             String   @db.VarChar(20)
+  sortOrder          Int      @default(0) @map("sort_order")
+  createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, sortOrder])
+  @@index([productId])
+  @@map("product_images")
+}
+
+model Order {
+  id                    String      @id @default(uuid()) @db.Uuid
+  publicNumber          String      @unique @map("public_number") @db.VarChar(24)
+  customerName          String?     @map("customer_name") @db.VarChar(100)
+  customerPhone         String?     @map("customer_phone") @db.VarChar(20)
+  requestKeyHash        String?     @unique @map("request_key_hash") @db.Char(64)
+  requestFingerprint    String?     @map("request_fingerprint") @db.Char(64)
+  status                OrderStatus @default(AWAITING_CONTACT)
+  currency              String      @default("UYU") @db.Char(3)
+  subtotalMinor         BigInt      @map("subtotal_minor") @db.BigInt
+  whatsappPhoneSnapshot String      @map("whatsapp_phone_snapshot") @db.VarChar(20)
+  whatsappIntroSnapshot String?     @map("whatsapp_intro_snapshot") @db.VarChar(500)
+  confirmedAt           DateTime?   @map("confirmed_at") @db.Timestamptz(6)
+  completedAt           DateTime?   @map("completed_at") @db.Timestamptz(6)
+  cancelledAt           DateTime?   @map("cancelled_at") @db.Timestamptz(6)
+  createdAt             DateTime    @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt             DateTime    @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  items              OrderItem[]
+  inventoryMovements InventoryMovement[]
+  statusHistory      OrderStatusHistory[]
+
+  @@index([status, createdAt(sort: Desc)])
+  @@index([customerPhone, createdAt(sort: Desc)])
+  @@map("orders")
+}
+
+model OrderItem {
+  id             String @id @default(uuid()) @db.Uuid
+  orderId        String @map("order_id") @db.Uuid
+  productId      String @map("product_id") @db.Uuid
+  skuSnapshot    String @map("sku_snapshot") @db.VarChar(64)
+  nameSnapshot   String @map("name_snapshot") @db.VarChar(160)
+  unitPriceMinor BigInt @map("unit_price_minor") @db.BigInt
+  quantity       Int
+  lineTotalMinor BigInt @map("line_total_minor") @db.BigInt
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([orderId, productId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model InventoryMovement {
+  id             String                @id @default(uuid()) @db.Uuid
+  productId      String                @map("product_id") @db.Uuid
+  orderId        String?               @map("order_id") @db.Uuid
+  userId         String?               @map("admin_user_id") @db.Uuid
+  type           InventoryMovementType
+  quantityDelta  Int                   @map("quantity_delta")
+  balanceAfter   Int                   @map("balance_after")
+  reason         String?               @db.VarChar(500)
+  idempotencyKey String                @unique @map("idempotency_key") @db.VarChar(200)
+  createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  order   Order?  @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  user    User?   @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([productId, createdAt(sort: Desc)])
+  @@index([orderId, type])
+  @@map("inventory_movements")
+}
+
+model OrderStatusHistory {
+  id         String       @id @default(uuid()) @db.Uuid
+  orderId    String       @map("order_id") @db.Uuid
+  fromStatus OrderStatus? @map("from_status")
+  toStatus   OrderStatus  @map("to_status")
+  userId     String?      @map("admin_user_id") @db.Uuid
+  reason     String?      @db.VarChar(500)
+  createdAt  DateTime     @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  user  User? @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@index([orderId, createdAt])
+  @@map("order_status_history")
+}
+
+model StoreSettings {
+  id            Int      @id @default(1) @db.SmallInt
+  whatsappPhone String   @map("whatsapp_phone") @db.VarChar(20)
+  whatsappIntro String   @map("whatsapp_intro") @db.VarChar(500)
+  updatedById   String   @map("updated_by") @db.Uuid
+  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  updatedBy User @relation(fields: [updatedById], references: [id], onDelete: Restrict)
+
+  @@map("store_settings")
+}
