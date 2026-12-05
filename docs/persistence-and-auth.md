@@ -90,3 +90,15 @@ npm run test:integration
 ```
 
 La suite verifica constraints reales, unicidad, stock no negativo, sesión/revocación, confirmación concurrente, rollback multiítem e idempotencia de confirmación/cancelación.
+
+### Pruebas E2E (Playwright)
+
+Corren contra un build de producción (`npm run start` en el puerto 3100, que debe estar libre) y contra la misma base descartable `_test`, nunca la de desarrollo. El `globalSetup` aplica migraciones, crea o actualiza la cuenta QA (`E2E_ADMIN_EMAIL` / `E2E_ADMIN_PASSWORD`, con valores por defecto sólo válidos para esa base), limpia ventanas de throttling y asegura la configuración de WhatsApp. WhatsApp no se abre: la navegación a `wa.me` se intercepta.
+
+```powershell
+$env:TEST_DATABASE_URL="postgresql://USER:PASSWORD@HOST:5432/siete_anillos_test"   # o E2E_DATABASE_URL
+npm run build
+npm run test:e2e
+```
+
+Cubren cabeceras de seguridad y protección del panel; el flujo categoría → producto → stock → catálogo → carrito → solicitud → confirmación → cancelación con verificación de inventario; y el catálogo a 320 px sin desborde ni violaciones axe. Cada corrida agrega datos con sufijo único a la base de pruebas.

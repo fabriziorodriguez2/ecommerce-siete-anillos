@@ -66,7 +66,7 @@ function SiteHeader({
 
       <header className="sticky top-0 z-40 border-b border-border bg-background">
         <Container>
-          <div className="grid min-h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-2 lg:min-h-20">
+          <div className="grid min-h-[4.5rem] grid-cols-[1fr_auto_1fr] items-center gap-1 min-[360px]:gap-2 lg:min-h-20">
             <div className="flex items-center gap-1">
               <Button
                 variant="ghost"

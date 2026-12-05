@@ -21,7 +21,7 @@ function Wordmark({ className, href = "/", withTagline = false, tone = "dark" }:
       )}
       aria-label="Siete Anillos, inicio"
     >
-      <span className="whitespace-nowrap font-display text-[1.125rem] font-semibold uppercase tracking-[0.14em] min-[400px]:text-[1.25rem] sm:text-[1.75rem] sm:tracking-[0.22em]">
+      <span className="whitespace-nowrap font-display text-[1.125rem] font-semibold uppercase tracking-[0.14em] max-[359px]:text-base max-[359px]:tracking-[0.1em] min-[400px]:text-[1.25rem] sm:text-[1.75rem] sm:tracking-[0.22em]">
         Siete Anillos
       </span>
       {withTagline ? (
