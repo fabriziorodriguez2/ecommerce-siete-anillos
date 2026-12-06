@@ -21,6 +21,7 @@ export type ProductStatus = (typeof ProductStatus)[keyof typeof ProductStatus]
 export const ProductMaterial = {
   SILVER_925: 'SILVER_925',
   SILVER_950: 'SILVER_950',
+  GOLD: 'GOLD',
   SILVER_GOLD: 'SILVER_GOLD',
   STONES: 'STONES'
 } as const

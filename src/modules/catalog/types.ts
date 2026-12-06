@@ -1,5 +1,5 @@
-export type Material = "Plata 925" | "Plata 950" | "Plata y oro" | "Piedras";
-export type MaterialCode = "SILVER_925" | "SILVER_950" | "SILVER_GOLD" | "STONES";
+export type Material = "Plata 925" | "Plata 950" | "Oro" | "Plata y oro" | "Piedras";
+export type MaterialCode = "SILVER_925" | "SILVER_950" | "GOLD" | "SILVER_GOLD" | "STONES";
 
 export type ProductImage = {
   src: string;

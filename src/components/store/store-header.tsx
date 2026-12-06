@@ -9,6 +9,7 @@ const navigationItems: NavigationItem[] = [
   { label: "Categorías", href: "/#categorias" },
   { label: "Plata 925", href: "/catalogo?material=SILVER_925" },
   { label: "Plata 950", href: "/catalogo?material=SILVER_950" },
+  { label: "Oro", href: "/catalogo?material=GOLD" },
   { label: "Plata y oro", href: "/catalogo?material=SILVER_GOLD" },
   { label: "Envíos", href: "/envios" },
   { label: "Contacto", href: "/contacto" },

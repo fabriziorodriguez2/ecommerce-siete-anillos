@@ -51,6 +51,8 @@ Los valores son dirección de diseño y deben validarse en prototipo accesible.
 
 El CTA principal es negro con texto marfil. Champagne se reserva para acentos y no comunica por sí solo un estado. Todos los pares deben alcanzar WCAG AA.
 
+**Ajuste 2026-12 — colores del logo.** El dorado y el negro se toman del logo oficial: `champagne` `#B68C50` (dorado medio), `ring` `#96682D` (dorado profundo, foco visible con contraste ≥ 3:1 sobre marfil) y `dark` `#1F1F1F` (negro del fondo del logo). Reemplazan a los valores anteriores en los mismos lugares —subrayados, encabezados del footer, CTA, barra superior y footer— sin sumar usos: no se agregan fondos dorados, degradados ni texto dorado pequeño sobre claro. Champagne sobre `dark` mide ~5,4:1.
+
 ### Tipografía
 
 - **Display:** Cormorant Garamond, peso 500–600, para H1/H2 y momentos de marca.
@@ -77,9 +79,12 @@ Las capturas muestran anillos, cadenas, pulseras, colgantes y piezas con piedras
 - evitar filtros que cambien el color de plata, oro o piedras;
 - carga con recorte/foco controlado en Cloudinary y `alt` descriptivo obligatorio;
 - no mezclar texto incrustado en imágenes de producto;
-- reservar lifestyle para hero/destacados; catálogo prioriza lectura clara de la pieza.
+- reservar lifestyle para hero/destacados; catálogo prioriza lectura clara de la pieza;
+- la tienda trabaja sólo oro y plata: no usar imágenes de piezas que se lean como acero o titanio (bandas anchas satinadas en gris frío) ni mencionar esos metales.
 
 `logo.jpeg` sirve como referencia, no como activo final óptimo: tiene fondo negro integrado, formato raster y espacio circular amplio. Antes del lanzamiento se necesita versión vectorial o PNG transparente autorizada, variantes horizontal/isotipo y reglas de área de protección. No se debe vectorizar automáticamente y asumir fidelidad sin aprobación de la marca.
+
+**Uso actual del logo (2026-12):** favicon (`src/app/icon.png`, `src/app/apple-icon.png`), imagen de Open Graph (`public/images/brand/siete-anillos-og.jpg`) y footer, cuyo fondo `dark` coincide con el negro del logo. En el header claro se mantiene el wordmark tipográfico, porque el logo trae el fondo negro integrado. La versión vectorial o transparente sigue pendiente.
 
 ## 5. Layout público
 
@@ -92,11 +97,13 @@ Header horizontal, marca a la izquierda, catálogo/categorías/envíos al centro
 1. hero editorial con mensaje breve, CTA “Ver joyas” y fotografía real;
 2. categorías como píldoras o tarjetas fotográficas;
 3. productos destacados en grilla/rail accesible;
-4. bloque de valor: plata 925/950, combinaciones y envíos a Uruguay, sólo con textos confirmados;
+4. bloque de valor: plata 925/950, oro, combinaciones y envíos a Uruguay, sólo con textos confirmados;
 5. continuidad por WhatsApp explicada sin prometer compra automática;
 6. footer con contacto y navegación.
 
 ### Catálogo y producto
+
+- Materiales (decisión 2026-12): Plata 925, Plata 950, Oro, Plata y oro y Piedras. La marca trabaja sólo oro y plata; "Piedras" agrupa piezas con piedras.
 
 - Grilla: 2 columnas móvil, 3 tablet, 4 escritorio cuando el ancho lo permita.
 - Filtros en línea/escritorio y sheet/móvil; selección visible y removible.

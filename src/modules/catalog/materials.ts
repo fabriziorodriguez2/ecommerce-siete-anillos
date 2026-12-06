@@ -3,6 +3,7 @@ import type { Material, MaterialCode } from "@/modules/catalog/types";
 const materialLabels: Record<MaterialCode, Material> = {
   SILVER_925: "Plata 925",
   SILVER_950: "Plata 950",
+  GOLD: "Oro",
   SILVER_GOLD: "Plata y oro",
   STONES: "Piedras",
 };

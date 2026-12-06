@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     title: "Siete Anillos — Joyería en Uruguay",
     description: "Catálogo de joyería de Siete Anillos en Montevideo.",
     url: "/",
-    images: [{ url: "/images/editorial/anillos-borde-dorado.webp", width: 222, height: 292, alt: "Dos anillos de Siete Anillos" }],
+    images: [{ url: "/images/brand/siete-anillos-og.jpg", width: 1006, height: 1006, alt: "Logo de Siete Anillos, en cada detalle" }],
   },
 };
 

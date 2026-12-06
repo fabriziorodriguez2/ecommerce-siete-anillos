@@ -25,7 +25,7 @@ const productInputSchema = z.object({
   name: z.string().trim().min(1).max(160),
   slug: slugSchema,
   description: z.string().trim().min(1).max(5000),
-  material: z.enum(["SILVER_925", "SILVER_950", "SILVER_GOLD", "STONES"]),
+  material: z.enum(["SILVER_925", "SILVER_950", "GOLD", "SILVER_GOLD", "STONES"]),
   priceMinor: minorUnitsSchema,
   status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]),
   isFeatured: z.boolean(),

@@ -15,6 +15,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 const materialLinks = [
   { label: "Plata 925", href: "/catalogo?material=SILVER_925" },
   { label: "Plata 950", href: "/catalogo?material=SILVER_950" },
+  { label: "Oro", href: "/catalogo?material=GOLD" },
   { label: "Plata y oro", href: "/catalogo?material=SILVER_GOLD" },
   { label: "Con piedras", href: "/catalogo?material=STONES" },
 ];
@@ -73,21 +74,21 @@ export default async function HomePage() {
 
   return (
     <main>
-      {/* La foto deja aire a la izquierda: en escritorio el texto se apoya sobre ella. */}
+      {/* En escritorio la foto ocupa la mitad derecha para que la cadena no cruce el título. */}
       <section className="relative overflow-hidden bg-champagne-soft" aria-labelledby="home-hero-title">
-        <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] md:absolute md:inset-0 md:aspect-auto">
+        <div className="relative aspect-[4/3] w-full sm:aspect-[16/9] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-1/2">
           <Image
-            src="/images/demo/hero-jewelry.png"
-            alt="Anillos de plata y oro sobre una piedra clara"
+            src="/images/demo/necklace-organic.png"
+            alt="Collar de plata con un disco de oro sobre lino y piedra clara"
             fill
             preload
             fetchPriority="high"
-            sizes="100vw"
-            className="object-cover object-[72%_center] md:object-center"
+            sizes="(min-width: 768px) 50vw, 100vw"
+            className="object-cover object-[center_62%]"
           />
         </div>
         <Container className="relative">
-          <div className="max-w-lg py-10 md:flex md:min-h-[clamp(30rem,70vh,42rem)] md:flex-col md:justify-center md:py-20">
+          <div className="max-w-lg py-10 md:max-w-[46%] md:flex md:min-h-[clamp(30rem,70vh,42rem)] md:flex-col md:justify-center md:py-20">
             <h1
               id="home-hero-title"
               className="text-balance font-display text-[clamp(3rem,6.5vw,5.25rem)] font-medium leading-[0.95] tracking-[-0.02em] text-dark"

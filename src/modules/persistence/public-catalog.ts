@@ -10,7 +10,7 @@ import { materialLabels, type Category, type Product } from "@/modules/catalog";
 const publicCatalogFilterSchema = z.object({
   q: z.string().trim().max(100).optional().default(""),
   category: z.string().trim().max(120).optional(),
-  material: z.array(z.enum(["SILVER_925", "SILVER_950", "SILVER_GOLD", "STONES"])).optional(),
+  material: z.array(z.enum(["SILVER_925", "SILVER_950", "GOLD", "SILVER_GOLD", "STONES"])).optional(),
   price: z.enum(["under-3000", "3000-4000", "over-4000"]).optional(),
   availableOnly: z.boolean().optional().default(false),
   sort: z.enum(["featured", "newest", "price-asc", "price-desc"]).optional().default("featured"),

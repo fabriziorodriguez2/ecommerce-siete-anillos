@@ -9,11 +9,12 @@
   --muted-foreground: #6e6a64;
   --border: #e7e1d8;
   --input: #ded7cd;
-  --ring: #8c6a36;
-  --champagne: #c9a86a;
-  --champagne-foreground: #2b2622;
+  /* Dorado y negro tomados del logo (2026-12). El dorado sigue siendo un acento, no un fondo. */
+  --ring: #96682d;
+  --champagne: #b68c50;
+  --champagne-foreground: #1f1f1f;
   --champagne-soft: #f1e7d4;
-  --dark: #2b2622;
+  --dark: #1f1f1f;
   --dark-foreground: #fffdf8;
   --destructive: #b42318;
   --destructive-foreground: #ffffff;
@@ -27,11 +28,11 @@
   --shape-media: 0.125rem;
   --shape-panel: 0.25rem;
 
-  --elevation-soft: 0 2px 8px rgb(43 38 34 / 0.06);
+  --elevation-soft: 0 2px 8px rgb(31 31 31 / 0.06);
   --elevation-card:
-    0 2px 4px rgb(43 38 34 / 0.04),
-    0 12px 32px rgb(43 38 34 / 0.07);
-  --elevation-lifted: 0 18px 48px rgb(43 38 34 / 0.12);
+    0 2px 4px rgb(31 31 31 / 0.04),
+    0 12px 32px rgb(31 31 31 / 0.07);
+  --elevation-lifted: 0 18px 48px rgb(31 31 31 / 0.12);
 
   --container-max: 80rem;
   --section-space: clamp(4rem, 8vw, 6rem);

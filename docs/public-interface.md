@@ -48,14 +48,14 @@ Los CTA de WhatsApp usan un share intent sin número comercial configurado. El m
 
 Se usó la herramienta integrada de Image Generation en modo built-in (`product-mockup`). Los archivos finales se copiaron a `public/images/demo/`:
 
-- `hero-jewelry.png`: hero apaisado con anillos ficticios sobre piedra marfil y espacio para copy.
+- `hero-jewelry.png`: sin uso desde 2026-12. Su anillo ancho satinado se leía como acero, y la marca trabaja sólo oro y plata. El hero usa `necklace-organic.png`.
 - `ring-smoky-stone.png`: anillo ficticio de plata con piedra color humo.
 - `necklace-organic.png`: collar ficticio de plata y detalle champagne.
 - `bracelet-links.png`: pulsera ficticia de eslabones orgánicos.
 
 Prompts finales: fotografía de producto premium y fotorrealista, fondos marfil/piedra/lino, iluminación suave, plata y champagne; siempre sin texto, logos, marcas, manos, cajas, precios ni marcas de agua, y con la restricción de que las piezas fueran demostrativas y no imitaran productos reales identificables.
 
-Las capturas de Instagram continúan siendo sólo referencia visual y no se publican como activos. El logo raster tampoco se usa; permanece el wordmark tipográfico temporal.
+Las capturas de Instagram continúan siendo sólo referencia visual y no se publican como activos. Desde 2026-12 el logo raster aprobado se usa como favicon, imagen de Open Graph y en el footer oscuro (`public/images/brand/`). El header conserva el wordmark tipográfico.
 
 ## Pruebas y verificación
 

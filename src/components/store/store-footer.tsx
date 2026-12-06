@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 
-import { Wordmark } from "@/components/brand/wordmark";
 import { Container } from "@/components/layout/container";
 
 const footerGroups = [
@@ -17,6 +17,7 @@ const footerGroups = [
     links: [
       { label: "Plata 925", href: "/catalogo?material=SILVER_925" },
       { label: "Plata 950", href: "/catalogo?material=SILVER_950" },
+      { label: "Oro", href: "/catalogo?material=GOLD" },
       { label: "Plata y oro", href: "/catalogo?material=SILVER_GOLD" },
       { label: "Con piedras", href: "/catalogo?material=STONES" },
     ],
@@ -36,7 +37,16 @@ function StoreFooter() {
       <Container>
         <div className="grid gap-12 py-16 md:grid-cols-[1.5fr_repeat(3,1fr)]">
           <div>
-            <Wordmark tone="light" withTagline className="items-start" />
+            <Link href="/" className="inline-block rounded-full focus-visible:outline-offset-4">
+              <Image
+                src="/images/brand/siete-anillos-logo.webp"
+                alt="Siete Anillos, en cada detalle"
+                width={480}
+                height={480}
+                sizes="128px"
+                className="size-32 rounded-full"
+              />
+            </Link>
             <p className="mt-6 text-sm leading-6 text-dark-foreground/65">
               Montevideo, Uruguay
               <br />
