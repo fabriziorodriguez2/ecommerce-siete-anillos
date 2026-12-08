@@ -108,7 +108,7 @@ export default async function HomePage() {
       </section>
 
       <Container>
-        <section className="scroll-reveal py-[var(--section-space)]" aria-labelledby="trust-title">
+        <section className="py-[var(--section-space)]" aria-labelledby="trust-title">
           <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
             <div><p className="editorial-kicker text-muted-foreground">Antes de elegir</p><h2 id="trust-title" className="mt-4 font-display text-5xl font-medium leading-[0.92] tracking-[-0.045em]">Cercanía en cada paso</h2></div>
             <div className="trust-motion grid gap-3 sm:grid-cols-3">
