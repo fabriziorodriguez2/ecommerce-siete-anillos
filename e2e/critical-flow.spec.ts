@@ -223,3 +223,15 @@ test("catálogo a 320 px no desborda y no presenta violaciones axe críticas", a
     .analyze();
   expect(results.violations).toEqual([]);
 });
+
+test("Cercanía en cada paso termina nítida en móvil", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 844 });
+  await page.goto("/");
+  const section = page.getByRole("heading", { name: "Cercanía en cada paso" }).locator("xpath=ancestor::section");
+  await section.locator(".cta-motion").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(100);
+  const styles = await section.locator(".trust-motion > article, .cta-motion").evaluateAll((elements) =>
+    elements.map((element) => ({ filter: getComputedStyle(element).filter, opacity: Number(getComputedStyle(element).opacity) })),
+  );
+  expect(styles).toEqual(Array.from({ length: 4 }, () => ({ filter: "none", opacity: 1 })));
+});
