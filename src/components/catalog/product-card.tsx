@@ -68,7 +68,7 @@ function ProductCard({
           </div>
         </div>
         <div className="px-1 pb-1 pt-4">
-          <h3 className="truncate text-[0.9375rem] font-semibold tracking-[-0.015em] text-foreground">
+          <h3 className="line-clamp-2 min-h-10 break-words text-[0.9375rem] font-semibold leading-5 tracking-[-0.015em] text-foreground">
             {name}
           </h3>
           <p className="mt-1 text-sm font-semibold tabular-nums text-foreground">{price}</p>

@@ -43,6 +43,7 @@ function mapProduct(product: PublicProductRecord): Product {
     })),
     featured: product.isFeatured,
     isNew: product.createdAt >= new Date(Date.now() - 30 * 24 * 60 * 60 * 1000),
+    updatedAt: product.updatedAt.toISOString(),
   };
 }
 

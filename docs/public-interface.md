@@ -70,6 +70,7 @@ Las capturas de Instagram continúan siendo sólo referencia visual y no se publ
 ### Negocio y contenido
 
 - catálogo, precios, materiales y disponibilidad reales;
+- metadata canónica por ruta, sitemap dinámico con imágenes y fechas, y JSON-LD server-rendered para organización, colecciones, breadcrumbs y productos con foto;
 - número oficial de WhatsApp y texto aprobado;
 - costos, plazos, modalidades y políticas de envío;
 - datos de contacto/dirección que la marca decida publicar;

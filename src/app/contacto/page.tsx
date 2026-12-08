@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Contacto",
   description: "Canales de contacto de Siete Anillos.",
+  alternates: { canonical: "/contacto" },
 };
 
 export default function ContactPage() {

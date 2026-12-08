@@ -21,6 +21,7 @@ export type Product = {
   isNew: boolean;
   collection?: string;
   demonstration?: boolean;
+  updatedAt?: string;
 };
 
 export type Category = {

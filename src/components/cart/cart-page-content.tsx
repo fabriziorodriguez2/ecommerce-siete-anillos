@@ -35,7 +35,7 @@ function ContinuationCard({ request }: { request: OrderContinuation }) {
   return (
     <section className="rounded-card border border-champagne/45 bg-champagne-soft/45 p-6 shadow-card sm:p-8" aria-labelledby="request-ready-title">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-muted-foreground">Solicitud registrada</p>
-      <h2 id="request-ready-title" className="mt-3 font-display text-4xl font-semibold tracking-[-0.035em]">Referencia {request.publicNumber}</h2>
+      <h2 id="request-ready-title" className="mt-3 break-words font-display text-3xl font-semibold tracking-[-0.035em] sm:text-4xl">Referencia {request.publicNumber}</h2>
       <p className="mt-4 max-w-2xl text-sm leading-6 text-muted-foreground">
         Podés abrir WhatsApp nuevamente o copiar el mensaje. Esto no demuestra que el mensaje haya sido enviado ni confirma una compra.
       </p>
@@ -95,12 +95,12 @@ function CartPageContent({ products, idempotencyKey }: { products: Product[]; id
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
         <div className="grid gap-4">
           {lines.map(({ item, product }) => (
-            <article key={product.id} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 bg-surface/65 p-3 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-center sm:p-4">
+            <article key={product.id} className="grid min-w-0 grid-cols-[5rem_minmax(0,1fr)] gap-3 bg-surface/65 p-3 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-center sm:gap-4 sm:p-4">
               <Link href={`/productos/${product.slug}`} className="relative aspect-square overflow-hidden bg-muted">
                 {product.images[0] ? <Image src={product.images[0].src} alt={product.images[0].alt} fill sizes="128px" className="object-cover" /> : <span className="grid size-full place-items-center text-xs text-muted-foreground">Sin imagen</span>}
               </Link>
               <div className="min-w-0">
-                <h2 className="truncate font-display text-2xl font-semibold tracking-[-0.025em]"><Link href={`/productos/${product.slug}`}>{product.name}</Link></h2>
+                <h2 className="font-display text-xl font-semibold leading-6 tracking-[-0.025em] sm:text-2xl"><Link href={`/productos/${product.slug}`} className="line-clamp-2 block min-w-0 max-w-full break-words">{product.name}</Link></h2>
                 <p className="mt-1 text-sm tabular-nums text-muted-foreground">{formatUyu(product.priceMinor)} c/u</p>
                 <div className="mt-4 sm:hidden"><QuantitySelector value={item.quantity} onChange={(quantity) => updateQuantity(product.id, quantity)} label={`Cantidad de ${product.name}`} /></div>
               </div>
@@ -114,7 +114,7 @@ function CartPageContent({ products, idempotencyKey }: { products: Product[]; id
           <div><Button variant="ghost" onClick={clearCart} className="text-muted-foreground">Vaciar carrito</Button></div>
         </div>
 
-        <form action={formAction} className="border border-border bg-surface p-6 shadow-card lg:sticky lg:top-28">
+        <form action={formAction} className="min-w-0 border border-border bg-surface p-4 shadow-card sm:p-6 lg:sticky lg:top-28">
           <h2 className="font-display text-3xl font-semibold tracking-[-0.03em]">Datos de la solicitud</h2>
           <div className="mt-6 grid gap-5">
             <Field>

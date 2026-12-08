@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 export const metadata: Metadata = {
   title: "Envíos",
   description: "Información disponible sobre envíos de Siete Anillos en Uruguay.",
+  alternates: { canonical: "/envios" },
 };
 
 const pendingItems = [

@@ -22,7 +22,7 @@ export default async function CartPage() {
           <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Carrito" }]} />
           <div className="mt-8 max-w-3xl">
             <p className="editorial-kicker text-muted-foreground">Carrito local</p>
-            <h1 className="mt-5 font-display text-6xl font-medium leading-[0.86] tracking-[-0.05em] text-dark sm:text-8xl">
+            <h1 className="mt-5 break-words font-display text-[clamp(2.5rem,13vw,6rem)] font-medium leading-[0.9] tracking-[-0.05em] text-dark">
               Tus piezas seleccionadas
             </h1>
             <p className="mt-5 text-base leading-7 text-muted-foreground">
