@@ -14,7 +14,7 @@ try {
   for (const width of widths) {
     const context = await browser.newContext({
       viewport: { width, height: width < 768 ? 844 : 1080 },
-      reducedMotion: "no-preference",
+      reducedMotion: "reduce",
     });
     const page = await context.newPage();
     page.on("console", (message) => {
@@ -25,6 +25,21 @@ try {
     await page.screenshot({ path: path.join(outputDir, `home-${width}.png`), fullPage: true });
     await context.close();
   }
+
+  const motionContext = await browser.newContext({
+    viewport: { width: 1440, height: 900 },
+    reducedMotion: "no-preference",
+  });
+  const motionPage = await motionContext.newPage();
+  await motionPage.goto(baseUrl, { waitUntil: "networkidle" });
+  await motionPage.waitForTimeout(700);
+  const normalMotionAnimations = await motionPage.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((animation) => animation.playState === "running")
+      .map((animation) => animation instanceof CSSAnimation ? animation.animationName : "timeline-animation"),
+  );
+  await motionContext.close();
 
   const reducedContext = await browser.newContext({
     viewport: { width: 390, height: 844 },
@@ -47,10 +62,10 @@ try {
 
   await fs.writeFile(
     path.join(outputDir, "audit.json"),
-    `${JSON.stringify({ widths, consoleErrors, reducedMotionActiveAnimations: activeAnimations }, null, 2)}\n`,
+    `${JSON.stringify({ widths, consoleErrors, normalMotionAnimations, reducedMotionActiveAnimations: activeAnimations }, null, 2)}\n`,
   );
 
-  if (consoleErrors.length > 0 || activeAnimations.length > 0) process.exitCode = 1;
+  if (consoleErrors.length > 0 || normalMotionAnimations.length === 0 || activeAnimations.length > 0) process.exitCode = 1;
 } finally {
   await browser.close();
 }

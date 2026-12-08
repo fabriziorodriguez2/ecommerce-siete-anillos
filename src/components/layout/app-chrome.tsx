@@ -2,7 +2,6 @@
 
 import { usePathname } from "next/navigation";
 
-import { DemoNotice } from "@/components/store/demo-notice";
 import { StoreFooter } from "@/components/store/store-footer";
 import { StoreHeader } from "@/components/store/store-header";
 import { CartProvider } from "@/modules/cart";
@@ -16,7 +15,6 @@ function AppChrome({ children }: { children: React.ReactNode }) {
 
   return (
     <CartProvider>
-      <DemoNotice />
       <StoreHeader />
       {children}
       <StoreFooter />

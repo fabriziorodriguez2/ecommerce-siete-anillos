@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Camera, MapPin, MessageCircle } from "lucide-react";
+import { MapPin, MessageCircle } from "lucide-react";
 
+import { InstagramIcon } from "@/components/brand/instagram-icon";
 import { Container, Section } from "@/components/layout/container";
 import { Breadcrumbs } from "@/components/navigation/breadcrumbs";
 import { Button } from "@/components/ui/button";
@@ -35,7 +36,7 @@ export default function ContactPage() {
                 rel="noreferrer"
                 className="group rounded-card border border-border bg-surface p-6 shadow-soft transition-transform hover:-translate-y-0.5"
               >
-                <Camera className="size-6 text-champagne" aria-hidden="true" />
+                <InstagramIcon className="size-6 text-champagne" aria-hidden="true" />
                 <h2 className="mt-5 font-display text-3xl font-semibold">Instagram</h2>
                 <p className="mt-2 text-sm text-muted-foreground">@siete.anillos</p>
               </a>

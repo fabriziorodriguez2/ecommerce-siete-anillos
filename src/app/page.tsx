@@ -15,7 +15,7 @@ export const metadata: Metadata = { alternates: { canonical: "/" } };
 function ProductSelection({ products }: { products: Product[] }) {
   if (!products.length) return null;
   return (
-    <section className="py-[var(--section-space)]" aria-labelledby="featured-title">
+    <section className="scroll-reveal py-[var(--section-space)]" aria-labelledby="featured-title">
       <div className="flex items-end justify-between gap-6">
         <div>
           <p className="editorial-kicker text-muted-foreground">Selección actual</p>
@@ -23,7 +23,7 @@ function ProductSelection({ products }: { products: Product[] }) {
         </div>
         <Link href="/catalogo" className="hidden min-h-11 items-center rounded-control bg-dark px-5 text-sm font-semibold text-dark-foreground transition-colors hover:bg-dark/85 sm:inline-flex">Ver catálogo</Link>
       </div>
-      <ProductGrid products={products} className="mt-8" />
+      <ProductGrid products={products} className="reveal-grid mt-8" />
       <Button variant="outline" className="mt-8 w-full sm:hidden" asChild><Link href="/catalogo">Ver catálogo</Link></Button>
     </section>
   );
@@ -45,7 +45,7 @@ export default async function HomePage() {
 
   return (
     <main className="overflow-hidden">
-      <section className="relative min-h-[calc(100svh-7.5rem)] border-b border-border lg:min-h-[calc(100svh-8.75rem)]">
+      <section className="hero-scene relative min-h-[calc(100svh-7.5rem)] border-b border-border lg:min-h-[calc(100svh-8.75rem)]">
         <div className="absolute inset-0 bg-dark" aria-hidden="true" />
         <div className="hero-media absolute inset-0 overflow-hidden">
           <Image src="/images/campaign/hero-bands.webp" alt="Dos anillos anchos de plata con bordes dorados en una composición editorial" fill priority fetchPriority="high" sizes="100vw" className="object-cover object-[68%_center] opacity-85 lg:object-center lg:opacity-95" />
@@ -53,7 +53,7 @@ export default async function HomePage() {
           <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(20,17,14,.38),transparent_45%)] lg:hidden" />
         </div>
         <Container className="relative z-10 flex min-h-[calc(100svh-7.5rem)] items-end pb-12 pt-24 lg:min-h-[calc(100svh-8.75rem)] lg:items-center lg:pb-0">
-          <div className="max-w-[46rem] text-dark-foreground">
+          <div className="hero-copy max-w-[46rem] text-dark-foreground">
             <p className="editorial-kicker text-dark-foreground/72">Joyería · Montevideo</p>
             <h1 className="mt-5 font-display text-[clamp(4.3rem,10vw,9.75rem)] font-medium leading-[0.76] tracking-[-0.065em]">Belleza en<br />cada detalle.</h1>
             <p className="mt-7 max-w-md text-base leading-7 text-dark-foreground/76 sm:text-lg">Joyas de plata, oro y piedras con una mirada personal, cálida y contemporánea.</p>
@@ -66,14 +66,14 @@ export default async function HomePage() {
       </section>
 
       <Container>
-        <section id="colecciones" className="py-[var(--section-space)]" aria-labelledby="categories-title">
+        <section id="colecciones" className="scroll-reveal py-[var(--section-space)]" aria-labelledby="categories-title">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
             <div><p className="editorial-kicker text-muted-foreground">Explorá a tu manera</p><h2 id="categories-title" className="mt-4 font-display text-5xl font-medium leading-[0.9] tracking-[-0.045em] sm:text-7xl">Encontrá tu próxima pieza</h2></div>
             <p className="max-w-xl text-base leading-7 text-muted-foreground lg:justify-self-end">Recorré el catálogo por categoría y consultá precio y disponibilidad actual antes de continuar por WhatsApp.</p>
           </div>
           <div className="mt-10 grid gap-3 md:grid-cols-3">
             {categories.slice(0, 3).map((category) => (
-              <Link key={category.slug} href={`/categorias/${category.slug}`} className="group flex min-h-28 items-center bg-surface/65 px-5 py-5 transition-colors hover:bg-surface md:min-h-40 md:px-7">
+              <Link key={category.slug} href={`/categorias/${category.slug}`} className="category-motion group flex min-h-28 items-center bg-surface/65 px-5 py-5 transition-colors hover:bg-surface md:min-h-40 md:px-7">
                 <span><span className="text-[0.6875rem] font-bold uppercase tracking-[0.16em] text-muted-foreground">Categoría</span><span className="mt-2 block font-display text-4xl font-medium tracking-[-0.035em]">{category.name}</span></span>
               </Link>
             ))}
@@ -83,13 +83,13 @@ export default async function HomePage() {
         <ProductSelection products={products} />
       </Container>
 
-      <section className="bg-dark py-[var(--section-space)] text-dark-foreground">
+      <section className="cinematic-section bg-dark py-[var(--section-space)] text-dark-foreground">
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:gap-20">
             <div className="relative mx-auto w-full max-w-[34rem] lg:mx-0">
               <div className="editorial-reveal relative aspect-[4/5] overflow-hidden rounded-[50%_50%_1.25rem_1.25rem]"><Image src="/images/campaign/editorial-spirals.webp" alt="Tres anillos circulares con espirales en azul, naranja y violeta sobre piedra oscura" fill sizes="(max-width: 1024px) 90vw, 42vw" className="object-cover" /></div>
             </div>
-            <div className="max-w-xl lg:justify-self-end">
+            <div className="reveal-copy max-w-xl lg:justify-self-end">
               <p className="editorial-kicker text-champagne-soft">Color, plata y forma</p>
               <h2 className="mt-5 font-display text-5xl font-medium leading-[0.88] tracking-[-0.05em] sm:text-7xl">Piezas que no pasan desapercibidas</h2>
               <p className="mt-6 text-base leading-7 text-dark-foreground/68">Formas orgánicas, piedras y contrastes conviven en una selección pensada para descubrir sin apuro.</p>
@@ -99,23 +99,23 @@ export default async function HomePage() {
         </Container>
       </section>
 
-      <section className="relative min-h-[34rem] overflow-hidden lg:min-h-[42rem]">
+      <section className="pendant-cinematic relative min-h-[34rem] overflow-hidden lg:min-h-[42rem]">
         <Image src="/images/campaign/pendants-banner.webp" alt="Cinco dijes de cruz de plata con detalles de color sobre papel artesanal" fill sizes="100vw" className="object-cover object-[66%_center]" />
         <div className="absolute inset-0 bg-[linear-gradient(90deg,rgba(246,241,232,.99)_0%,rgba(246,241,232,.96)_68%,rgba(246,241,232,.35)_100%)] lg:bg-[linear-gradient(90deg,rgba(246,241,232,.98)_0%,rgba(246,241,232,.9)_38%,rgba(246,241,232,.05)_76%)]" />
         <Container className="relative flex min-h-[34rem] items-center lg:min-h-[42rem]">
-          <div className="max-w-[19rem] sm:max-w-lg"><p className="editorial-kicker text-muted-foreground">Detalles artesanales</p><h2 className="mt-5 font-display text-4xl font-medium leading-[0.9] tracking-[-0.05em] sm:text-7xl">Una pieza, una forma de expresarte</h2><p className="mt-6 max-w-md leading-7 text-muted-foreground">Explorá dijes, cadenas, anillos y accesorios en el catálogo disponible.</p><Button className="mt-7" variant="outline" asChild><Link href="/catalogo">Ver todas las piezas</Link></Button></div>
+          <div className="reveal-copy max-w-[19rem] sm:max-w-lg"><p className="editorial-kicker text-muted-foreground">Detalles artesanales</p><h2 className="mt-5 font-display text-4xl font-medium leading-[0.9] tracking-[-0.05em] sm:text-7xl">Una pieza, una forma de expresarte</h2><p className="mt-6 max-w-md leading-7 text-muted-foreground">Explorá dijes, cadenas, anillos y accesorios en el catálogo disponible.</p><Button className="mt-7" variant="outline" asChild><Link href="/catalogo">Ver todas las piezas</Link></Button></div>
         </Container>
       </section>
 
       <Container>
-        <section className="py-[var(--section-space)]" aria-labelledby="trust-title">
+        <section className="scroll-reveal py-[var(--section-space)]" aria-labelledby="trust-title">
           <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
             <div><p className="editorial-kicker text-muted-foreground">Antes de elegir</p><h2 id="trust-title" className="mt-4 font-display text-5xl font-medium leading-[0.92] tracking-[-0.045em]">Cercanía en cada paso</h2></div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="trust-motion grid gap-3 sm:grid-cols-3">
               {trustItems.map((item) => <article key={item.title} className="bg-surface/65 p-6 sm:p-7"><item.icon className="size-5 stroke-[1.5] text-champagne" aria-hidden="true" /><h3 className="mt-5 font-display text-3xl font-medium">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p></article>)}
             </div>
           </div>
-          <div className="mt-14 flex flex-col items-start justify-between gap-7 bg-dark px-6 py-9 text-dark-foreground sm:flex-row sm:items-center sm:px-10 lg:px-14 lg:py-12">
+          <div className="cta-motion mt-14 flex flex-col items-start justify-between gap-7 bg-dark px-6 py-9 text-dark-foreground sm:flex-row sm:items-center sm:px-10 lg:px-14 lg:py-12">
             <div><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-champagne-soft"><ShieldCheck className="size-4" aria-hidden="true" /> Solicitud sin compromiso</div><h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.035em] sm:text-5xl">Elegí tus piezas. Coordinamos por WhatsApp.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-dark-foreground/65">La solicitud no reserva stock ni confirma una compra hasta que el equipo la revise.</p></div>
             <Button variant="secondary" size="lg" asChild><Link href="/catalogo">Empezar a explorar</Link></Button>
           </div>

@@ -75,7 +75,7 @@ export default function ShippingPage() {
                 Abrir WhatsApp no confirma el envío del mensaje, la compra ni una reserva de stock.
               </p>
               <Button className="mt-5" asChild>
-                <Link href="/catalogo">Explorar catálogo demo</Link>
+                <Link href="/catalogo">Explorar el catálogo</Link>
               </Button>
             </div>
           </div>

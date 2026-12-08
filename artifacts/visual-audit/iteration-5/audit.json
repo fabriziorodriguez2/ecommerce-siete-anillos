@@ -1,0 +1,22 @@
+{
+  "widths": [
+    390,
+    768,
+    1440,
+    1920
+  ],
+  "consoleErrors": [],
+  "normalMotionAnimations": [
+    "hero-scene-in",
+    "metal-light",
+    "hero-breathe",
+    "hero-copy-in",
+    "hero-copy-in",
+    "view-rise",
+    "view-rise",
+    "view-rise",
+    "view-rise",
+    "view-rise"
+  ],
+  "reducedMotionActiveAnimations": []
+}

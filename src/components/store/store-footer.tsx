@@ -1,6 +1,7 @@
 import Link from "next/link";
-import { Camera, Mail, MapPin } from "lucide-react";
+import { Mail, MapPin } from "lucide-react";
 
+import { InstagramIcon } from "@/components/brand/instagram-icon";
 import { Wordmark } from "@/components/brand/wordmark";
 import { Container } from "@/components/layout/container";
 
@@ -42,7 +43,7 @@ function StoreFooter() {
                 className="grid size-11 place-items-center rounded-full border border-dark-foreground/20 hover:bg-dark-foreground/10"
                 aria-label="Instagram de Siete Anillos"
               >
-                <Camera className="size-5" aria-hidden="true" />
+                <InstagramIcon className="size-5" aria-hidden="true" />
               </a>
               <Link
                 href="/contacto"

@@ -124,7 +124,17 @@ input {
 
 .hero-media {
   isolation: isolate;
+  animation: hero-scene-in 1.4s cubic-bezier(.16, 1, .3, 1) both;
 }
+
+.hero-copy > * {
+  animation: hero-copy-in 900ms cubic-bezier(.16, 1, .3, 1) both;
+}
+
+.hero-copy > :nth-child(1) { animation-delay: 180ms; }
+.hero-copy > :nth-child(2) { animation-delay: 280ms; }
+.hero-copy > :nth-child(3) { animation-delay: 420ms; }
+.hero-copy > :nth-child(4) { animation-delay: 540ms; }
 
 .hero-media::after {
   position: absolute;
@@ -165,6 +175,89 @@ input {
   transform: translateX(70%);
 }
 
+.category-motion,
+.trust-motion > article,
+.cta-motion {
+  transition: translate 500ms cubic-bezier(.16, 1, .3, 1),
+    scale 500ms cubic-bezier(.16, 1, .3, 1),
+    box-shadow 500ms cubic-bezier(.16, 1, .3, 1),
+    background-color 300ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .category-motion:hover {
+    z-index: 1;
+    translate: 0 -0.5rem;
+    scale: 1.01;
+    box-shadow: var(--elevation-lifted);
+  }
+
+  .trust-motion > article:hover {
+    translate: 0 -0.4rem;
+    box-shadow: var(--elevation-card);
+  }
+
+  .cta-motion:hover {
+    scale: 1.012;
+    box-shadow: var(--elevation-lifted);
+  }
+}
+
+@supports (animation-timeline: view()) {
+  .scroll-reveal,
+  .reveal-copy,
+  .category-motion,
+  .reveal-grid > *,
+  .trust-motion > article,
+  .cta-motion {
+    animation: view-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 4% cover 28%;
+  }
+
+  .category-motion:nth-child(2),
+  .reveal-grid > :nth-child(2),
+  .trust-motion > :nth-child(2) {
+    animation-range: entry 10% cover 32%;
+  }
+
+  .category-motion:nth-child(3),
+  .reveal-grid > :nth-child(3),
+  .trust-motion > :nth-child(3) {
+    animation-range: entry 16% cover 36%;
+  }
+
+  .reveal-grid > :nth-child(4) {
+    animation-range: entry 22% cover 40%;
+  }
+
+  .pendant-cinematic > img {
+    animation: pendant-drift linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+@keyframes hero-scene-in {
+  from { opacity: 0; transform: scale(1.08); filter: saturate(.7); }
+  to { opacity: 1; transform: scale(1); filter: saturate(1); }
+}
+
+@keyframes hero-copy-in {
+  from { opacity: 0; transform: translateY(2.25rem); filter: blur(.5rem); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@keyframes view-rise {
+  from { opacity: 0; transform: translateY(3.5rem) scale(.975); filter: blur(.55rem); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes pendant-drift {
+  from { transform: scale(1.12) translate3d(1.5%, -2%, 0); }
+  to { transform: scale(1.02) translate3d(-1.5%, 2%, 0); }
+}
+
 @keyframes hero-breathe {
   0%, 100% { transform: scale(1.001); }
   50% { transform: scale(1.025); }
@@ -192,9 +285,23 @@ input {
   }
 
   .hero-media::after,
+  .hero-media,
   .hero-media img,
-  .editorial-reveal {
+  .hero-copy > *,
+  .editorial-reveal,
+  .scroll-reveal,
+  .reveal-copy,
+  .category-motion,
+  .reveal-grid > *,
+  .trust-motion > article,
+  .cta-motion,
+  .pendant-cinematic > img {
     animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    translate: none !important;
+    scale: none !important;
+    filter: none !important;
   }
 
   .editorial-reveal {

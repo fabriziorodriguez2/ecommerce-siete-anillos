@@ -55,11 +55,12 @@ Las placas de campaña generadas se basan en fotos reales entregadas y bloquean 
 
 ## Motion
 
-El sitio implementa tres momentos propios sin dependencia adicional:
+El sitio implementa una secuencia de motion propia sin dependencia adicional:
 
-1. respiración de cámara y barrido de luz sobre los anillos del hero;
-2. órbita lenta y revelado por scroll en la composición de anillos de color;
-3. brillo direccional y elevación mínima al explorar una tarjeta de producto.
+1. entrada cinematográfica del hero con profundidad, barrido metálico y copy escalonado;
+2. revelados por scroll con blur, escala y ritmo progresivo en secciones y productos;
+3. desplazamiento fotográfico lento en el banner de dijes;
+4. brillo direccional y elevación física al explorar tarjetas, categorías y CTA.
 
 Todos se desactivan mediante `prefers-reduced-motion`. Ninguno bloquea scroll, autoplay o interacción táctil.
 
