@@ -10,12 +10,13 @@ Ingresar en `/admin/login` con la cuenta entregada por un canal seguro. No compa
 
 ## Productos
 
-- Crear en `/admin/productos/nuevo` con nombre, SKU único, slug único, categoría, material, descripción y precio UYU.
-- El precio se ingresa en pesos y se guarda en centésimos, sin cálculos del navegador.
-- `Borrador` no aparece en la tienda; `Publicado` sí; `Archivado` conserva historial y deja de venderse.
-- “Destacado” controla secciones destacadas, no disponibilidad.
-- El stock no se edita desde el producto.
-- Las fotos admitidas son JPEG, PNG, WebP o AVIF, una por carga y hasta 6 MB. Usar imagen nítida, encuadre consistente y texto alternativo/descripción del producto correcta.
+- Crear en `/admin/productos/nuevo` con nombre, SKU único, categoría, material, descripción, precio en pesos y stock inicial. El slug (parte de la URL) es opcional: si queda vacío se genera desde el nombre.
+- El precio se escribe en pesos, sin puntos de miles; los centésimos van con coma (`1350,50`). Se guarda en centésimos enteros.
+- El stock inicial queda registrado como movimiento “saldo inicial”. Después, el stock sólo se cambia desde Inventario.
+- `Borrador` no aparece en la tienda; `Publicado` sí; `Archivado` conserva historial y deja de venderse. Los cambios se ven en la tienda apenas se guardan.
+- Un producto publicado con stock 0 se muestra como “Agotado” y no se puede agregar al carrito.
+- “Destacado” controla la sección destacadas de la home, no la disponibilidad.
+- Al crear el producto se abre su edición para cargar fotografías: se pueden elegir hasta 10 por vez (JPEG, PNG, WebP o AVIF, hasta 6 MB cada una). La primera es la portada; “Usar de portada” cambia cuál, y las flechas reordenan el resto.
 - Un producto con historial no debe eliminarse: archivarlo.
 
 No publicar datos demostrativos ni descripciones sin aprobación comercial.

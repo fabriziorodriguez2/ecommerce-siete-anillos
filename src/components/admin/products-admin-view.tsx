@@ -3,7 +3,7 @@
 import { useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Edit3, Gem, Plus, Search } from "lucide-react";
+import { Edit3, Plus, Search } from "lucide-react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import {
@@ -38,7 +38,6 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <AdminPageHeader
-        eyebrow="Catálogo"
         title="Productos"
         description="Gestioná contenido, publicación, fotografías, precios y stock desde un único lugar."
         action={
@@ -84,7 +83,7 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
         {filtered.map((product) => (
           <article key={product.id} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-3 rounded-panel border border-border bg-surface p-3 shadow-soft">
             <div className="relative aspect-square overflow-hidden rounded-panel bg-muted">
-              {product.images[0] ? <Image src={product.images[0].src} alt={product.images[0].alt} fill sizes="72px" className="object-cover" /> : <span className="grid size-full place-items-center text-champagne"><Gem className="size-7" aria-hidden="true" /></span>}
+              {product.images[0] ? <Image src={product.images[0].src} alt={product.images[0].alt} fill sizes="72px" className="object-cover" /> : <span className="sr-only">Sin foto</span>}
             </div>
             <div className="min-w-0">
               <div className="flex items-start justify-between gap-2">
@@ -124,7 +123,7 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
                 <AdminTableCell>
                   <div className="flex items-center gap-3">
                     <div className="relative size-12 overflow-hidden rounded-panel bg-muted">
-                      {product.images[0] ? <Image src={product.images[0].src} alt="" fill sizes="48px" className="object-cover" /> : <span className="grid size-full place-items-center text-champagne"><Gem className="size-5" aria-hidden="true" /></span>}
+                      {product.images[0] ? <Image src={product.images[0].src} alt="" fill sizes="48px" className="object-cover" /> : <span className="sr-only">Sin foto</span>}
                     </div>
                     <span className="max-w-64 truncate font-bold">{product.name}</span>
                   </div>

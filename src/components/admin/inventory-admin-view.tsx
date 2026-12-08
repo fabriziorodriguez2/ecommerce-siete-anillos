@@ -59,7 +59,6 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-7">
       <AdminPageHeader
-        eyebrow="Control de existencias"
         title="Inventario"
         description="Cada ajuste se valida en servidor y genera un movimiento auditable en la misma transacción."
         action={

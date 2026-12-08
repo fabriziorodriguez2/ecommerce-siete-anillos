@@ -5,7 +5,7 @@
 - Aplicación Next.js full-stack con panel, catálogo, carrito y flujo manual de pedidos.
 - PostgreSQL/Prisma con cuatro migraciones versionadas.
 - Integración Cloudinary server-side y entrega optimizada.
-- `railway.json`, healthcheck dependiente de DB, logs JSON y comandos operativos.
+- `.railway/railway.ts` (Infrastructure as Code de Railway), healthcheck dependiente de DB, logs JSON y comandos operativos.
 - Runbooks de despliegue, operaciones y uso administrativo.
 
 ## Estado comprobado localmente
@@ -43,7 +43,7 @@ Para completar el go-live hacen falta exactamente:
 ## Criterios de aceptación de entrega
 
 - Cliente y proveedor tienen cuentas nominadas con mínimo privilegio y recuperación configurada.
-- Deploy reproduce exactamente `railway.json` y migraciones versionadas.
+- Deploy reproduce exactamente `.railway/railway.ts` y migraciones versionadas.
 - Backup visible y restore ensayado con evidencia, fecha y responsable.
 - Healthcheck, alertas y runbooks fueron probados por quien operará el sistema.
 - Admin inicial puede acceder; variables temporales fueron eliminadas.

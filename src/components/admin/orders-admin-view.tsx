@@ -46,7 +46,6 @@ function OrdersAdminView({ orders }: { orders: AdminOrder[] }) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <AdminPageHeader
-        eyebrow="Seguimiento operativo"
         title="Pedidos"
         description="Las solicitudes sin contacto verificado no se consideran ventas ni descuentan stock."
       />

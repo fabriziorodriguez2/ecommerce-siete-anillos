@@ -1,13 +1,23 @@
 import "server-only";
 
 import { getPrisma } from "@/lib/db/prisma";
-import { categoryInputSchema, productInputSchema, storeSettingsSchema } from "@/modules/persistence/validation";
+import { recordOpeningBalance } from "@/modules/persistence/inventory-service";
+import {
+  categoryInputSchema,
+  productCreateInputSchema,
+  productInputSchema,
+  storeSettingsSchema,
+} from "@/modules/persistence/validation";
 
 class CatalogConflictError extends Error {}
 
-async function createProduct(input: unknown) {
-  const product = productInputSchema.parse(input);
-  return getPrisma().product.create({ data: product });
+async function createProduct(input: unknown, adminUserId: string) {
+  const { initialStock, ...product } = productCreateInputSchema.parse(input);
+  return getPrisma().$transaction(async (tx) => {
+    const created = await tx.product.create({ data: { ...product, stockOnHand: 0 } });
+    const movement = await recordOpeningBalance(tx, { productId: created.id, quantity: initialStock, adminUserId });
+    return movement ? { ...created, stockOnHand: movement.balanceAfter } : created;
+  });
 }
 
 async function updateProduct(id: string, input: unknown) {

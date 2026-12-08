@@ -5,7 +5,9 @@ import { redirect } from "next/navigation";
 import { z } from "zod";
 
 import { deleteCloudinaryImage } from "@/integrations/cloudinary/server";
+import { isCloudinaryConfigured } from "@/lib/env/server";
 import { logger } from "@/lib/logger";
+import { getAdminProduct } from "@/modules/persistence/admin-queries";
 import { requireAdmin } from "@/modules/auth/server";
 import {
   CatalogConflictError,
@@ -25,8 +27,13 @@ import {
   InvalidOrderTransitionError,
   OrderStockError,
 } from "@/modules/persistence/order-service";
-import { addProductImages, moveProductImage, removeProductImage } from "@/modules/persistence/product-image-service";
-import { orderReasonSchema } from "@/modules/persistence/validation";
+import {
+  addProductImages,
+  moveProductImage,
+  removeProductImage,
+  setProductCoverImage,
+} from "@/modules/persistence/product-image-service";
+import { orderReasonSchema, slugFromName } from "@/modules/persistence/validation";
 
 type PersistenceActionState = { error?: string };
 
@@ -38,12 +45,19 @@ function priceInputToMinor(value: FormDataEntryValue | null) {
   return (BigInt(match[1]) * 100n + BigInt(cents || "0")).toString();
 }
 
+function stringField(formData: FormData, name: string) {
+  const value = formData.get(name);
+  return typeof value === "string" ? value.trim() : "";
+}
+
 function productInputFromForm(formData: FormData) {
+  const name = stringField(formData, "name");
   return {
     categoryId: formData.get("categoryId"),
     sku: formData.get("sku"),
-    name: formData.get("name"),
-    slug: formData.get("slug"),
+    name,
+    // Si el slug queda vacío se deriva del nombre; el servidor lo valida igual que uno manual.
+    slug: stringField(formData, "slug") || slugFromName(name),
     description: formData.get("description"),
     material: formData.get("material"),
     priceMinor: priceInputToMinor(formData.get("price")),
@@ -72,17 +86,24 @@ async function createProductAction(
   _state: PersistenceActionState,
   formData: FormData,
 ): Promise<PersistenceActionState> {
-  await requireAdmin();
+  const admin = await requireAdmin();
+  const rawStock = stringField(formData, "initialStock");
   let productId: string;
   try {
-    const product = await createProduct(productInputFromForm(formData));
+    const product = await createProduct(
+      { ...productInputFromForm(formData), initialStock: rawStock === "" ? 0 : Number(rawStock) },
+      admin.id,
+    );
     productId = product.id;
     revalidateCatalog(product.slug);
+    logger.info("product_created", { productId, adminUserId: admin.id, status: product.status });
   } catch (error: unknown) {
     return { error: persistenceError(error) };
   }
   revalidatePath("/admin/productos");
-  redirect(`/admin/productos/${productId}`);
+  revalidatePath("/admin/inventario");
+  // Se continúa en la edición para cargar las fotografías del producto recién creado.
+  redirect(`/admin/productos/${productId}?created=1`);
 }
 
 async function updateProductAction(
@@ -99,7 +120,7 @@ async function updateProductAction(
   }
   revalidatePath("/admin/productos");
   revalidatePath(`/admin/productos/${id}`);
-  redirect(`/admin/productos/${id}`);
+  redirect("/admin/productos");
 }
 
 async function updateStoreSettingsAction(
@@ -191,17 +212,37 @@ async function deleteCategoryAction(id: string) {
   redirect("/admin/categorias");
 }
 
-async function addProductImagesAction(productId: string, productName: string, formData: FormData) {
-  await requireAdmin();
-  const files = formData.getAll("images").filter((value): value is File => value instanceof File && value.size > 0);
+/** Sube una fotografía por llamada; el cliente encadena varias para respetar el límite de cuerpo. */
+async function uploadProductImageAction(productId: string, formData: FormData): Promise<PersistenceActionState> {
+  const admin = await requireAdmin();
+  const id = z.string().uuid().safeParse(productId);
+  if (!id.success) return { error: "Producto inválido." };
+  if (!isCloudinaryConfigured()) return { error: "Cloudinary no está configurado en este entorno." };
+  const file = formData.get("image");
   try {
-    await addProductImages(z.string().uuid().parse(productId), files, productName);
+    const product = await getAdminProduct(id.data);
+    if (!product) return { error: "El producto no existe." };
+    await addProductImages(id.data, [file], product.name);
+    revalidateCatalog(product.slug);
+  } catch (error: unknown) {
+    if (error instanceof z.ZodError) return { error: "Formato o tamaño no permitido: JPEG, PNG, WebP o AVIF de hasta 6 MB." };
+    logger.error("product_image_upload_failed", { productId: id.data, adminUserId: admin.id });
+    return { error: "No se pudo subir la imagen. Probá de nuevo." };
+  }
+  revalidatePath(`/admin/productos/${id.data}`);
+  return {};
+}
+
+async function setProductCoverImageAction(imageId: string, productId: string) {
+  await requireAdmin();
+  try {
+    await setProductCoverImage(z.string().uuid().parse(imageId));
   } catch {
-    redirect(`/admin/productos/${productId}?error=image-upload`);
+    redirect(`/admin/productos/${productId}?error=image-cover`);
   }
   revalidatePath(`/admin/productos/${productId}`);
+  revalidatePath("/admin/productos");
   revalidateCatalog();
-  redirect(`/admin/productos/${productId}`);
 }
 
 async function removeProductImageAction(imageId: string, productId: string) {
@@ -299,7 +340,6 @@ async function cancelOrderAction(orderId: string, formData: FormData) {
 }
 
 export {
-  addProductImagesAction,
   adjustInventoryAction,
   cancelOrderAction,
   completeOrderAction,
@@ -310,8 +350,10 @@ export {
   deleteProductAction,
   moveProductImageAction,
   removeProductImageAction,
+  setProductCoverImageAction,
   updateCategoryAction,
   updateProductAction,
   updateStoreSettingsAction,
+  uploadProductImageAction,
   type PersistenceActionState,
 };

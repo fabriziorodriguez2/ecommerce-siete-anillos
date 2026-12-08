@@ -85,4 +85,30 @@ async function moveProductImage(id: string, direction: "up" | "down") {
   });
 }
 
-export { addProductImages, moveProductImage, removeProductImage, type MediaPort };
+/** La portada es la imagen con menor `sortOrder`; el resto conserva su orden relativo. */
+async function setProductCoverImage(id: string) {
+  const prisma = getPrisma();
+  return prisma.$transaction(async (tx) => {
+    const image = await tx.productImage.findUnique({ where: { id }, select: { productId: true } });
+    if (!image) throw new Error("La imagen no existe.");
+    const images = await tx.productImage.findMany({
+      where: { productId: image.productId },
+      orderBy: { sortOrder: "asc" },
+      select: { id: true, sortOrder: true },
+    });
+    if (images[0]?.id === id) return image.productId;
+
+    const ordered = [id, ...images.filter((item) => item.id !== id).map((item) => item.id)];
+    // Primero se mueven todas fuera del rango ocupado para respetar la unicidad (productId, sortOrder).
+    const offset = (images.at(-1)?.sortOrder ?? 0) + 1;
+    for (const [index, imageId] of ordered.entries()) {
+      await tx.productImage.update({ where: { id: imageId }, data: { sortOrder: offset + index } });
+    }
+    for (const [index, imageId] of ordered.entries()) {
+      await tx.productImage.update({ where: { id: imageId }, data: { sortOrder: index } });
+    }
+    return image.productId;
+  });
+}
+
+export { addProductImages, moveProductImage, removeProductImage, setProductCoverImage, type MediaPort };

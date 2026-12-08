@@ -6,25 +6,26 @@ import { useActionState } from "react";
 import { ArrowLeft, ArrowRight, ImagePlus, Info, Save, Trash2 } from "lucide-react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
+import { ProductImageUploader } from "@/components/admin/product-image-uploader";
 import { Button } from "@/components/ui/button";
 import { Field, FieldDescription, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { AdminCategory, AdminProduct } from "@/modules/admin";
 import { materialCodeFromLabel, materialLabels } from "@/modules/catalog";
 import {
-  addProductImagesAction,
   createProductAction,
   deleteProductAction,
   moveProductImageAction,
   removeProductImageAction,
+  setProductCoverImageAction,
   updateProductAction,
   type PersistenceActionState,
 } from "@/modules/persistence/actions";
 
-type ProductFormProps = { product?: AdminProduct; categories: AdminCategory[]; externalError?: string };
+type ProductFormProps = { product?: AdminProduct; categories: AdminCategory[]; externalError?: string; notice?: string };
 const initialState: PersistenceActionState = {};
 
-function ProductForm({ product, categories, externalError }: ProductFormProps) {
+function ProductForm({ product, categories, externalError, notice }: ProductFormProps) {
   const minor = product ? BigInt(product.priceMinor) : 0n;
   const price = product
     ? `${minor / 100n}${minor % 100n ? `.${(minor % 100n).toString().padStart(2, "0")}` : ""}`
@@ -36,10 +37,10 @@ function ProductForm({ product, categories, externalError }: ProductFormProps) {
   return (
     <div className="grid gap-6">
       <AdminPageHeader
-        eyebrow="Gestión de productos"
         title={product ? `Editar ${product.name}` : "Crear producto"}
-        description="Los datos se validan en el servidor. El stock se modifica exclusivamente desde Inventario."
+        description={product ? "Los cambios se publican en la tienda al guardar." : "Después de crearlo vas a poder cargar las fotografías."}
       />
+      {notice ? <p role="status" className="rounded-panel border border-success/30 bg-success/10 p-3 text-sm text-success">{notice}</p> : null}
 
       <form action={formAction} className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
         <div className="grid gap-6">
@@ -57,7 +58,8 @@ function ProductForm({ product, categories, externalError }: ProductFormProps) {
               </Field>
               <Field>
                 <FieldLabel htmlFor="product-slug">Slug</FieldLabel>
-                <Input id="product-slug" name="slug" defaultValue={product?.slug ?? ""} required />
+                <Input id="product-slug" name="slug" defaultValue={product?.slug ?? ""} pattern="[a-z0-9]+(-[a-z0-9]+)*" />
+                <FieldDescription>Parte de la URL. Si lo dejás vacío se genera desde el nombre.</FieldDescription>
               </Field>
               <Field>
                 <FieldLabel htmlFor="product-category">Categoría</FieldLabel>
@@ -82,16 +84,7 @@ function ProductForm({ product, categories, externalError }: ProductFormProps) {
           <section className="rounded-panel border border-border bg-surface p-5 shadow-soft sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
               <div><h2 className="text-lg font-bold">Fotografías</h2><p className="mt-1 text-sm text-muted-foreground">Imágenes optimizadas y almacenadas en Cloudinary.</p></div>
-              {product ? (
-                <div className="grid gap-2">
-                  <Field>
-                    <FieldLabel htmlFor="product-images">Agregar fotografías</FieldLabel>
-                    <Input id="product-images" name="images" type="file" accept="image/jpeg,image/png,image/webp,image/avif" />
-                    <FieldDescription>Una imagen por carga, hasta 6 MB.</FieldDescription>
-                  </Field>
-                  <Button type="submit" variant="outline" formAction={addProductImagesAction.bind(null, product.id, product.name)}><ImagePlus aria-hidden="true" /> Subir</Button>
-                </div>
-              ) : <p className="text-sm text-muted-foreground">Guardá el producto antes de cargar imágenes.</p>}
+              {product ? <ProductImageUploader productId={product.id} /> : <p className="text-sm text-muted-foreground">Guardá el producto antes de cargar imágenes.</p>}
             </div>
 
             {product?.images.length ? (
@@ -100,10 +93,14 @@ function ProductForm({ product, categories, externalError }: ProductFormProps) {
                   <div key={image.id} className="rounded-panel border border-border bg-muted p-2">
                     <div className="relative aspect-square overflow-hidden rounded-panel bg-surface">
                       <Image src={image.src} alt={image.alt} fill sizes="200px" className="object-cover" />
-                      {index === 0 ? <span className="absolute left-2 top-2 rounded-control bg-dark px-2 py-1 text-[0.625rem] font-bold text-white">Principal</span> : null}
+                      {index === 0 ? <span className="absolute left-2 top-2 rounded-control bg-dark px-2 py-1 text-xs font-bold text-white">Portada</span> : null}
                     </div>
                     <div className="mt-2 flex items-center justify-between">
-                      <span className="text-xs text-muted-foreground">Imagen {index + 1}</span>
+                      {index === 0 ? (
+                        <span className="text-xs text-muted-foreground">Imagen 1</span>
+                      ) : (
+                        <Button type="submit" variant="ghost" size="sm" className="-ml-2 px-2 text-xs" formAction={setProductCoverImageAction.bind(null, image.id, product.id)}>Usar de portada</Button>
+                      )}
                       <div className="flex">
                         <Button type="submit" variant="ghost" size="icon" aria-label="Mover a la izquierda" disabled={index === 0} formAction={moveProductImageAction.bind(null, image.id, product.id, "up")}><ArrowLeft /></Button>
                         <Button type="submit" variant="ghost" size="icon" aria-label="Mover a la derecha" disabled={index === product.images.length - 1} formAction={moveProductImageAction.bind(null, image.id, product.id, "down")}><ArrowRight /></Button>
@@ -125,14 +122,26 @@ function ProductForm({ product, categories, externalError }: ProductFormProps) {
           <section className="rounded-panel border border-border bg-surface p-5 shadow-soft">
             <h2 className="text-lg font-bold">Precio y publicación</h2>
             <div className="mt-5 grid gap-5">
-              <Field><FieldLabel htmlFor="product-price">Precio UYU</FieldLabel><Input id="product-price" name="price" inputMode="decimal" defaultValue={price} required /><FieldDescription>El servidor lo convierte a unidades menores enteras.</FieldDescription></Field>
+              <Field><FieldLabel htmlFor="product-price">Precio en pesos uruguayos</FieldLabel><Input id="product-price" name="price" inputMode="decimal" defaultValue={price} placeholder="1350" pattern="\d+([.,]\d{1,2})?" required /><FieldDescription>Sin puntos de miles. Para centésimos usá coma: 1350,50.</FieldDescription></Field>
               <Field><FieldLabel htmlFor="product-status">Estado</FieldLabel><select id="product-status" name="status" defaultValue={product?.status ?? "DRAFT"} className="h-12 rounded-panel border border-input bg-surface px-3 text-sm"><option value="DRAFT">Borrador</option><option value="ACTIVE">Publicado</option><option value="ARCHIVED">Archivado</option></select></Field>
               <label className="flex min-h-11 items-center gap-3 rounded-panel bg-muted px-3 text-sm font-semibold"><input type="checkbox" name="featured" defaultChecked={product?.featured ?? false} className="size-4 accent-dark" />Mostrar como destacado</label>
             </div>
           </section>
           <section className="rounded-panel border border-border bg-surface p-5 shadow-soft">
-            <div className="flex gap-3 text-sm text-muted-foreground"><Info className="mt-0.5 size-4 shrink-0" /><p>El stock se administra mediante movimientos auditados.</p></div>
-            {product ? <Button variant="outline" className="mt-4 w-full" asChild><Link href="/admin/inventario">Ver inventario · {product.stockOnHand} u.</Link></Button> : null}
+            <h2 className="text-lg font-bold">Stock</h2>
+            {product ? (
+              <>
+                <p className="mt-3 text-sm"><span className="text-2xl font-bold tabular-nums">{product.stockOnHand}</span> unidades{product.stockOnHand === 0 ? " · se muestra como agotado" : ""}</p>
+                <div className="mt-3 flex gap-3 text-sm text-muted-foreground"><Info className="mt-0.5 size-4 shrink-0" aria-hidden="true" /><p>Los cambios de stock se hacen desde Inventario y quedan registrados.</p></div>
+                <Button variant="outline" className="mt-4 w-full" asChild><Link href="/admin/inventario">Ajustar en Inventario</Link></Button>
+              </>
+            ) : (
+              <Field className="mt-5">
+                <FieldLabel htmlFor="product-stock">Stock inicial</FieldLabel>
+                <Input id="product-stock" name="initialStock" type="number" inputMode="numeric" min={0} max={100000} step={1} defaultValue={0} required />
+                <FieldDescription>Unidades disponibles hoy. Queda registrado como saldo inicial.</FieldDescription>
+              </Field>
+            )}
           </section>
           <div className="grid gap-3">
             {state.error || externalError ? <p role="alert" className="rounded-panel bg-destructive/10 p-3 text-sm text-destructive">{state.error ?? externalError}</p> : null}

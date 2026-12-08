@@ -18,6 +18,7 @@ enum ProductStatus {
 enum ProductMaterial {
   SILVER_925
   SILVER_950
+  GOLD
   SILVER_GOLD
   STONES
 

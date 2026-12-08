@@ -15,7 +15,7 @@ const productImages = {
   },
 } as const;
 
-export const materials: Material[] = ["Plata 925", "Plata 950", "Plata y oro", "Piedras"];
+export const materials: Material[] = ["Plata 925", "Plata 950", "Oro", "Plata y oro", "Piedras"];
 
 export const categories: Category[] = [
   {

@@ -25,11 +25,29 @@ const productInputSchema = z.object({
   name: z.string().trim().min(1).max(160),
   slug: slugSchema,
   description: z.string().trim().min(1).max(5000),
-  material: z.enum(["SILVER_925", "SILVER_950", "SILVER_GOLD", "STONES"]),
+  material: z.enum(["SILVER_925", "SILVER_950", "GOLD", "SILVER_GOLD", "STONES"]),
   priceMinor: minorUnitsSchema,
   status: z.enum(["DRAFT", "ACTIVE", "ARCHIVED"]),
   isFeatured: z.boolean(),
 });
+
+// Sólo en el alta: el saldo inicial se registra como movimiento OPENING_BALANCE.
+// Después, el stock cambia únicamente desde Inventario.
+const MAX_INITIAL_STOCK = 100_000;
+const productCreateInputSchema = productInputSchema.extend({
+  initialStock: z.number().int().min(0).max(MAX_INITIAL_STOCK),
+});
+
+function slugFromName(name: string) {
+  return name
+    .normalize("NFD")
+    .replace(/\p{M}/gu, "")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 180)
+    .replace(/-+$/g, "");
+}
 
 const productImageInputSchema = z.object({
   productId: z.string().uuid(),
@@ -98,8 +116,12 @@ export {
   orderRequestInputSchema,
   orderRequestItemSchema,
   productImageInputSchema,
+  productCreateInputSchema,
   productImageFileSchema,
   productInputSchema,
+  slugFromName,
   storeSettingsSchema,
+  allowedProductImageTypes,
+  MAX_INITIAL_STOCK,
   MAX_PRODUCT_IMAGE_BYTES,
 };

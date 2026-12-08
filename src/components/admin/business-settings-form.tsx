@@ -24,7 +24,6 @@ function BusinessSettingsForm({ settings }: BusinessSettingsFormProps) {
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <AdminPageHeader
-        eyebrow="Preferencias"
         title="Configuración del negocio"
         description="Configurá el destino y el texto base utilizado por las solicitudes públicas."
       />

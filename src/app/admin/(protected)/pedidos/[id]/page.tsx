@@ -37,7 +37,6 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <Button variant="ghost" size="sm" className="w-fit" asChild><Link href="/admin/pedidos"><ArrowLeft aria-hidden="true" /> Volver a pedidos</Link></Button>
       <AdminPageHeader
-        eyebrow="Detalle del pedido"
         title={order.publicNumber}
         description={`Creado ${formatAdminDateTime(order.createdAt)} · ${order.contactLabel}`}
         action={<StatusBadge status={order.status} className="px-3 py-2" />}

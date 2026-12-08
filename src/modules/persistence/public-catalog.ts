@@ -10,7 +10,7 @@ import { materialLabels, type Category, type Product } from "@/modules/catalog";
 const publicCatalogFilterSchema = z.object({
   q: z.string().trim().max(100).optional().default(""),
   category: z.string().trim().max(120).optional(),
-  material: z.array(z.enum(["SILVER_925", "SILVER_950", "SILVER_GOLD", "STONES"])).optional(),
+  material: z.array(z.enum(["SILVER_925", "SILVER_950", "GOLD", "SILVER_GOLD", "STONES"])).optional(),
   price: z.enum(["under-3000", "3000-4000", "over-4000"]).optional(),
   availableOnly: z.boolean().optional().default(false),
   sort: z.enum(["featured", "newest", "price-asc", "price-desc"]).optional().default("featured"),
@@ -50,12 +50,25 @@ async function listPublicCategories(): Promise<Category[]> {
   const categories = await getPrisma().category.findMany({
     where: { isActive: true },
     orderBy: [{ sortOrder: "asc" }, { name: "asc" }],
+    include: {
+      // Portada: primera foto del producto activo más relevante de la categoría.
+      products: {
+        where: { status: "ACTIVE", images: { some: {} } },
+        orderBy: [{ isFeatured: "desc" }, { createdAt: "desc" }],
+        take: 1,
+        select: { images: { orderBy: { sortOrder: "asc" }, take: 1, select: { secureUrl: true } } },
+      },
+    },
   });
-  return categories.map((category) => ({
-    slug: category.slug,
-    name: category.name,
-    description: category.description ?? "",
-  }));
+  return categories.map((category) => {
+    const cover = category.products[0]?.images[0];
+    return {
+      slug: category.slug,
+      name: category.name,
+      description: category.description ?? "",
+      image: cover ? cloudinaryDeliveryUrl(cover.secureUrl, 800) : undefined,
+    };
+  });
 }
 
 async function getPublicCategoryBySlug(slug: string): Promise<Category | null> {

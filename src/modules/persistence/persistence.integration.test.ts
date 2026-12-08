@@ -8,8 +8,15 @@ import { authorizeAdminSession } from "@/modules/auth/authorization";
 import { decryptAdminSession, encryptAdminSession } from "@/modules/auth/session-token";
 import { cancelOrder, completeOrder, confirmOrder, OrderStockError } from "@/modules/persistence/order-service";
 import { adjustInventory, InsufficientStockError } from "@/modules/persistence/inventory-service";
-import { CatalogConflictError, deleteCategory, deleteProduct } from "@/modules/persistence/catalog-service";
-import { addProductImages, moveProductImage, removeProductImage, type MediaPort } from "@/modules/persistence/product-image-service";
+import { bootstrapInitialAdmin } from "@/modules/auth/bootstrap";
+import { CatalogConflictError, createProduct, deleteCategory, deleteProduct, updateProduct } from "@/modules/persistence/catalog-service";
+import {
+  addProductImages,
+  moveProductImage,
+  removeProductImage,
+  setProductCoverImage,
+  type MediaPort,
+} from "@/modules/persistence/product-image-service";
 import { listPublicProducts } from "@/modules/persistence/public-catalog";
 import { createOrderRequest, OrderRequestError } from "@/modules/persistence/order-request-service";
 import {
@@ -75,7 +82,7 @@ afterAll(async () => {
     select: { id: true },
   });
   const orderIds = orders.map((order) => order.id);
-  await prisma.inventoryMovement.deleteMany({ where: { OR: [{ orderId: { in: orderIds } }, { productId }] } });
+  await prisma.inventoryMovement.deleteMany({ where: { OR: [{ orderId: { in: orderIds } }, { product: { categoryId } }] } });
   await prisma.orderStatusHistory.deleteMany({ where: { orderId: { in: orderIds } } });
   await prisma.orderItem.deleteMany({ where: { orderId: { in: orderIds } } });
   await prisma.order.deleteMany({ where: { id: { in: orderIds } } });
@@ -339,5 +346,71 @@ describe("PostgreSQL persistence and authorization", () => {
     await expect(
       consumePublicOrderRateLimit(publicThrottleKey, new Date(start.getTime() + PUBLIC_ORDER_WINDOW_MS + 1)),
     ).resolves.toBeUndefined();
+  });
+  it("crea un producto con stock inicial auditado y lo publica sin redeploy", async () => {
+    const base = {
+      categoryId, name: "Anillo alta admin", slug: `alta-admin-${suffix}`, description: "Alta desde el panel",
+      material: "SILVER_950", priceMinor: "135075", status: "DRAFT", isFeatured: false,
+    };
+    const created = await createProduct({ ...base, sku: `ALTA-${suffix}`, initialStock: 3 }, userId);
+    expect(created.stockOnHand).toBe(3);
+    const movements = await prisma.inventoryMovement.findMany({ where: { productId: created.id } });
+    expect(movements).toHaveLength(1);
+    expect(movements[0]).toMatchObject({ type: "OPENING_BALANCE", quantityDelta: 3, balanceAfter: 3, userId });
+
+    expect((await listPublicProducts({ q: "Anillo alta admin" })).map((item) => item.id)).not.toContain(created.id);
+    const published = await updateProduct(created.id, { ...base, sku: `ALTA-${suffix}`, priceMinor: "149900", status: "ACTIVE" });
+    expect(published.priceMinor).toBe(149900n);
+    expect(published.stockOnHand).toBe(3);
+    const visible = await listPublicProducts({ q: "Anillo alta admin" });
+    expect(visible.find((item) => item.id === created.id)?.priceMinor).toBe("149900");
+
+    const withoutStock = await createProduct({ ...base, sku: `ALTA-CERO-${suffix}`, slug: `alta-cero-${suffix}`, initialStock: 0 }, userId);
+    expect(withoutStock.stockOnHand).toBe(0);
+    expect(await prisma.inventoryMovement.count({ where: { productId: withoutStock.id } })).toBe(0);
+  });
+
+  it("rechaza SKU duplicado, stock inicial negativo y precio inválido sin crear registros", async () => {
+    const base = {
+      categoryId, name: "Pieza duplicada", description: "Validación", material: "SILVER_925",
+      priceMinor: "1000", status: "DRAFT", isFeatured: false, initialStock: 1,
+    };
+    await createProduct({ ...base, sku: `DUP-${suffix}`, slug: `dup-a-${suffix}` }, userId);
+    await expect(createProduct({ ...base, sku: `dup-${suffix}`, slug: `dup-b-${suffix}` }, userId)).rejects.toMatchObject({ code: "P2002" });
+    await expect(createProduct({ ...base, sku: `NEG-${suffix}`, slug: `neg-${suffix}`, initialStock: -1 }, userId)).rejects.toThrow();
+    await expect(createProduct({ ...base, sku: `PRICE-${suffix}`, slug: `price-${suffix}`, priceMinor: "-5" }, userId)).rejects.toThrow();
+    expect(await prisma.product.count({ where: { slug: { in: [`dup-b-${suffix}`, `neg-${suffix}`, `price-${suffix}`] } } })).toBe(0);
+  });
+
+  it("elige cualquier imagen como portada conservando el orden del resto", async () => {
+    let sequence = 100;
+    const media: MediaPort = {
+      async upload() { sequence += 1; return { cloudinaryPublicId: `integration/${suffix}/${sequence}`, secureUrl: `https://res.cloudinary.com/demo/image/upload/image-${sequence}.webp`, width: 800, height: 800, format: "webp" }; },
+      async remove() {},
+    };
+    const product = await prisma.product.create({
+      data: { categoryId, sku: `COVER-${suffix}`.toUpperCase(), name: "Portada", slug: `cover-${suffix}`, description: "Portada", priceMinor: 1n },
+    });
+    const images = [];
+    for (let index = 0; index < 3; index += 1) images.push(...(await addProductImages(product.id, [{}], "Portada", media)));
+    await setProductCoverImage(images[2].id);
+    const ordered = await prisma.productImage.findMany({ where: { productId: product.id }, orderBy: { sortOrder: "asc" } });
+    expect(ordered.map((image) => image.id)).toEqual([images[2].id, images[0].id, images[1].id]);
+    expect(ordered.map((image) => image.sortOrder)).toEqual([0, 1, 2]);
+    const [publicProduct] = await listPublicProducts({ q: "Portada", take: 50 }).then((items) => items.filter((item) => item.id === product.id));
+    expect(publicProduct).toBeUndefined();
+  });
+
+  it("el bootstrap no sobrescribe ni crea administradores si ya existe uno", async () => {
+    const before = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
+    const count = await prisma.user.count();
+    const result = await bootstrapInitialAdmin(prisma, {
+      email: before.email, name: "Otro nombre", password: "una-contraseña-nueva-de-prueba",
+    });
+    expect(result).toBe("skipped");
+    expect(await prisma.user.count()).toBe(count);
+    const after = await prisma.user.findUniqueOrThrow({ where: { id: userId } });
+    expect(after.passwordHash).toBe(before.passwordHash);
+    expect(after.name).toBe(before.name);
   });
 });

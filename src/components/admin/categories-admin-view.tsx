@@ -46,7 +46,6 @@ function CategoriesAdminView({ categories, error }: { categories: AdminCategory[
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
       <AdminPageHeader
-        eyebrow="Organización del catálogo"
         title="Categorías"
         description="Definí la navegación y el estado de las categorías persistidas."
         action={

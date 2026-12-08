@@ -60,4 +60,35 @@ async function adjustInventory(input: unknown, adminUserId: string) {
   return movement;
 }
 
-export { adjustInventory, InsufficientStockError, ProductNotFoundError };
+/**
+ * Registra el stock con el que se da de alta un producto. Debe ejecutarse dentro
+ * de la misma transacción que crea el producto; la clave única impide duplicarlo.
+ */
+async function recordOpeningBalance(
+  tx: Prisma.TransactionClient,
+  input: { productId: string; quantity: number; adminUserId: string },
+) {
+  if (!Number.isInteger(input.quantity) || input.quantity < 0) {
+    throw new RangeError("El stock inicial debe ser un entero no negativo");
+  }
+  if (input.quantity === 0) return null;
+
+  const product = await tx.product.update({
+    where: { id: input.productId },
+    data: { stockOnHand: { increment: input.quantity } },
+    select: { id: true, stockOnHand: true },
+  });
+  return tx.inventoryMovement.create({
+    data: {
+      productId: product.id,
+      userId: input.adminUserId,
+      type: "OPENING_BALANCE",
+      quantityDelta: input.quantity,
+      balanceAfter: product.stockOnHand,
+      reason: "Stock inicial al crear el producto",
+      idempotencyKey: `opening:${product.id}`,
+    },
+  });
+}
+
+export { adjustInventory, InsufficientStockError, ProductNotFoundError, recordOpeningBalance };
