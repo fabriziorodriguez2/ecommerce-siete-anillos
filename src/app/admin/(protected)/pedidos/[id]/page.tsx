@@ -50,7 +50,7 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
             <div className="mt-5 divide-y divide-border">
               {order.items.map((item) => (
                 <div key={item.productId} className="grid grid-cols-[1fr_auto] gap-4 py-4 first:pt-0 last:pb-0">
-                  <div><p className="font-bold">{item.nameSnapshot}</p><p className="mt-1 text-xs text-muted-foreground">{item.skuSnapshot} · {item.quantity} × {formatUyu(item.unitPriceMinor)}</p></div>
+                  <div><p className="font-bold">{item.nameSnapshot}</p><p className="mt-1 text-xs text-muted-foreground">{item.quantity} × {formatUyu(item.unitPriceMinor)}</p></div>
                   <p className="font-semibold tabular-nums">{formatUyu(multiplyMinor(item.unitPriceMinor, item.quantity))}</p>
                 </div>
               ))}

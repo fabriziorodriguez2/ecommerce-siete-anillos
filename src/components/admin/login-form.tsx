@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import { LockKeyhole, LogIn } from "lucide-react";
+import { useActionState, useState } from "react";
+import { Eye, EyeOff, LockKeyhole, LogIn } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
@@ -12,6 +12,7 @@ const initialState: LoginState = {};
 
 function LoginForm() {
   const [state, formAction, pending] = useActionState(loginAction, initialState);
+  const [showPassword, setShowPassword] = useState(false);
 
   return (
     <form action={formAction} className="mt-8 grid gap-5">
@@ -28,14 +29,19 @@ function LoginForm() {
       </Field>
       <Field>
         <FieldLabel htmlFor="admin-password">Contraseña</FieldLabel>
-        <Input
-          id="admin-password"
-          name="password"
-          type="password"
-          autoComplete="current-password"
-          className="rounded-panel"
-          required
-        />
+        <div className="relative">
+          <Input
+            id="admin-password"
+            name="password"
+            type={showPassword ? "text" : "password"}
+            autoComplete="current-password"
+            className="rounded-panel pr-12"
+            required
+          />
+          <button type="button" className="absolute right-1 top-1/2 grid size-10 -translate-y-1/2 place-items-center rounded-control text-muted-foreground hover:bg-muted hover:text-foreground" aria-label={showPassword ? "Ocultar clave" : "Mostrar clave"} aria-pressed={showPassword} onClick={() => setShowPassword((value) => !value)}>
+            {showPassword ? <EyeOff className="size-4" aria-hidden="true" /> : <Eye className="size-4" aria-hidden="true" />}
+          </button>
+        </div>
       </Field>
 
       {state.error ? (

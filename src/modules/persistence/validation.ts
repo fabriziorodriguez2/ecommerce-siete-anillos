@@ -21,7 +21,6 @@ const categoryInputSchema = z.object({
 
 const productInputSchema = z.object({
   categoryId: z.string().uuid(),
-  sku: z.string().trim().toUpperCase().min(1).max(64).regex(/^[A-Z0-9][A-Z0-9._-]*$/),
   name: z.string().trim().min(1).max(160),
   slug: slugSchema,
   description: z.string().trim().min(1).max(5000),
@@ -35,6 +34,7 @@ const productInputSchema = z.object({
 // Después, el stock cambia únicamente desde Inventario.
 const MAX_INITIAL_STOCK = 100_000;
 const productCreateInputSchema = productInputSchema.extend({
+  creationKey: z.string().uuid(),
   initialStock: z.number().int().min(0).max(MAX_INITIAL_STOCK),
 });
 

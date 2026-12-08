@@ -84,7 +84,11 @@ async function loginAction(_state: LoginState, formData: FormData): Promise<Logi
     return { error: genericLoginError };
   }
 
-  await prisma.authThrottle.deleteMany({ where: { keyHash: { in: keyHashes } } });
+  await prisma.$transaction([
+    prisma.authThrottle.deleteMany({ where: { keyHash: { in: keyHashes } } }),
+    prisma.user.update({ where: { id: user.id }, data: { lastLoginAt: new Date() } }),
+    prisma.adminAuditEvent.create({ data: { actorUserId: user.id, targetUserId: user.id, action: "ADMIN_LOGIN" } }),
+  ]);
   const token = await encryptAdminSession(
     {
       sub: user.id,

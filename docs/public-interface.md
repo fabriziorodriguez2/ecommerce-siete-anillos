@@ -69,7 +69,7 @@ Las capturas de Instagram continúan siendo sólo referencia visual y no se publ
 
 ### Negocio y contenido
 
-- catálogo, SKU, precios, materiales y disponibilidad reales;
+- catálogo, precios, materiales y disponibilidad reales;
 - número oficial de WhatsApp y texto aprobado;
 - costos, plazos, modalidades y políticas de envío;
 - datos de contacto/dirección que la marca decida publicar;

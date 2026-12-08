@@ -21,6 +21,7 @@ Category 1 ─── n Product 1 ─── n ProductImage
 
 AdminUser 1 ─── n InventoryMovement
 AdminUser 1 ─── n OrderStatusEvent
+AdminUser 1 ─── n AdminAuditEvent
 AppSetting (singleton lógico)
 AuthThrottle (sin relación de negocio)
 ```
@@ -37,9 +38,14 @@ AuthThrottle (sin relación de negocio)
 | `password_hash` | text | Argon2id, requerido |
 | `is_active` | boolean | default true |
 | `password_changed_at` | timestamptz | invalida sesiones anteriores si aplica |
+| `last_login_at` | timestamptz nullable | último acceso correcto; no se infiere de intentos fallidos |
 | timestamps | timestamptz | requeridos |
 
 No hay UI pública de registro. El MVP tiene un único rol efectivo `ADMIN`; no se agrega RBAC sin necesidad.
+
+### `admin_audit_events`
+
+Registro append-only de altas, ediciones, activaciones/desactivaciones, cambios y restablecimientos de contraseña e inicios de sesión. Guarda actor, cuenta afectada, acción y fecha; nunca contraseñas, tokens ni contenido sensible.
 
 ### `auth_throttles`
 
@@ -65,7 +71,7 @@ Una categoría con productos no se elimina físicamente; se desactiva.
 |---|---|---|
 | `id` | uuid | PK |
 | `category_id` | uuid | FK restrict a `categories` |
-| `sku` | varchar(64) | único, normalizado |
+| `sku` | varchar(64) | único, generado en servidor y conservado sólo por compatibilidad interna |
 | `name` | varchar(160) | requerido |
 | `slug` | varchar(180) | único |
 | `description` | text | requerido según validación editorial |
@@ -177,7 +183,7 @@ El singleton evita un sistema genérico clave/valor sin tipos.
 
 ## 4. Índices y constraints
 
-- únicos: email normalizado, SKU, slugs, `public_number`, `cloudinary_public_id`, `idempotency_key`, `(order_id, product_id)`;
+- únicos: email normalizado, identificador técnico interno de producto, slugs, `public_number`, `cloudinary_public_id`, `idempotency_key`, `(order_id, product_id)`;
 - catálogo: `(status, category_id, created_at desc)`, `(is_featured, status)` y búsqueda textual GIN sólo si `ILIKE` deja de ser suficiente;
 - imágenes: `(product_id, sort_order)`;
 - órdenes: `(status, created_at desc)` y `public_number`;

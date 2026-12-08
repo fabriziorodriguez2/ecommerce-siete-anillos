@@ -398,6 +398,7 @@ type FieldRefInputType<Model, FieldType> = Model extends never ? never : FieldRe
 
 export const ModelName = {
   User: 'User',
+  AdminAuditEvent: 'AdminAuditEvent',
   AuthThrottle: 'AuthThrottle',
   PublicThrottle: 'PublicThrottle',
   Category: 'Category',
@@ -423,7 +424,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "authThrottle" | "publicThrottle" | "category" | "product" | "productImage" | "order" | "orderItem" | "inventoryMovement" | "orderStatusHistory" | "storeSettings"
+    modelProps: "user" | "adminAuditEvent" | "authThrottle" | "publicThrottle" | "category" | "product" | "productImage" | "order" | "orderItem" | "inventoryMovement" | "orderStatusHistory" | "storeSettings"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -498,6 +499,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         count: {
           args: Prisma.UserCountArgs<ExtArgs>
           result: runtime.Types.Utils.Optional<Prisma.UserCountAggregateOutputType> | number
+        }
+      }
+    }
+    AdminAuditEvent: {
+      payload: Prisma.$AdminAuditEventPayload<ExtArgs>
+      fields: Prisma.AdminAuditEventFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.AdminAuditEventFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.AdminAuditEventFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        findFirst: {
+          args: Prisma.AdminAuditEventFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.AdminAuditEventFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        findMany: {
+          args: Prisma.AdminAuditEventFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>[]
+        }
+        create: {
+          args: Prisma.AdminAuditEventCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        createMany: {
+          args: Prisma.AdminAuditEventCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.AdminAuditEventCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>[]
+        }
+        delete: {
+          args: Prisma.AdminAuditEventDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        update: {
+          args: Prisma.AdminAuditEventUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        deleteMany: {
+          args: Prisma.AdminAuditEventDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.AdminAuditEventUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.AdminAuditEventUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>[]
+        }
+        upsert: {
+          args: Prisma.AdminAuditEventUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$AdminAuditEventPayload>
+        }
+        aggregate: {
+          args: Prisma.AdminAuditEventAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateAdminAuditEvent>
+        }
+        groupBy: {
+          args: Prisma.AdminAuditEventGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminAuditEventGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.AdminAuditEventCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AdminAuditEventCountAggregateOutputType> | number
         }
       }
     }
@@ -1287,11 +1362,23 @@ export const UserScalarFieldEnum = {
   passwordHash: 'passwordHash',
   isActive: 'isActive',
   passwordChangedAt: 'passwordChangedAt',
+  lastLoginAt: 'lastLoginAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
 } as const
 
 export type UserScalarFieldEnum = (typeof UserScalarFieldEnum)[keyof typeof UserScalarFieldEnum]
+
+
+export const AdminAuditEventScalarFieldEnum = {
+  id: 'id',
+  actorUserId: 'actorUserId',
+  targetUserId: 'targetUserId',
+  action: 'action',
+  createdAt: 'createdAt'
+} as const
+
+export type AdminAuditEventScalarFieldEnum = (typeof AdminAuditEventScalarFieldEnum)[keyof typeof AdminAuditEventScalarFieldEnum]
 
 
 export const AuthThrottleScalarFieldEnum = {
@@ -1757,6 +1844,7 @@ export interface PrismaClientOptionsWithAdapter extends PrismaClientBaseOptions 
 export type PrismaClientOptions = PrismaClientOptionsWithAccelerateUrl | PrismaClientOptionsWithAdapter
 export type GlobalOmitConfig = {
   user?: Prisma.UserOmit
+  adminAuditEvent?: Prisma.AdminAuditEventOmit
   authThrottle?: Prisma.AuthThrottleOmit
   publicThrottle?: Prisma.PublicThrottleOmit
   category?: Prisma.CategoryOmit

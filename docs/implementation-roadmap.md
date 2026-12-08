@@ -90,7 +90,7 @@ No se desarrolla en este documento una estimación de calendario: depende de dis
 ### Salida / aceptación
 
 - admin puede crear categoría y producto, cargar/reordenar fotos y publicarlo;
-- SKU/slug duplicados y entradas inválidas muestran error útil;
+- slug duplicado y entradas inválidas muestran error útil;
 - ajuste de stock exige motivo y crea un único movimiento;
 - producto referenciado se archiva, no destruye historia;
 - fallo de Cloudinary/DB no deja el producto en estado engañoso y existe estrategia para huérfanos.

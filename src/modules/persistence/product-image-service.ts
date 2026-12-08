@@ -44,7 +44,15 @@ async function addProductImages(
       ),
     );
   } catch (error: unknown) {
-    await Promise.allSettled(uploaded.map((image) => media.remove(image.cloudinaryPublicId)));
+    const cleanup = await Promise.allSettled(uploaded.map((image) => media.remove(image.cloudinaryPublicId)));
+    cleanup.forEach((result, index) => {
+      if (result.status === "rejected") {
+        logger.error("cloudinary_orphan_cleanup_failed", {
+          productId,
+          publicId: uploaded[index]?.cloudinaryPublicId,
+        });
+      }
+    });
     throw error;
   }
 }

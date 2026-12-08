@@ -10,7 +10,7 @@ Ingresar en `/admin/login` con la cuenta entregada por un canal seguro. No compa
 
 ## Productos
 
-- Crear en `/admin/productos/nuevo` con nombre, SKU único, categoría, material, descripción, precio en pesos y stock inicial. El slug (parte de la URL) es opcional: si queda vacío se genera desde el nombre.
+- Crear en `/admin/productos/nuevo` con nombre, categoría, material, descripción, precio en pesos, stock inicial y fotografías. El slug (parte de la URL) es opcional: si queda vacío se genera desde el nombre.
 - El precio se escribe en pesos, sin puntos de miles; los centésimos van con coma (`1350,50`). Se guarda en centésimos enteros.
 - El stock inicial queda registrado como movimiento “saldo inicial”. Después, el stock sólo se cambia desde Inventario.
 - `Borrador` no aparece en la tienda; `Publicado` sí; `Archivado` conserva historial y deja de venderse. Los cambios se ven en la tienda apenas se guardan.

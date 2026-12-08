@@ -4,6 +4,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { PrismaClient } from "@/generated/prisma/client";
+import { AdminUserConflictError, setAdminUserActive } from "@/modules/admin-users/service";
 import { authorizeAdminSession } from "@/modules/auth/authorization";
 import { decryptAdminSession, encryptAdminSession } from "@/modules/auth/session-token";
 import { cancelOrder, completeOrder, confirmOrder, OrderStockError } from "@/modules/persistence/order-service";
@@ -90,6 +91,7 @@ afterAll(async () => {
   await prisma.category.delete({ where: { id: categoryId } });
   if (createdStoreSettings) await prisma.storeSettings.deleteMany({ where: { updatedById: userId } });
   await prisma.publicThrottle.deleteMany({ where: { keyHash: publicThrottleKey } });
+  await prisma.adminAuditEvent.deleteMany({ where: { OR: [{ actorUserId: userId }, { targetUserId: userId }] } });
   await prisma.user.delete({ where: { id: userId } });
   await prisma.$disconnect();
 });
@@ -267,7 +269,7 @@ describe("PostgreSQL persistence and authorization", () => {
     };
     const [first, second] = await Promise.all([createOrderRequest(input), createOrderRequest(input)]);
     expect(first.publicNumber).toBe(second.publicNumber);
-    expect(first.message).toContain(product.sku);
+    expect(first.message).not.toContain(product.sku);
     expect(first.message).toContain("$ 3.998");
 
     const orders = await prisma.order.findMany({ where: { publicNumber: first.publicNumber }, include: { items: true, statusHistory: true } });
@@ -355,34 +357,55 @@ describe("PostgreSQL persistence and authorization", () => {
       categoryId, name: "Anillo alta admin", slug: `alta-admin-${suffix}`, description: "Alta desde el panel",
       material: "SILVER_950", priceMinor: "135075", status: "DRAFT", isFeatured: false,
     };
-    const created = await createProduct({ ...base, sku: `ALTA-${suffix}`, initialStock: 3 }, userId);
+    const created = await createProduct({ ...base, creationKey: randomUUID(), initialStock: 3 }, userId);
     expect(created.stockOnHand).toBe(3);
     const movements = await prisma.inventoryMovement.findMany({ where: { productId: created.id } });
     expect(movements).toHaveLength(1);
     expect(movements[0]).toMatchObject({ type: "OPENING_BALANCE", quantityDelta: 3, balanceAfter: 3, userId });
 
     expect((await listPublicProducts({ q: "Anillo alta admin" })).map((item) => item.id)).not.toContain(created.id);
-    const published = await updateProduct(created.id, { ...base, sku: `ALTA-${suffix}`, priceMinor: "149900", status: "ACTIVE" });
+    const published = await updateProduct(created.id, { ...base, priceMinor: "149900", status: "ACTIVE" });
     expect(published.priceMinor).toBe(149900n);
     expect(published.stockOnHand).toBe(3);
     const visible = await listPublicProducts({ q: "Anillo alta admin" });
     expect(visible.find((item) => item.id === created.id)?.priceMinor).toBe("149900");
 
-    const withoutStock = await createProduct({ ...base, sku: `ALTA-CERO-${suffix}`, slug: `alta-cero-${suffix}`, initialStock: 0 }, userId);
+    const withoutStock = await createProduct({ ...base, creationKey: randomUUID(), slug: `alta-cero-${suffix}`, initialStock: 0 }, userId);
     expect(withoutStock.stockOnHand).toBe(0);
     expect(await prisma.inventoryMovement.count({ where: { productId: withoutStock.id } })).toBe(0);
   });
 
-  it("rechaza SKU duplicado, stock inicial negativo y precio inválido sin crear registros", async () => {
+  it("invalida sesiones al desactivar y nunca deja al sistema sin administradores activos", async () => {
+    const secondary = await prisma.user.create({
+      data: { email: `secondary-${suffix}@example.invalid`, name: "Secondary Admin", passwordHash: "integration-only" },
+    });
+    try {
+      const before = await prisma.user.findUniqueOrThrow({ where: { id: secondary.id } });
+      await setAdminUserActive(secondary.id, false, userId);
+      const after = await prisma.user.findUniqueOrThrow({ where: { id: secondary.id } });
+      expect(after.isActive).toBe(false);
+      expect(after.passwordChangedAt.getTime()).toBeGreaterThanOrEqual(before.passwordChangedAt.getTime());
+      await expect(setAdminUserActive(userId, false, secondary.id)).rejects.toBeInstanceOf(AdminUserConflictError);
+      expect((await prisma.user.findUniqueOrThrow({ where: { id: userId } })).isActive).toBe(true);
+    } finally {
+      await prisma.adminAuditEvent.deleteMany({ where: { OR: [{ actorUserId: secondary.id }, { targetUserId: secondary.id }] } });
+      await prisma.user.delete({ where: { id: secondary.id } });
+    }
+  });
+
+  it("hace el alta idempotente y rechaza slug duplicado, stock negativo y precio inválido", async () => {
     const base = {
       categoryId, name: "Pieza duplicada", description: "Validación", material: "SILVER_925",
       priceMinor: "1000", status: "DRAFT", isFeatured: false, initialStock: 1,
     };
-    await createProduct({ ...base, sku: `DUP-${suffix}`, slug: `dup-a-${suffix}` }, userId);
-    await expect(createProduct({ ...base, sku: `dup-${suffix}`, slug: `dup-b-${suffix}` }, userId)).rejects.toMatchObject({ code: "P2002" });
-    await expect(createProduct({ ...base, sku: `NEG-${suffix}`, slug: `neg-${suffix}`, initialStock: -1 }, userId)).rejects.toThrow();
-    await expect(createProduct({ ...base, sku: `PRICE-${suffix}`, slug: `price-${suffix}`, priceMinor: "-5" }, userId)).rejects.toThrow();
-    expect(await prisma.product.count({ where: { slug: { in: [`dup-b-${suffix}`, `neg-${suffix}`, `price-${suffix}`] } } })).toBe(0);
+    const creationKey = randomUUID();
+    const first = await createProduct({ ...base, creationKey, slug: `dup-a-${suffix}` }, userId);
+    const retried = await createProduct({ ...base, creationKey, slug: `dup-a-${suffix}` }, userId);
+    expect(retried.id).toBe(first.id);
+    await expect(createProduct({ ...base, creationKey: randomUUID(), slug: `dup-a-${suffix}` }, userId)).rejects.toMatchObject({ code: "P2002" });
+    await expect(createProduct({ ...base, creationKey: randomUUID(), slug: `neg-${suffix}`, initialStock: -1 }, userId)).rejects.toThrow();
+    await expect(createProduct({ ...base, creationKey: randomUUID(), slug: `price-${suffix}`, priceMinor: "-5" }, userId)).rejects.toThrow();
+    expect(await prisma.product.count({ where: { slug: { in: [`neg-${suffix}`, `price-${suffix}`] } } })).toBe(0);
   });
 
   it("elige cualquier imagen como portada conservando el orden del resto", async () => {
@@ -402,6 +425,26 @@ describe("PostgreSQL persistence and authorization", () => {
     expect(ordered.map((image) => image.sortOrder)).toEqual([0, 1, 2]);
     const [publicProduct] = await listPublicProducts({ q: "Portada", take: 50 }).then((items) => items.filter((item) => item.id === product.id));
     expect(publicProduct).toBeUndefined();
+  });
+
+  it("compensa en Cloudinary si la metadata de una imagen no puede persistirse", async () => {
+    const removed: string[] = [];
+    const beforeCount = await prisma.productImage.count({ where: { productId } });
+    const media: MediaPort = {
+      async upload() {
+        return {
+          cloudinaryPublicId: `integration/${suffix}/invalid-metadata`,
+          secureUrl: "https://example.invalid/not-cloudinary.webp",
+          width: 800,
+          height: 800,
+          format: "webp",
+        };
+      },
+      async remove(publicId) { removed.push(publicId); },
+    };
+    await expect(addProductImages(productId, [{}], "Producto", media)).rejects.toThrow();
+    expect(removed).toEqual([`integration/${suffix}/invalid-metadata`]);
+    expect(await prisma.productImage.count({ where: { productId } })).toBe(beforeCount);
   });
 
   it("el bootstrap no sobrescribe ni crea administradores si ya existe uno", async () => {

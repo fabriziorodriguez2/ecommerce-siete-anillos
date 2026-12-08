@@ -20,6 +20,7 @@ Crear una tienda de joyería profesional para Siete Anillos, Montevideo, con cat
 - creación segura de una solicitud y apertura de WhatsApp con resumen e identificador;
 - información de contacto y envíos a todo Uruguay;
 - login exclusivo para administradores;
+- gestión privada de cuentas administradoras, activación y restablecimiento seguro de contraseña;
 - dashboard con conteos operativos básicos;
 - alta, edición, publicación/despublicación y consulta de productos;
 - categorías: alta, edición, activación/desactivación y orden;
@@ -80,8 +81,8 @@ Esas exclusiones no deben aparecer como controles inactivos ni tablas “por si 
 ### RF-06 — Administración y catálogo
 
 - Sólo una sesión de administrador válida accede al panel o ejecuta mutaciones.
-- Productos: nombre, slug, SKU, descripción, categoría, precio, stock, destacado, estado e imágenes.
-- SKU y slug son únicos. Precio no puede ser negativo. Stock nunca puede quedar negativo.
+- Productos: nombre, slug, descripción, categoría, precio, stock, destacado, estado e imágenes.
+- El identificador técnico de compatibilidad se genera en servidor y no forma parte de la experiencia. El slug es único. Precio no puede ser negativo. Stock nunca puede quedar negativo.
 - Despublicar conserva historial de órdenes; eliminar físicamente un producto referenciado no está permitido.
 
 ### RF-07 — Inventario
@@ -143,7 +144,7 @@ Antes de cargar contenido real deben confirmarse, sin bloquear la arquitectura:
 - número de WhatsApp y redacción final del mensaje;
 - datos de contacto y texto exacto de envíos;
 - política sobre mostrar productos agotados;
-- catálogo/categorías iniciales, precios, SKU y stock de apertura;
+- catálogo/categorías iniciales, precios y stock de apertura;
 - licencia o reemplazo vectorial del logo y derechos de las fotografías;
 - qué condición operativa permite marcar una orden `COMPLETED`.
 

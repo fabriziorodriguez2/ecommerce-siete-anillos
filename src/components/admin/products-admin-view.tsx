@@ -29,9 +29,7 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
     return products.filter(
       (product) =>
         (status === "ALL" || product.status === status) &&
-        (!normalized ||
-          product.name.toLocaleLowerCase("es").includes(normalized) ||
-          product.sku.toLocaleLowerCase("es").includes(normalized)),
+        (!normalized || product.name.toLocaleLowerCase("es").includes(normalized)),
     );
   }, [products, query, status]);
 
@@ -57,7 +55,7 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               className="rounded-panel pl-10"
-              placeholder="Nombre o SKU"
+              placeholder="Nombre del producto"
             />
           </div>
         </div>
@@ -89,7 +87,6 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold">{product.name}</h2>
-                  <p className="text-xs text-muted-foreground">{product.sku}</p>
                 </div>
                 <StatusBadge status={product.status} />
               </div>
@@ -110,7 +107,6 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
           <AdminTableHead>
             <tr>
               <AdminTableHeaderCell>Producto</AdminTableHeaderCell>
-              <AdminTableHeaderCell>SKU</AdminTableHeaderCell>
               <AdminTableHeaderCell>Estado</AdminTableHeaderCell>
               <AdminTableHeaderCell>Precio</AdminTableHeaderCell>
               <AdminTableHeaderCell>Stock</AdminTableHeaderCell>
@@ -128,7 +124,6 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
                     <span className="max-w-64 truncate font-bold">{product.name}</span>
                   </div>
                 </AdminTableCell>
-                <AdminTableCell className="font-mono text-xs text-muted-foreground">{product.sku}</AdminTableCell>
                 <AdminTableCell><StatusBadge status={product.status} /></AdminTableCell>
                 <AdminTableCell className="tabular-nums">{formatUyu(product.priceMinor)}</AdminTableCell>
                 <AdminTableCell className="font-bold tabular-nums">{product.stockOnHand}</AdminTableCell>

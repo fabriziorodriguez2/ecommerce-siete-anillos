@@ -41,8 +41,48 @@ test("protege administración y entrega cabeceras de seguridad", async ({ browse
   const page = await context.newPage();
   await page.goto("/admin/productos");
   await expect(page).toHaveURL(/\/admin\/login/);
-  await expect(page.getByRole("heading", { name: "Ingresar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Bienvenido de nuevo" })).toBeVisible();
   await context.close();
+});
+
+test("gestiona administradores e invalida una cuenta desactivada", async ({ page }) => {
+  const suffix = Date.now().toString(36);
+  const email = `qa-user-${suffix}@example.invalid`;
+  await login(page);
+  await page.goto("/admin/usuarios");
+  await page.getByLabel("Nombre", { exact: true }).first().fill(`Admin QA ${suffix}`);
+  await page.getByLabel("Correo", { exact: true }).first().fill(email);
+  await page.getByLabel("Contraseña inicial").fill("Qa-Temporary-Password-2026!");
+  await page.getByRole("button", { name: "Crear administrador" }).click();
+  const account = page.getByRole("article").filter({ hasText: email });
+  await expect(account).toContainText("Activo");
+
+  await account.getByText("Editar datos").click();
+  await account.getByLabel("Nombre").fill(`Administración QA ${suffix}`);
+  await account.getByRole("button", { name: "Guardar datos" }).click();
+  await expect(page.getByRole("article").filter({ hasText: email })).toContainText(`Administración QA ${suffix}`);
+
+  const updated = page.getByRole("article").filter({ hasText: email });
+  await updated.getByRole("button", { name: "Desactivar" }).click();
+  await expect(page.getByRole("article").filter({ hasText: email })).toContainText("Inactivo");
+});
+
+test("el menú administrativo se cierra al navegar en anchos móviles", async ({ page }) => {
+  await login(page);
+  for (const width of [320, 375, 768]) {
+    await page.setViewportSize({ width, height: 844 });
+    await page.goto("/admin");
+    await page.getByRole("button", { name: "Abrir navegación administrativa" }).click();
+    const dialog = page.getByRole("dialog", { name: "Navegación administrativa" });
+    await expect(dialog).toBeVisible();
+    await dialog.getByRole("link", { name: "Productos" }).click();
+    await expect(page).toHaveURL(/\/admin\/productos$/);
+    await expect(dialog).not.toBeVisible();
+  }
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto("/admin");
+  await expect(page.getByRole("button", { name: "Abrir navegación administrativa" })).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Navegación administrativa" })).toBeVisible();
 });
 
 test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page }) => {
@@ -52,7 +92,6 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   const categorySlug = `qa-${suffix}`;
   const productName = `Producto demostrativo QA ${suffix}`;
   const productSlug = `producto-demo-qa-${suffix}`;
-  const sku = `QA-${suffix}`.toUpperCase();
 
   await login(page);
 
@@ -67,7 +106,6 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
 
   await page.goto("/admin/productos/nuevo");
   await page.getByLabel("Nombre").fill(productName);
-  await page.getByLabel("SKU").fill(sku);
   await page.getByLabel("Slug").fill(productSlug);
   await page.getByLabel("Categoría").selectOption({ label: categoryName });
   await page.getByLabel("Material").selectOption("SILVER_925");
@@ -113,7 +151,7 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   await page.goto("/catalogo");
   await page.getByLabel("Buscar productos").fill(productName);
   await expect(page.getByText("1 resultado")).toBeVisible();
-  await page.getByLabel(categoryName).check();
+  await page.getByRole("radio", { name: categoryName, exact: true }).check();
   await page.getByLabel("Plata 925").check();
   await expect(page.getByRole("link", { name: new RegExp(productName) })).toBeVisible();
   await page.getByRole("link", { name: new RegExp(productName) }).click();
@@ -140,7 +178,7 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   expect(continuation).not.toBeNull();
   const request = JSON.parse(continuation as string) as { publicNumber: string; message: string };
   expect(request.publicNumber).toMatch(/^SA-[A-F0-9]{12}$/);
-  await expect(page.getByRole("heading", { name: `Solicitud ${request.publicNumber}` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: `Referencia ${request.publicNumber}` })).toBeVisible();
   expect(decodeURIComponent(whatsappUrl)).toContain(request.publicNumber);
   expect(request.message).toContain(productName);
   expect(request.message).toContain("$ 1.350,75");
@@ -177,7 +215,7 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
 test("catálogo a 320 px no desborda y no presenta violaciones axe críticas", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/catalogo");
-  await expect(page.getByRole("heading", { name: "Joyas", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Joyas para explorar" })).toBeVisible();
   const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(hasOverflow).toBe(false);
   const results = await new AxeBuilder({ page })

@@ -8,7 +8,6 @@ export type OrderStatus = "AWAITING_CONTACT" | "CONFIRMED" | "COMPLETED" | "CANC
 export type AdminProduct = {
   id: string;
   slug: string;
-  sku: string;
   name: string;
   categorySlug: string;
   material: Material;
@@ -34,7 +33,6 @@ export type AdminCategory = {
 export type AdminOrderItem = {
   productId: string;
   nameSnapshot: string;
-  skuSnapshot: string;
   unitPriceMinor: string;
   quantity: number;
 };

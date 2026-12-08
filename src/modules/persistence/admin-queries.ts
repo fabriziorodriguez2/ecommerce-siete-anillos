@@ -14,7 +14,7 @@ function mapAdminProduct(product: {
   images: { id: string; secureUrl: string; altText: string }[]; updatedAt: Date;
 }): AdminProduct {
   return {
-    id: product.id, slug: product.slug, sku: product.sku, name: product.name,
+    id: product.id, slug: product.slug, name: product.name,
     material: materialLabels[product.material], categorySlug: product.category.slug,
     priceMinor: product.priceMinor.toString(), stockOnHand: product.stockOnHand,
     status: product.status, featured: product.isFeatured, description: product.description,
@@ -84,7 +84,7 @@ function mapAdminOrder(order: AdminOrderRecord): AdminOrder {
     contactLabel: order.customerName ?? "Contacto no registrado",
     status: order.status, createdAt: order.createdAt.toISOString(), subtotalMinor: order.subtotalMinor.toString(),
     items: order.items.map((item) => ({ productId: item.productId, nameSnapshot: item.nameSnapshot,
-      skuSnapshot: item.skuSnapshot, unitPriceMinor: item.unitPriceMinor.toString(), quantity: item.quantity })),
+      unitPriceMinor: item.unitPriceMinor.toString(), quantity: item.quantity })),
     events: order.statusHistory.map((event) => ({ id: event.id,
       label: orderStatusLabels[event.toStatus],
       detail: event.reason ?? "Cambio registrado por el sistema administrativo.", occurredAt: event.createdAt.toISOString() })),

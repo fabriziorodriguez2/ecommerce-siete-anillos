@@ -60,7 +60,6 @@ function toContinuation(order: CreatedOrderRecord): OrderContinuation {
     intro: order.whatsappIntroSnapshot,
     subtotalMinor: order.subtotalMinor.toString(),
     items: order.items.map((item) => ({
-      sku: item.skuSnapshot,
       name: item.nameSnapshot,
       quantity: item.quantity,
       unitPriceMinor: item.unitPriceMinor.toString(),

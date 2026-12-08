@@ -1,7 +1,6 @@
 import { formatUyu } from "@/modules/catalog";
 
 type WhatsAppOrderLine = {
-  sku: string;
   name: string;
   quantity: number;
   unitPriceMinor: string;
@@ -31,7 +30,7 @@ function buildWhatsAppMessage(order: WhatsAppOrder) {
     `Dirección: ${singleLine(order.customerAddress)}`,
     "",
     ...order.items.map(
-      (item) => `• ${item.quantity} × ${singleLine(item.name)} (${item.sku}) — ${formatUyu((BigInt(item.unitPriceMinor) * BigInt(item.quantity)).toString())}`,
+      (item) => `• ${item.quantity} × ${singleLine(item.name)} — ${formatUyu((BigInt(item.unitPriceMinor) * BigInt(item.quantity)).toString())}`,
     ),
     "",
     `Total estimado: ${formatUyu(order.subtotalMinor)}`,

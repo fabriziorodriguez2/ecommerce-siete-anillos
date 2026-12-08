@@ -5,7 +5,7 @@ import { orderRequestInputSchema, productCreateInputSchema, productImageFileSche
 describe("catalog validation", () => {
   it("rechaza precio decimal y material desconocido", () => {
     const result = productInputSchema.safeParse({
-      categoryId: "d9428888-122b-11e1-b85c-61cd3cbb3210", sku: "SKU-1", name: "Pieza",
+      categoryId: "d9428888-122b-11e1-b85c-61cd3cbb3210", name: "Pieza",
       slug: "pieza", description: "Descripción", material: "GOLD", priceMinor: "12.50",
       status: "ACTIVE", isFeatured: false,
     });
@@ -24,8 +24,9 @@ describe("catalog validation", () => {
 
   it("exige stock inicial entero y no negativo en el alta", () => {
     const base = {
-      categoryId: "d9428888-122b-11e1-b85c-61cd3cbb3210", sku: "SKU-1", name: "Pieza", slug: "pieza",
+      categoryId: "d9428888-122b-11e1-b85c-61cd3cbb3210", name: "Pieza", slug: "pieza",
       description: "Descripción", material: "SILVER_925", priceMinor: "1250", status: "DRAFT", isFeatured: false,
+      creationKey: "d9428888-122b-11e1-b85c-61cd3cbb3210",
     };
     expect(productCreateInputSchema.safeParse({ ...base, initialStock: 4 }).success).toBe(true);
     expect(productCreateInputSchema.safeParse({ ...base, initialStock: -1 }).success).toBe(false);

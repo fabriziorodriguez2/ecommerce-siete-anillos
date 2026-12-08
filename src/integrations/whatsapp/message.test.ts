@@ -11,10 +11,10 @@ describe("WhatsApp order message", () => {
       customerAddress: "18 de Julio 1234, Montevideo",
       intro: "Hola, quiero consultar:",
       subtotalMinor: "246800",
-      items: [{ sku: "ANI-1", name: "Anillo", quantity: 2, unitPriceMinor: "123400" }],
+      items: [{ name: "Anillo", quantity: 2, unitPriceMinor: "123400" }],
     });
     expect(message).toContain("SA-ABCDEF123456");
-    expect(message).toContain("2 × Anillo (ANI-1)");
+    expect(message).toContain("2 × Anillo");
     expect(message).toContain("Teléfono: 59899123456");
     expect(message).toContain("Dirección: 18 de Julio 1234, Montevideo");
     expect(message).toContain("$ 2.468");

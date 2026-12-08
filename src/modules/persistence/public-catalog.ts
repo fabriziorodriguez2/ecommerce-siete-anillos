@@ -88,7 +88,6 @@ async function listPublicProducts(input: PublicCatalogFilters = {}): Promise<Pro
           OR: [
             { name: { contains: filters.q, mode: "insensitive" as const } },
             { description: { contains: filters.q, mode: "insensitive" as const } },
-            { sku: { contains: filters.q, mode: "insensitive" as const } },
           ],
         }
       : {}),

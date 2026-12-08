@@ -205,7 +205,7 @@ function CatalogExperience({
             placeholder="Buscar por nombre o descripción"
           />
         </div>
-        <div className="flex gap-3">
+        <div className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-end gap-3 lg:w-auto">
           <Button
             variant="outline"
             className="lg:hidden"
@@ -215,13 +215,13 @@ function CatalogExperience({
           >
             <SlidersHorizontal aria-hidden="true" /> Filtros
           </Button>
-          <div className="grid min-w-48 gap-2">
+          <div className="grid min-w-0 gap-2 lg:min-w-48">
             <FieldLabel htmlFor="sort-order">Ordenar</FieldLabel>
             <select
               id="sort-order"
               value={sortOrder}
               onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-              className="h-12 rounded-control border border-input bg-surface px-4 text-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-champagne/20"
+              className="h-12 min-w-0 w-full rounded-control border border-input bg-surface px-4 text-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-champagne/20"
             >
               <option value="featured">Destacados</option>
               <option value="newest">Nuevos ingresos</option>

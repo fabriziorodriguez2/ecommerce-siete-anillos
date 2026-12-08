@@ -9,6 +9,7 @@
  * 🟢 You can import this file directly.
  */
 export type * from './models/User'
+export type * from './models/AdminAuditEvent'
 export type * from './models/AuthThrottle'
 export type * from './models/PublicThrottle'
 export type * from './models/Category'

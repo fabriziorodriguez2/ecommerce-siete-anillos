@@ -84,7 +84,6 @@ export default async function AdminDashboardPage() {
                   <Link href={`/admin/productos/${product.id}`} className="block truncate text-sm font-bold hover:underline">
                     {product.name}
                   </Link>
-                  <p className="text-xs text-muted-foreground">{product.sku}</p>
                 </div>
                 <span className="shrink-0 text-sm font-bold tabular-nums">{product.stockOnHand} u.</span>
               </li>

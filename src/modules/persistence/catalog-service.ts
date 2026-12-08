@@ -11,13 +11,30 @@ import {
 
 class CatalogConflictError extends Error {}
 
+function skuFromCreationKey(creationKey: string) {
+  return `SA-${creationKey.replaceAll("-", "").toUpperCase()}`;
+}
+
 async function createProduct(input: unknown, adminUserId: string) {
-  const { initialStock, ...product } = productCreateInputSchema.parse(input);
-  return getPrisma().$transaction(async (tx) => {
-    const created = await tx.product.create({ data: { ...product, stockOnHand: 0 } });
-    const movement = await recordOpeningBalance(tx, { productId: created.id, quantity: initialStock, adminUserId });
-    return movement ? { ...created, stockOnHand: movement.balanceAfter } : created;
-  });
+  const { initialStock, creationKey, ...product } = productCreateInputSchema.parse(input);
+  const prisma = getPrisma();
+  const sku = skuFromCreationKey(creationKey);
+  const existing = await prisma.product.findUnique({ where: { sku } });
+  if (existing) return existing;
+
+  try {
+    return await prisma.$transaction(async (tx) => {
+      const created = await tx.product.create({ data: { ...product, sku, stockOnHand: 0 } });
+      const movement = await recordOpeningBalance(tx, { productId: created.id, quantity: initialStock, adminUserId });
+      return movement ? { ...created, stockOnHand: movement.balanceAfter } : created;
+    });
+  } catch (error: unknown) {
+    if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+      const retried = await prisma.product.findUnique({ where: { sku } });
+      if (retried) return retried;
+    }
+    throw error;
+  }
 }
 
 async function updateProduct(id: string, input: unknown) {
@@ -87,4 +104,5 @@ export {
   updateCategory,
   updateProduct,
   updateStoreSettings,
+  skuFromCreationKey,
 };

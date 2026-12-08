@@ -91,6 +91,8 @@ El backup de PostgreSQL no contiene assets Cloudinary. Definir por separado rete
 
 ## Mantenimiento
 
+Para preparar una base local descartable, definir `TEST_DATABASE_URL` o `E2E_DATABASE_URL` con un nombre terminado en `_test`, ejecutar `npm run test:db:create` y después aplicar `DATABASE_URL=$TEST_DATABASE_URL npm run db:deploy`. El helper sólo crea la base si falta; no borra ni reinicia una existente.
+
 - Mensual: dependencias, vulnerabilidades, errores recurrentes, espacio y costos.
 - Antes de cada release: lint, typecheck, unitarias, integración PostgreSQL, E2E crítico y build.
 - Trimestral: ensayo de restauración, revisión de accesos, rotación según política y verificación de contactos.

@@ -52,7 +52,7 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
     return products.filter(
       (product) =>
         (!onlyLowStock || product.stockOnHand <= 2) &&
-        (!normalized || product.name.toLocaleLowerCase("es").includes(normalized) || product.sku.toLocaleLowerCase("es").includes(normalized)),
+        (!normalized || product.name.toLocaleLowerCase("es").includes(normalized)),
     );
   }, [onlyLowStock, products, query]);
 
@@ -71,7 +71,7 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
 
       <div className="grid gap-4 rounded-panel border border-border bg-surface p-4 shadow-soft md:grid-cols-[1fr_auto] md:items-end">
         <Field>
-          <FieldLabel htmlFor="inventory-search">Buscar por producto o SKU</FieldLabel>
+          <FieldLabel htmlFor="inventory-search">Buscar por producto</FieldLabel>
           <div className="relative">
             <Search className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" aria-hidden="true" />
             <Input id="inventory-search" value={query} onChange={(event) => setQuery(event.target.value)} className="rounded-panel pl-10" placeholder="Buscar" />
@@ -89,7 +89,6 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <Link href={`/admin/productos/${product.id}`} className="block truncate font-bold">{product.name}</Link>
-                <p className="text-xs text-muted-foreground">{product.sku}</p>
               </div>
               <StatusBadge status={product.stockOnHand <= 2 ? "LOW_STOCK" : "IN_STOCK"} />
             </div>
@@ -108,7 +107,6 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
           <AdminTableHead>
             <tr>
               <AdminTableHeaderCell>Producto</AdminTableHeaderCell>
-              <AdminTableHeaderCell>SKU</AdminTableHeaderCell>
               <AdminTableHeaderCell>Estado</AdminTableHeaderCell>
               <AdminTableHeaderCell>Disponible</AdminTableHeaderCell>
               <AdminTableHeaderCell className="text-right">Acción</AdminTableHeaderCell>
@@ -118,7 +116,6 @@ function InventoryAdminView({ products, movements, idempotencyKeys, error }: { p
             {filtered.map((product) => (
               <tr key={product.id} className="hover:bg-muted/35">
                 <AdminTableCell><Link href={`/admin/productos/${product.id}`} className="font-bold hover:underline">{product.name}</Link></AdminTableCell>
-                <AdminTableCell className="font-mono text-xs text-muted-foreground">{product.sku}</AdminTableCell>
                 <AdminTableCell><StatusBadge status={product.stockOnHand <= 2 ? "LOW_STOCK" : "IN_STOCK"} /></AdminTableCell>
                 <AdminTableCell className="text-lg font-bold tabular-nums">{product.stockOnHand}</AdminTableCell>
                 <AdminTableCell className="text-right">

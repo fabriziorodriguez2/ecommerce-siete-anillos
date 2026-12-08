@@ -124,6 +124,7 @@ El carrito persiste localmente en el navegador y no reserva stock. Antes de inic
 | `/admin/inventario` | existencias y ajustes manuales auditados |
 | `/admin/pedidos` | solicitudes y órdenes por estado |
 | `/admin/pedidos/[id]` | detalle y transiciones permitidas |
+| `/admin/usuarios` | gestión privada de cuentas administradoras y credenciales |
 | `/admin/configuracion` | número y texto base de WhatsApp |
 
 Server Actions son la opción principal para formularios y mutaciones internas. Route Handlers quedan para Auth.js y cualquier callback HTTP que lo requiera. Toda acción hace: autenticar → autorizar → validar → ejecutar caso de uso → revalidar rutas afectadas.
@@ -142,7 +143,7 @@ Server Actions son la opción principal para formularios y mutaciones internas. 
 
 1. El navegador mantiene `{productId, quantity}`.
 2. Al continuar, el servidor valida nuevamente cada producto y cantidad.
-3. En una transacción se crea una `Order` en `AWAITING_CONTACT` y sus `OrderItem` con nombre, SKU y precio congelados; no se descuenta stock.
+3. En una transacción se crea una `Order` en `AWAITING_CONTACT` y sus `OrderItem` con nombre, identificador técnico interno y precio congelados; no se descuenta stock.
 4. La respuesta contiene el número público de la orden y el enlace `wa.me` con mensaje codificado.
 5. Abrir el enlace no cambia el estado. La UI debe decir “Continuar en WhatsApp”, no “Pedido confirmado”.
 6. El administrador confirma sólo después de recibir/verificar el contacto.

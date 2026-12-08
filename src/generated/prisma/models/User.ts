@@ -31,6 +31,7 @@ export type UserMinAggregateOutputType = {
   passwordHash: string | null
   isActive: boolean | null
   passwordChangedAt: Date | null
+  lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -42,6 +43,7 @@ export type UserMaxAggregateOutputType = {
   passwordHash: string | null
   isActive: boolean | null
   passwordChangedAt: Date | null
+  lastLoginAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
 }
@@ -53,6 +55,7 @@ export type UserCountAggregateOutputType = {
   passwordHash: number
   isActive: number
   passwordChangedAt: number
+  lastLoginAt: number
   createdAt: number
   updatedAt: number
   _all: number
@@ -66,6 +69,7 @@ export type UserMinAggregateInputType = {
   passwordHash?: true
   isActive?: true
   passwordChangedAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -77,6 +81,7 @@ export type UserMaxAggregateInputType = {
   passwordHash?: true
   isActive?: true
   passwordChangedAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
 }
@@ -88,6 +93,7 @@ export type UserCountAggregateInputType = {
   passwordHash?: true
   isActive?: true
   passwordChangedAt?: true
+  lastLoginAt?: true
   createdAt?: true
   updatedAt?: true
   _all?: true
@@ -172,6 +178,7 @@ export type UserGroupByOutputType = {
   passwordHash: string
   isActive: boolean
   passwordChangedAt: Date
+  lastLoginAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: UserCountAggregateOutputType | null
@@ -204,11 +211,14 @@ export type UserWhereInput = {
   passwordHash?: Prisma.StringFilter<"User"> | string
   isActive?: Prisma.BoolFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   orderStatusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   settingsUpdates?: Prisma.StoreSettingsListRelationFilter
+  auditEventsAuthored?: Prisma.AdminAuditEventListRelationFilter
+  auditEventsTargeted?: Prisma.AdminAuditEventListRelationFilter
 }
 
 export type UserOrderByWithRelationInput = {
@@ -218,11 +228,14 @@ export type UserOrderByWithRelationInput = {
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
   orderStatusHistory?: Prisma.OrderStatusHistoryOrderByRelationAggregateInput
   settingsUpdates?: Prisma.StoreSettingsOrderByRelationAggregateInput
+  auditEventsAuthored?: Prisma.AdminAuditEventOrderByRelationAggregateInput
+  auditEventsTargeted?: Prisma.AdminAuditEventOrderByRelationAggregateInput
 }
 
 export type UserWhereUniqueInput = Prisma.AtLeast<{
@@ -235,11 +248,14 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   passwordHash?: Prisma.StringFilter<"User"> | string
   isActive?: Prisma.BoolFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeFilter<"User"> | Date | string
+  lastLoginAt?: Prisma.DateTimeNullableFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"User"> | Date | string
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   orderStatusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   settingsUpdates?: Prisma.StoreSettingsListRelationFilter
+  auditEventsAuthored?: Prisma.AdminAuditEventListRelationFilter
+  auditEventsTargeted?: Prisma.AdminAuditEventListRelationFilter
 }, "id" | "email">
 
 export type UserOrderByWithAggregationInput = {
@@ -249,6 +265,7 @@ export type UserOrderByWithAggregationInput = {
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.UserCountOrderByAggregateInput
@@ -266,6 +283,7 @@ export type UserScalarWhereWithAggregatesInput = {
   passwordHash?: Prisma.StringWithAggregatesFilter<"User"> | string
   isActive?: Prisma.BoolWithAggregatesFilter<"User"> | boolean
   passwordChangedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
+  lastLoginAt?: Prisma.DateTimeNullableWithAggregatesFilter<"User"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"User"> | Date | string
 }
@@ -277,11 +295,14 @@ export type UserCreateInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
 
 export type UserUncheckedCreateInput = {
@@ -291,11 +312,14 @@ export type UserUncheckedCreateInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
 
 export type UserUpdateInput = {
@@ -305,11 +329,14 @@ export type UserUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
 
 export type UserUncheckedUpdateInput = {
@@ -319,11 +346,14 @@ export type UserUncheckedUpdateInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
 
 export type UserCreateManyInput = {
@@ -333,6 +363,7 @@ export type UserCreateManyInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -344,6 +375,7 @@ export type UserUpdateManyMutationInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -355,6 +387,7 @@ export type UserUncheckedUpdateManyInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -366,6 +399,7 @@ export type UserCountOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -377,6 +411,7 @@ export type UserMaxOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -388,18 +423,19 @@ export type UserMinOrderByAggregateInput = {
   passwordHash?: Prisma.SortOrder
   isActive?: Prisma.SortOrder
   passwordChangedAt?: Prisma.SortOrder
+  lastLoginAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type UserNullableScalarRelationFilter = {
-  is?: Prisma.UserWhereInput | null
-  isNot?: Prisma.UserWhereInput | null
 }
 
 export type UserScalarRelationFilter = {
   is?: Prisma.UserWhereInput
   isNot?: Prisma.UserWhereInput
+}
+
+export type UserNullableScalarRelationFilter = {
+  is?: Prisma.UserWhereInput | null
+  isNot?: Prisma.UserWhereInput | null
 }
 
 export type StringFieldUpdateOperationsInput = {
@@ -412,6 +448,40 @@ export type BoolFieldUpdateOperationsInput = {
 
 export type DateTimeFieldUpdateOperationsInput = {
   set?: Date | string
+}
+
+export type NullableDateTimeFieldUpdateOperationsInput = {
+  set?: Date | string | null
+}
+
+export type UserCreateNestedOneWithoutAuditEventsAuthoredInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedCreateWithoutAuditEventsAuthoredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsAuthoredInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserCreateNestedOneWithoutAuditEventsTargetedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedCreateWithoutAuditEventsTargetedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsTargetedInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAuditEventsAuthoredNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedCreateWithoutAuditEventsAuthoredInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsAuthoredInput
+  upsert?: Prisma.UserUpsertWithoutAuditEventsAuthoredInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditEventsAuthoredInput, Prisma.UserUpdateWithoutAuditEventsAuthoredInput>, Prisma.UserUncheckedUpdateWithoutAuditEventsAuthoredInput>
+}
+
+export type UserUpdateOneWithoutAuditEventsTargetedNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedCreateWithoutAuditEventsTargetedInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAuditEventsTargetedInput
+  upsert?: Prisma.UserUpsertWithoutAuditEventsTargetedInput
+  disconnect?: Prisma.UserWhereInput | boolean
+  delete?: Prisma.UserWhereInput | boolean
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditEventsTargetedInput, Prisma.UserUpdateWithoutAuditEventsTargetedInput>, Prisma.UserUncheckedUpdateWithoutAuditEventsTargetedInput>
 }
 
 export type UserCreateNestedOneWithoutInventoryMovementsInput = {
@@ -460,6 +530,166 @@ export type UserUpdateOneRequiredWithoutSettingsUpdatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSettingsUpdatesInput, Prisma.UserUpdateWithoutSettingsUpdatesInput>, Prisma.UserUncheckedUpdateWithoutSettingsUpdatesInput>
 }
 
+export type UserCreateWithoutAuditEventsAuthoredInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
+}
+
+export type UserUncheckedCreateWithoutAuditEventsAuthoredInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
+}
+
+export type UserCreateOrConnectWithoutAuditEventsAuthoredInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedCreateWithoutAuditEventsAuthoredInput>
+}
+
+export type UserCreateWithoutAuditEventsTargetedInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+}
+
+export type UserUncheckedCreateWithoutAuditEventsTargetedInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+}
+
+export type UserCreateOrConnectWithoutAuditEventsTargetedInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedCreateWithoutAuditEventsTargetedInput>
+}
+
+export type UserUpsertWithoutAuditEventsAuthoredInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedUpdateWithoutAuditEventsAuthoredInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedCreateWithoutAuditEventsAuthoredInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditEventsAuthoredInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsAuthoredInput, Prisma.UserUncheckedUpdateWithoutAuditEventsAuthoredInput>
+}
+
+export type UserUpdateWithoutAuditEventsAuthoredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditEventsAuthoredInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
+}
+
+export type UserUpsertWithoutAuditEventsTargetedInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedUpdateWithoutAuditEventsTargetedInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedCreateWithoutAuditEventsTargetedInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAuditEventsTargetedInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAuditEventsTargetedInput, Prisma.UserUncheckedUpdateWithoutAuditEventsTargetedInput>
+}
+
+export type UserUpdateWithoutAuditEventsTargetedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAuditEventsTargetedInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+}
+
 export type UserCreateWithoutInventoryMovementsInput = {
   id?: string
   email: string
@@ -467,10 +697,13 @@ export type UserCreateWithoutInventoryMovementsInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
 
 export type UserUncheckedCreateWithoutInventoryMovementsInput = {
@@ -480,10 +713,13 @@ export type UserUncheckedCreateWithoutInventoryMovementsInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
 
 export type UserCreateOrConnectWithoutInventoryMovementsInput = {
@@ -509,10 +745,13 @@ export type UserUpdateWithoutInventoryMovementsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
 
 export type UserUncheckedUpdateWithoutInventoryMovementsInput = {
@@ -522,10 +761,13 @@ export type UserUncheckedUpdateWithoutInventoryMovementsInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
 
 export type UserCreateWithoutOrderStatusHistoryInput = {
@@ -535,10 +777,13 @@ export type UserCreateWithoutOrderStatusHistoryInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
 
 export type UserUncheckedCreateWithoutOrderStatusHistoryInput = {
@@ -548,10 +793,13 @@ export type UserUncheckedCreateWithoutOrderStatusHistoryInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
 
 export type UserCreateOrConnectWithoutOrderStatusHistoryInput = {
@@ -577,10 +825,13 @@ export type UserUpdateWithoutOrderStatusHistoryInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
 
 export type UserUncheckedUpdateWithoutOrderStatusHistoryInput = {
@@ -590,10 +841,13 @@ export type UserUncheckedUpdateWithoutOrderStatusHistoryInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
 
 export type UserCreateWithoutSettingsUpdatesInput = {
@@ -603,10 +857,13 @@ export type UserCreateWithoutSettingsUpdatesInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
 
 export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
@@ -616,10 +873,13 @@ export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
   passwordHash: string
   isActive?: boolean
   passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
 
 export type UserCreateOrConnectWithoutSettingsUpdatesInput = {
@@ -645,10 +905,13 @@ export type UserUpdateWithoutSettingsUpdatesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
@@ -658,10 +921,13 @@ export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
   passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
   isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
   passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
 
 
@@ -673,12 +939,16 @@ export type UserCountOutputType = {
   inventoryMovements: number
   orderStatusHistory: number
   settingsUpdates: number
+  auditEventsAuthored: number
+  auditEventsTargeted: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventoryMovements?: boolean | UserCountOutputTypeCountInventoryMovementsArgs
   orderStatusHistory?: boolean | UserCountOutputTypeCountOrderStatusHistoryArgs
   settingsUpdates?: boolean | UserCountOutputTypeCountSettingsUpdatesArgs
+  auditEventsAuthored?: boolean | UserCountOutputTypeCountAuditEventsAuthoredArgs
+  auditEventsTargeted?: boolean | UserCountOutputTypeCountAuditEventsTargetedArgs
 }
 
 /**
@@ -712,6 +982,20 @@ export type UserCountOutputTypeCountSettingsUpdatesArgs<ExtArgs extends runtime.
   where?: Prisma.StoreSettingsWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditEventsAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdminAuditEventWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAuditEventsTargetedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AdminAuditEventWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -720,11 +1004,14 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   passwordHash?: boolean
   isActive?: boolean
   passwordChangedAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   inventoryMovements?: boolean | Prisma.User$inventoryMovementsArgs<ExtArgs>
   orderStatusHistory?: boolean | Prisma.User$orderStatusHistoryArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  auditEventsAuthored?: boolean | Prisma.User$auditEventsAuthoredArgs<ExtArgs>
+  auditEventsTargeted?: boolean | Prisma.User$auditEventsTargetedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
 
@@ -735,6 +1022,7 @@ export type UserSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   isActive?: boolean
   passwordChangedAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -746,6 +1034,7 @@ export type UserSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensio
   passwordHash?: boolean
   isActive?: boolean
   passwordChangedAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }, ExtArgs["result"]["user"]>
@@ -757,15 +1046,18 @@ export type UserSelectScalar = {
   passwordHash?: boolean
   isActive?: boolean
   passwordChangedAt?: boolean
+  lastLoginAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "isActive" | "passwordChangedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
+export type UserOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "email" | "name" | "passwordHash" | "isActive" | "passwordChangedAt" | "lastLoginAt" | "createdAt" | "updatedAt", ExtArgs["result"]["user"]>
 export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   inventoryMovements?: boolean | Prisma.User$inventoryMovementsArgs<ExtArgs>
   orderStatusHistory?: boolean | Prisma.User$orderStatusHistoryArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  auditEventsAuthored?: boolean | Prisma.User$auditEventsAuthoredArgs<ExtArgs>
+  auditEventsTargeted?: boolean | Prisma.User$auditEventsTargetedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UserIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -777,6 +1069,8 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
     orderStatusHistory: Prisma.$OrderStatusHistoryPayload<ExtArgs>[]
     settingsUpdates: Prisma.$StoreSettingsPayload<ExtArgs>[]
+    auditEventsAuthored: Prisma.$AdminAuditEventPayload<ExtArgs>[]
+    auditEventsTargeted: Prisma.$AdminAuditEventPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -785,6 +1079,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     passwordHash: string
     isActive: boolean
     passwordChangedAt: Date
+    lastLoginAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["user"]>
@@ -1184,6 +1479,8 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   inventoryMovements<T extends Prisma.User$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderStatusHistory<T extends Prisma.User$orderStatusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$orderStatusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settingsUpdates<T extends Prisma.User$settingsUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settingsUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditEventsAuthored<T extends Prisma.User$auditEventsAuthoredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminAuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  auditEventsTargeted<T extends Prisma.User$auditEventsTargetedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsTargetedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminAuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1219,6 +1516,7 @@ export interface UserFieldRefs {
   readonly passwordHash: Prisma.FieldRef<"User", 'String'>
   readonly isActive: Prisma.FieldRef<"User", 'Boolean'>
   readonly passwordChangedAt: Prisma.FieldRef<"User", 'DateTime'>
+  readonly lastLoginAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"User", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"User", 'DateTime'>
 }
@@ -1683,6 +1981,54 @@ export type User$settingsUpdatesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StoreSettingsScalarFieldEnum | Prisma.StoreSettingsScalarFieldEnum[]
+}
+
+/**
+ * User.auditEventsAuthored
+ */
+export type User$auditEventsAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminAuditEvent
+   */
+  select?: Prisma.AdminAuditEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminAuditEvent
+   */
+  omit?: Prisma.AdminAuditEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminAuditEventInclude<ExtArgs> | null
+  where?: Prisma.AdminAuditEventWhereInput
+  orderBy?: Prisma.AdminAuditEventOrderByWithRelationInput | Prisma.AdminAuditEventOrderByWithRelationInput[]
+  cursor?: Prisma.AdminAuditEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdminAuditEventScalarFieldEnum | Prisma.AdminAuditEventScalarFieldEnum[]
+}
+
+/**
+ * User.auditEventsTargeted
+ */
+export type User$auditEventsTargetedArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AdminAuditEvent
+   */
+  select?: Prisma.AdminAuditEventSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AdminAuditEvent
+   */
+  omit?: Prisma.AdminAuditEventOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AdminAuditEventInclude<ExtArgs> | null
+  where?: Prisma.AdminAuditEventWhereInput
+  orderBy?: Prisma.AdminAuditEventOrderByWithRelationInput | Prisma.AdminAuditEventOrderByWithRelationInput[]
+  cursor?: Prisma.AdminAuditEventWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AdminAuditEventScalarFieldEnum | Prisma.AdminAuditEventScalarFieldEnum[]
 }
 
 /**

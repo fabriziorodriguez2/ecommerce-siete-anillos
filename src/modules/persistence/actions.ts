@@ -35,7 +35,12 @@ import {
 } from "@/modules/persistence/product-image-service";
 import { orderReasonSchema, slugFromName } from "@/modules/persistence/validation";
 
-type PersistenceActionState = { error?: string };
+type PersistenceActionState = {
+  error?: string;
+  fieldErrors?: Record<string, string>;
+  productId?: string;
+  productSlug?: string;
+};
 
 function priceInputToMinor(value: FormDataEntryValue | null) {
   const raw = typeof value === "string" ? value.trim().replace(",", ".") : "";
@@ -54,7 +59,6 @@ function productInputFromForm(formData: FormData) {
   const name = stringField(formData, "name");
   return {
     categoryId: formData.get("categoryId"),
-    sku: formData.get("sku"),
     name,
     // Si el slug queda vacío se deriva del nombre; el servidor lo valida igual que uno manual.
     slug: stringField(formData, "slug") || slugFromName(name),
@@ -66,12 +70,31 @@ function productInputFromForm(formData: FormData) {
   };
 }
 
-function persistenceError(error: unknown) {
-  if (error instanceof z.ZodError) return "Revisá los campos marcados y volvé a intentar.";
-  if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
-    return "El SKU o el slug ya están en uso.";
+const productFieldLabels: Record<string, string> = {
+  name: "nombre",
+  slug: "slug",
+  categoryId: "categoría",
+  description: "descripción",
+  material: "material",
+  priceMinor: "precio",
+  status: "estado",
+  initialStock: "stock inicial",
+  creationKey: "identificador del alta",
+};
+
+function persistenceError(error: unknown): Pick<PersistenceActionState, "error" | "fieldErrors"> {
+  if (error instanceof z.ZodError) {
+    const fieldErrors: Record<string, string> = {};
+    for (const issue of error.issues) {
+      const field = String(issue.path[0] ?? "form");
+      fieldErrors[field] ??= `Revisá ${productFieldLabels[field] ?? "este campo"}.`;
+    }
+    return { error: "Hay datos que necesitan corrección.", fieldErrors };
   }
-  return "No se pudo guardar el producto.";
+  if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+    return { error: "Ya existe un producto con ese slug. Elegí otra URL.", fieldErrors: { slug: "Este slug ya está en uso." } };
+  }
+  return { error: "No se pudo guardar el producto. Intentá nuevamente; si continúa, revisá los registros del servidor." };
 }
 
 function revalidateCatalog(productSlug?: string, categorySlug?: string) {
@@ -91,19 +114,31 @@ async function createProductAction(
   let productId: string;
   try {
     const product = await createProduct(
-      { ...productInputFromForm(formData), initialStock: rawStock === "" ? 0 : Number(rawStock) },
+      {
+        ...productInputFromForm(formData),
+        creationKey: formData.get("creationKey"),
+        initialStock: rawStock === "" ? 0 : Number(rawStock),
+      },
       admin.id,
     );
     productId = product.id;
     revalidateCatalog(product.slug);
     logger.info("product_created", { productId, adminUserId: admin.id, status: product.status });
   } catch (error: unknown) {
-    return { error: persistenceError(error) };
+    const details = persistenceError(error);
+    logger.error("product_create_failed", {
+      adminUserId: admin.id,
+      errorName: error instanceof Error ? error.name : "UnknownError",
+      errorCode: typeof error === "object" && error !== null && "code" in error ? String(error.code) : undefined,
+    });
+    return details;
   }
   revalidatePath("/admin/productos");
   revalidatePath("/admin/inventario");
-  // Se continúa en la edición para cargar las fotografías del producto recién creado.
-  redirect(`/admin/productos/${productId}?created=1`);
+  return {
+    productId,
+    productSlug: stringField(formData, "slug") || slugFromName(stringField(formData, "name")),
+  };
 }
 
 async function updateProductAction(
@@ -116,7 +151,7 @@ async function updateProductAction(
     const product = await updateProduct(id, productInputFromForm(formData));
     revalidateCatalog(product.slug);
   } catch (error: unknown) {
-    return { error: persistenceError(error) };
+    return persistenceError(error);
   }
   revalidatePath("/admin/productos");
   revalidatePath(`/admin/productos/${id}`);

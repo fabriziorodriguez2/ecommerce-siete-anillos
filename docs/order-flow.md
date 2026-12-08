@@ -4,7 +4,7 @@
 
 El carrito continúa siendo local y no reserva inventario. Al continuar, el comprador informa nombre, teléfono y dirección de entrega, y el navegador envía al servidor esos datos junto con `{ productId, quantity }` y una clave UUID de idempotencia. No se envían ni aceptan precios desde el cliente.
 
-El servidor vuelve a consultar productos, publicación, categoría, precio, disponibilidad y configuración de WhatsApp. En una transacción crea una orden `AWAITING_CONTACT`, sus líneas con snapshots de nombre, SKU y precio, el subtotal exacto en unidades menores y el primer evento del historial. Esta operación no modifica stock.
+El servidor vuelve a consultar productos, publicación, categoría, precio, disponibilidad y configuración de WhatsApp. En una transacción crea una orden `AWAITING_CONTACT`, sus líneas con snapshots de nombre, identificador técnico interno y precio, el subtotal exacto en unidades menores y el primer evento del historial. Esta operación no modifica stock.
 
 ## Idempotencia
 
@@ -12,7 +12,7 @@ La UUID del navegador se persiste solamente como SHA-256. También se guarda un 
 
 ## WhatsApp
 
-La solicitud conserva snapshots del número de destino y el texto introductorio. El mensaje incluye referencia, nombre, teléfono, dirección de entrega, productos, cantidades, SKU y total estimado. La UI permite volver a abrir WhatsApp o copiar el mensaje de la última solicitud de la pestaña.
+La solicitud conserva snapshots del número de destino y el texto introductorio. El mensaje incluye referencia, nombre, teléfono, dirección de entrega, productos, cantidades y total estimado. La UI permite volver a abrir WhatsApp o copiar el mensaje de la última solicitud de la pestaña.
 
 Abrir `wa.me` no cambia el estado, no acredita el envío del mensaje, no reserva stock y no confirma una venta. No existe integración con WhatsApp Business API.
 
