@@ -53,7 +53,7 @@ El CTA principal es negro con texto marfil. Champagne se reserva para acentos y 
 
 ### Tipografía
 
-- **Display:** Cormorant Garamond, peso 500–600, para H1/H2 y momentos de marca.
+- **Display e interfaz:** Manrope, peso 500–700, para una voz contemporánea sin contraste serif clásico.
 - **UI y cuerpo:** Manrope, peso 400–600, para lectura, precios, controles y panel.
 - Fallbacks definidos con `next/font`; no depender de tipografías comerciales no licenciadas.
 - Escala fluida: display 40–64 px, H1 interior 32–48 px, H2 26–36 px, cuerpo 16–18 px, metadata mínimo 14 px.

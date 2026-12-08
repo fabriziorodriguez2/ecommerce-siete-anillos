@@ -95,7 +95,7 @@ function CartPageContent({ products, idempotencyKey }: { products: Product[]; id
       <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_24rem] lg:items-start">
         <div className="grid gap-4">
           {lines.map(({ item, product }) => (
-            <article key={product.id} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 border-b border-border bg-surface/45 p-3 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-center sm:p-4">
+            <article key={product.id} className="grid grid-cols-[6rem_minmax(0,1fr)] gap-4 bg-surface/65 p-3 sm:grid-cols-[8rem_minmax(0,1fr)_auto] sm:items-center sm:p-4">
               <Link href={`/productos/${product.slug}`} className="relative aspect-square overflow-hidden bg-muted">
                 {product.images[0] ? <Image src={product.images[0].src} alt={product.images[0].alt} fill sizes="128px" className="object-cover" /> : <span className="grid size-full place-items-center text-xs text-muted-foreground">Sin imagen</span>}
               </Link>
@@ -128,10 +128,16 @@ function CartPageContent({ products, idempotencyKey }: { products: Product[]; id
               <FieldDescription id="customer-phone-help">Se usa para identificar y responder esta solicitud.</FieldDescription>
               {state.fieldErrors?.customerPhone ? <p id="customer-phone-error" className="text-sm text-destructive">{state.fieldErrors.customerPhone[0]}</p> : null}
             </Field>
+            <Field>
+              <FieldLabel htmlFor="customer-address">Dirección de entrega</FieldLabel>
+              <Input id="customer-address" name="customerAddress" autoComplete="street-address" placeholder="Calle, número, apartamento y localidad" maxLength={240} aria-invalid={Boolean(state.fieldErrors?.customerAddress)} aria-describedby={state.fieldErrors?.customerAddress ? "customer-address-help customer-address-error" : "customer-address-help"} required />
+              <FieldDescription id="customer-address-help">Se incluirá en el mensaje de WhatsApp junto con el resumen elegido.</FieldDescription>
+              {state.fieldErrors?.customerAddress ? <p id="customer-address-error" className="text-sm text-destructive">{state.fieldErrors.customerAddress[0]}</p> : null}
+            </Field>
           </div>
           <input type="hidden" name="idempotencyKey" value={idempotencyKey} />
           <input type="hidden" name="items" value={JSON.stringify(items)} />
-          <div className="mt-6 flex items-center justify-between border-y border-border py-5"><span className="text-sm text-muted-foreground">Total estimado</span><strong className="text-lg tabular-nums">{formatUyu(subtotal)}</strong></div>
+          <div className="mt-6 flex items-center justify-between bg-muted px-4 py-5"><span className="text-sm text-muted-foreground">Total estimado</span><strong className="text-lg tabular-nums">{formatUyu(subtotal)}</strong></div>
           <p className="mt-5 text-sm leading-6 text-muted-foreground">El servidor volverá a validar productos, precios y disponibilidad. Registrar la solicitud no reserva ni descuenta stock.</p>
           {state.error ? <p role="alert" className="mt-4 rounded-panel bg-destructive/10 p-3 text-sm text-destructive">{state.error}</p> : null}
           <Button className="mt-6 w-full" size="lg" type="submit" disabled={pending || staleItems.length > 0}><MessageCircle aria-hidden="true" /> {pending ? "Validando…" : "Continuar en WhatsApp"}</Button>

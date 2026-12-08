@@ -260,6 +260,7 @@ describe("PostgreSQL persistence and authorization", () => {
     const input = {
       customerName: "Cliente Integración",
       customerPhone: "+598 99 111 222",
+      customerAddress: "18 de Julio 1234, Montevideo",
       idempotencyKey,
       items: [{ productId: product.id, quantity: 2 }],
       priceMinor: "1",
@@ -295,6 +296,7 @@ describe("PostgreSQL persistence and authorization", () => {
     const request = await createOrderRequest({
       customerName: "Cliente Ciclo",
       customerPhone: "59899111222",
+      customerAddress: "Colonia 1234, Montevideo",
       idempotencyKey: randomUUID(),
       items: [{ productId: product.id, quantity: 1 }],
     });
@@ -325,6 +327,7 @@ describe("PostgreSQL persistence and authorization", () => {
     const request = await createOrderRequest({
       customerName: "Cliente Final",
       customerPhone: "59899111222",
+      customerAddress: "Mercedes 1234, Montevideo",
       idempotencyKey: randomUUID(),
       items: [{ productId: product.id, quantity: 1 }],
     });

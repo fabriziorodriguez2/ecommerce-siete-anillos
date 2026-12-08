@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { ArrowRight, Search } from "lucide-react";
+import { Search } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -31,9 +31,7 @@ function ProductSearch() {
         placeholder="¿Qué estás buscando?"
         aria-label="Buscar productos"
       />
-      <Button size="icon" type="submit" aria-label="Buscar">
-        <ArrowRight aria-hidden="true" />
-      </Button>
+      <Button type="submit">Buscar</Button>
     </form>
   );
 }

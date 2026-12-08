@@ -36,6 +36,7 @@ function fingerprint(input: ReturnType<typeof orderRequestInputSchema.parse>) {
   return sha256(JSON.stringify({
     customerName: input.customerName,
     customerPhone: input.customerPhone,
+    customerAddress: input.customerAddress,
     items: [...input.items].sort((a, b) => a.productId.localeCompare(b.productId)),
   }));
 }
@@ -48,12 +49,14 @@ function assertSameRequest(order: CreatedOrderRecord, expectedFingerprint: strin
 }
 
 function toContinuation(order: CreatedOrderRecord): OrderContinuation {
-  if (!order.customerName || !order.whatsappIntroSnapshot) {
+  if (!order.customerName || !order.customerPhone || !order.customerAddress || !order.whatsappIntroSnapshot) {
     throw new OrderRequestError("CONFIGURATION_MISSING", "La solicitud no tiene datos suficientes para continuar.");
   }
   const message = buildWhatsAppMessage({
     publicNumber: order.publicNumber,
     customerName: order.customerName,
+    customerPhone: order.customerPhone,
+    customerAddress: order.customerAddress,
     intro: order.whatsappIntroSnapshot,
     subtotalMinor: order.subtotalMinor.toString(),
     items: order.items.map((item) => ({
@@ -116,6 +119,8 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
             const messagePreview = buildWhatsAppMessage({
               publicNumber,
               customerName: input.customerName,
+              customerPhone: input.customerPhone,
+              customerAddress: input.customerAddress,
               intro: settings.whatsappIntro,
               subtotalMinor: subtotalMinor.toString(),
               items: lines.map(({ product, quantity }) => ({
@@ -134,6 +139,7 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
                 publicNumber,
                 customerName: input.customerName,
                 customerPhone: input.customerPhone,
+                customerAddress: input.customerAddress,
                 requestKeyHash,
                 requestFingerprint,
                 subtotalMinor,

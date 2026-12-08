@@ -7,6 +7,6 @@ export type OrderContinuation = {
 
 export type OrderRequestActionState = {
   error?: string;
-  fieldErrors?: { customerName?: string[]; customerPhone?: string[]; items?: string[] };
+  fieldErrors?: { customerName?: string[]; customerPhone?: string[]; customerAddress?: string[]; items?: string[] };
   result?: OrderContinuation;
 };

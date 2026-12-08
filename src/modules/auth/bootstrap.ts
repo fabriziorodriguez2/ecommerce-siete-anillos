@@ -37,7 +37,15 @@ async function bootstrapInitialAdmin(prisma: PrismaClient, rawInput: BootstrapAd
   return prisma.$transaction(async (tx) => {
     await tx.$executeRaw`SELECT pg_advisory_xact_lock(${BOOTSTRAP_LOCK_KEY})`;
     if ((await tx.user.count()) > 0) return "skipped";
-    await tx.user.create({ data: { email: input.email, name: input.name, passwordHash } });
+    const admin = await tx.user.create({ data: { email: input.email, name: input.name, passwordHash } });
+    await tx.storeSettings.create({
+      data: {
+        id: 1,
+        whatsappPhone: "59897774665",
+        whatsappIntro: "Hola, quiero consultar por estas piezas:",
+        updatedById: admin.id,
+      },
+    });
     return "created";
   });
 }

@@ -102,6 +102,7 @@ Unique recomendado `(product_id, sort_order)` si el reordenamiento usa actualiza
 | `public_number` | varchar(24) | único, no secuencial predecible |
 | `customer_name` | varchar(100) nullable histórico | obligatorio para solicitudes nuevas |
 | `customer_phone` | varchar(20) nullable histórico | 8–15 dígitos para solicitudes nuevas |
+| `customer_address` | varchar(240) nullable histórico | obligatorio para solicitudes nuevas |
 | `request_key_hash` | char(64) nullable, único | SHA-256 de la clave de idempotencia |
 | `request_fingerprint` | char(64) nullable | detecta reutilización de clave con otro contenido |
 | `status` | enum | `AWAITING_CONTACT`, `CONFIRMED`, `COMPLETED`, `CANCELLED` |
@@ -114,7 +115,7 @@ Unique recomendado `(product_id, sort_order)` si el reordenamiento usa actualiza
 | `cancelled_at` | timestamptz nullable | sólo cancelada |
 | `created_at`, `updated_at` | timestamptz | requeridos |
 
-No se almacena “mensaje enviado”, porque la aplicación no puede comprobarlo. Por decisión explícita del flujo se guardan solamente nombre y teléfono; no se recolectan dirección, email, documento ni datos de pago.
+No se almacena “mensaje enviado”, porque la aplicación no puede comprobarlo. Por decisión explícita del responsable del producto se guardan nombre, teléfono y dirección de entrega para precargar la consulta de WhatsApp. No se recolectan email, documento ni datos de pago.
 
 ### `order_items`
 
@@ -214,7 +215,7 @@ Una repetición sobre `CONFIRMED`/`COMPLETED` devuelve el resultado existente; s
 - Pedidos, ítems, eventos y movimientos no se eliminan desde la aplicación.
 - Productos/categorías referenciados se archivan o desactivan.
 - Las snapshots preservan el precio y nombre históricos aunque el catálogo cambie.
-- Se recolectan nombre y teléfono como datos mínimos para identificar y responder la solicitud; debe definirse retención antes de producción.
+- Se recolectan nombre, teléfono y dirección de entrega para identificar, responder y coordinar la solicitud; debe definirse retención antes de producción.
 - Backups automáticos según plan Railway, restauración ensayada y migraciones hacia adelante con backup previo a cambios destructivos.
 - Eliminación Cloudinary se coordina: primero se quita la referencia de forma consistente y luego se ejecuta limpieza reintentable; los fallos no deben romper el catálogo.
 

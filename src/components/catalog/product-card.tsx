@@ -68,7 +68,6 @@ function ProductCard({
           </div>
         </div>
         <div className="px-1 pb-1 pt-4">
-          <div className="mb-2 h-px w-0 bg-dark transition-all duration-500 group-hover:w-8" aria-hidden="true" />
           <h3 className="truncate text-[0.9375rem] font-semibold tracking-[-0.015em] text-foreground">
             {name}
           </h3>

@@ -51,6 +51,7 @@ export type AdminOrder = {
   publicNumber: string;
   customerName: string | null;
   customerPhone: string | null;
+  customerAddress: string | null;
   whatsappContactUrl: string | null;
   contactLabel: string;
   status: OrderStatus;

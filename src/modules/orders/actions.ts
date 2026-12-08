@@ -37,6 +37,7 @@ async function createOrderRequestAction(
     const result = await createOrderRequest({
       customerName: formData.get("customerName"),
       customerPhone: formData.get("customerPhone"),
+      customerAddress: formData.get("customerAddress"),
       idempotencyKey: formData.get("idempotencyKey"),
       items,
     });
@@ -48,7 +49,7 @@ async function createOrderRequestAction(
       const fieldErrors: NonNullable<OrderRequestActionState["fieldErrors"]> = {};
       for (const issue of error.issues) {
         const field = issue.path[0];
-        if (field === "customerName" || field === "customerPhone" || field === "items") {
+        if (field === "customerName" || field === "customerPhone" || field === "customerAddress" || field === "items") {
           fieldErrors[field] = [...(fieldErrors[field] ?? []), issue.message];
         }
       }

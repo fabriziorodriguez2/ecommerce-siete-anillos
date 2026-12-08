@@ -149,6 +149,7 @@ model Order {
   publicNumber          String      @unique @map("public_number") @db.VarChar(24)
   customerName          String?     @map("customer_name") @db.VarChar(100)
   customerPhone         String?     @map("customer_phone") @db.VarChar(20)
+  customerAddress       String?     @map("customer_address") @db.VarChar(240)
   requestKeyHash        String?     @unique @map("request_key_hash") @db.Char(64)
   requestFingerprint    String?     @map("request_fingerprint") @db.Char(64)
   status                OrderStatus @default(AWAITING_CONTACT)

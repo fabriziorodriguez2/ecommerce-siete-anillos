@@ -125,6 +125,7 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
 
   await page.getByLabel("Nombre").fill("Cliente QA");
   await page.getByLabel("Teléfono con código de país").fill("59899123456");
+  await page.getByLabel("Dirección de entrega").fill("18 de Julio 1234, Montevideo");
   let whatsappUrl = "";
   await page.route("https://wa.me/**", async (route) => {
     whatsappUrl = route.request().url();
@@ -143,6 +144,7 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   expect(decodeURIComponent(whatsappUrl)).toContain(request.publicNumber);
   expect(request.message).toContain(productName);
   expect(request.message).toContain("$ 1.350,75");
+  expect(request.message).toContain("Dirección: 18 de Julio 1234, Montevideo");
 
   await page.goto("/admin/inventario");
   await expect(stockRow(page, productName).getByText("3", { exact: true })).toBeVisible();

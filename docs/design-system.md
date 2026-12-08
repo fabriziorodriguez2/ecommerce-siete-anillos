@@ -2,9 +2,9 @@
 
 ## Concepto
 
-La interfaz pública adopta la dirección **boutique editorial cálida**: fotografía protagonista, contraste marfil/negro, acentos champagne y una jerarquía tipográfica expresiva sin perder claridad de ecommerce. El panel administrativo conserva los mismos tokens, pero mantiene densidad y radios más sobrios.
+La interfaz pública adopta la dirección **boutique contemporánea cálida**: fotografía protagonista, contraste marfil/negro, acentos champagne y una jerarquía tipográfica sans serif limpia. El panel administrativo conserva los mismos tokens, pero mantiene densidad y radios más sobrios.
 
-La marca no tiene una tipografía oficial verificable en los materiales entregados. El sistema usa Cormorant Garamond como display editorial y Manrope para interfaz y lectura. Ambas se cargan con `next/font` y no se presentan como tipografías oficiales de la marca.
+La marca no tiene una tipografía oficial verificable en los materiales entregados. El sistema usa Manrope para títulos, interfaz y lectura, con diferencias de escala y peso en lugar de una serif editorial. Se carga con `next/font` y no se presenta como tipografía oficial de la marca.
 
 ## Tokens
 
@@ -24,7 +24,7 @@ Los tokens viven en `src/app/globals.css` y se exponen a Tailwind mediante `@the
 | `success` | `#237A57` | disponibilidad confirmada |
 | `destructive` | `#B42318` | errores y acciones destructivas |
 
-- Display: Cormorant Garamond 500/600.
+- Display e interfaz: Manrope 500–700.
 - UI: Manrope 400–700.
 - Contenedor público: 1440 px máximo, con gutter fluido de 16–72 px.
 - Sección: 72–136 px según viewport.

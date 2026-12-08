@@ -71,9 +71,9 @@ Esas exclusiones no deben aparecer como controles inactivos ni tablas “por si 
 ### RF-05 — Continuación por WhatsApp
 
 - Al continuar, el servidor valida existencia, publicación, precio y disponibilidad.
-- El comprador informa nombre y teléfono como datos mínimos, sin crear una cuenta.
+- El comprador informa nombre, teléfono y dirección de entrega, sin crear una cuenta.
 - Se crea una solicitud `AWAITING_CONTACT` con snapshots y número público; no se descuenta stock.
-- El mensaje contiene el identificador, ítems, cantidades y total estimado, y se abre al número configurado.
+- El mensaje contiene el identificador, datos de contacto y entrega, ítems, cantidades y total estimado, y se abre al `59897774665` configurado.
 - La pantalla usa lenguaje inequívoco: abrir WhatsApp no confirma envío ni compra.
 - No se marca contacto recibido ni venta por el hecho de abrir el enlace.
 

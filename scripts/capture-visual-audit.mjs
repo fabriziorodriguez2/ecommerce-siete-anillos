@@ -3,7 +3,7 @@ import fs from "node:fs/promises";
 import path from "node:path";
 
 const baseUrl = process.env.VISUAL_AUDIT_BASE_URL ?? "http://127.0.0.1:3000";
-const outputDir = path.resolve("artifacts/visual-audit/iteration-3");
+const outputDir = path.resolve("artifacts/visual-audit", process.env.VISUAL_AUDIT_LABEL ?? "iteration-3");
 const widths = [390, 768, 1440, 1920];
 const consoleErrors = [];
 

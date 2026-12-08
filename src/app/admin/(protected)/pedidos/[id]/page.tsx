@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, CheckCircle2, Circle, Info, MessageCircle, PackageCheck, XCircle } from "lucide-react";
+import { CheckCircle2, Circle, Info, MessageCircle, PackageCheck, XCircle } from "lucide-react";
 
 import { AdminPageHeader } from "@/components/admin/admin-page-header";
 import { PersistentActionDialog } from "@/components/admin/persistent-action-dialog";
@@ -35,7 +35,7 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-6">
-      <Button variant="ghost" size="sm" className="w-fit" asChild><Link href="/admin/pedidos"><ArrowLeft aria-hidden="true" /> Volver a pedidos</Link></Button>
+      <Button variant="ghost" size="sm" className="w-fit" asChild><Link href="/admin/pedidos">Volver a pedidos</Link></Button>
       <AdminPageHeader
         title={order.publicNumber}
         description={`Creado ${formatAdminDateTime(order.createdAt)} · ${order.contactLabel}`}
@@ -79,6 +79,7 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
             <dl className="mt-4 grid gap-3 text-sm">
               <div><dt className="text-muted-foreground">Nombre</dt><dd className="mt-1 font-bold">{order.customerName ?? "No registrado"}</dd></div>
               <div><dt className="text-muted-foreground">Teléfono</dt><dd className="mt-1 font-mono">{order.customerPhone ?? "No registrado"}</dd></div>
+              <div className="sm:col-span-2"><dt className="text-muted-foreground">Dirección</dt><dd className="mt-1 font-bold">{order.customerAddress ?? "No registrada"}</dd></div>
             </dl>
             {order.whatsappContactUrl ? <Button className="mt-4 w-full" variant="outline" asChild><a href={order.whatsappContactUrl} target="_blank" rel="noreferrer"><MessageCircle aria-hidden="true" /> Abrir WhatsApp</a></Button> : null}
           </section>

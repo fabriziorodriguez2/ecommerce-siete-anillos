@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { ChevronRight } from "lucide-react";
 
 type BreadcrumbItem = {
   label: string;
@@ -18,8 +17,8 @@ function Breadcrumbs({ items }: BreadcrumbsProps) {
           const current = index === items.length - 1;
 
           return (
-            <li key={`${item.label}-${index}`} className="flex items-center gap-1">
-              {index > 0 ? <ChevronRight className="size-4" aria-hidden="true" /> : null}
+            <li key={`${item.label}-${index}`} className="flex items-center gap-2">
+              {index > 0 ? <span className="text-muted-foreground/50" aria-hidden="true">/</span> : null}
               {item.href && !current ? (
                 <Link className="rounded-sm px-1 py-2 hover:text-foreground" href={item.href}>
                   {item.label}

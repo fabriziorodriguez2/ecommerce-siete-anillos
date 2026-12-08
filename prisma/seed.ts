@@ -120,11 +120,15 @@ async function main() {
 
   await prisma.storeSettings.upsert({
     where: { id: 1 },
-    update: { updatedById: user.id },
+    update: {
+      whatsappPhone: "59897774665",
+      whatsappIntro: "Hola, quiero consultar por estas piezas:",
+      updatedById: user.id,
+    },
     create: {
       id: 1,
-      whatsappPhone: "00000000",
-      whatsappIntro: "Texto demostrativo pendiente de aprobación.",
+      whatsappPhone: "59897774665",
+      whatsappIntro: "Hola, quiero consultar por estas piezas:",
       updatedById: user.id,
     },
   });

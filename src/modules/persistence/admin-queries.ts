@@ -77,6 +77,7 @@ function mapAdminOrder(order: AdminOrderRecord): AdminOrder {
     publicNumber: order.publicNumber,
     customerName: order.customerName,
     customerPhone: order.customerPhone,
+    customerAddress: order.customerAddress,
     whatsappContactUrl: order.customerName && order.customerPhone
       ? buildAdminContactUrl(order.customerPhone, order.customerName, order.publicNumber)
       : null,

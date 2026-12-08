@@ -24,8 +24,7 @@ export default function ContactPage() {
                 Estamos para ayudarte a elegir.
               </h1>
               <p className="mt-6 max-w-xl text-base leading-7 text-muted-foreground">
-                El canal público confirmado en los materiales es Instagram. El número definitivo de WhatsApp y
-                otros datos de contacto deben cargarse antes del lanzamiento.
+                Podés escribirnos por Instagram o WhatsApp para consultar por las piezas disponibles.
               </p>
             </div>
 
@@ -45,9 +44,9 @@ export default function ContactPage() {
                 <MessageCircle className="size-6 text-champagne" aria-hidden="true" />
                 <h2 className="mt-5 font-display text-3xl font-semibold">WhatsApp</h2>
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
-                  Canal previsto para consultas. Número pendiente de configuración comercial.
+                  097 774 665. Tu selección y datos de entrega se preparan automáticamente desde el carrito.
                 </p>
-                <Button className="mt-5" disabled>Próximamente</Button>
+                <Button className="mt-5" asChild><a href="https://wa.me/59897774665" target="_blank" rel="noreferrer">Escribir por WhatsApp</a></Button>
               </div>
 
               <div className="rounded-card bg-muted p-6">

@@ -92,6 +92,12 @@ const orderRequestInputSchema = z
       .trim()
       .transform((value) => value.replace(/\D/g, ""))
       .pipe(z.string().regex(/^\d{8,15}$/, "Ingresá un teléfono con código de país")),
+    customerAddress: z
+      .string()
+      .trim()
+      .min(5, "Ingresá una dirección completa")
+      .max(240)
+      .transform((value) => value.replace(/\s+/g, " ")),
     idempotencyKey: z.string().uuid(),
     items: z.array(orderRequestItemSchema).min(1).max(20),
   })

@@ -39,6 +39,7 @@ export type OrderMinAggregateOutputType = {
   publicNumber: string | null
   customerName: string | null
   customerPhone: string | null
+  customerAddress: string | null
   requestKeyHash: string | null
   requestFingerprint: string | null
   status: $Enums.OrderStatus | null
@@ -58,6 +59,7 @@ export type OrderMaxAggregateOutputType = {
   publicNumber: string | null
   customerName: string | null
   customerPhone: string | null
+  customerAddress: string | null
   requestKeyHash: string | null
   requestFingerprint: string | null
   status: $Enums.OrderStatus | null
@@ -77,6 +79,7 @@ export type OrderCountAggregateOutputType = {
   publicNumber: number
   customerName: number
   customerPhone: number
+  customerAddress: number
   requestKeyHash: number
   requestFingerprint: number
   status: number
@@ -106,6 +109,7 @@ export type OrderMinAggregateInputType = {
   publicNumber?: true
   customerName?: true
   customerPhone?: true
+  customerAddress?: true
   requestKeyHash?: true
   requestFingerprint?: true
   status?: true
@@ -125,6 +129,7 @@ export type OrderMaxAggregateInputType = {
   publicNumber?: true
   customerName?: true
   customerPhone?: true
+  customerAddress?: true
   requestKeyHash?: true
   requestFingerprint?: true
   status?: true
@@ -144,6 +149,7 @@ export type OrderCountAggregateInputType = {
   publicNumber?: true
   customerName?: true
   customerPhone?: true
+  customerAddress?: true
   requestKeyHash?: true
   requestFingerprint?: true
   status?: true
@@ -250,6 +256,7 @@ export type OrderGroupByOutputType = {
   publicNumber: string
   customerName: string | null
   customerPhone: string | null
+  customerAddress: string | null
   requestKeyHash: string | null
   requestFingerprint: string | null
   status: $Enums.OrderStatus
@@ -292,6 +299,7 @@ export type OrderWhereInput = {
   publicNumber?: Prisma.StringFilter<"Order"> | string
   customerName?: Prisma.StringNullableFilter<"Order"> | string | null
   customerPhone?: Prisma.StringNullableFilter<"Order"> | string | null
+  customerAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   requestKeyHash?: Prisma.StringNullableFilter<"Order"> | string | null
   requestFingerprint?: Prisma.StringNullableFilter<"Order"> | string | null
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
@@ -314,6 +322,7 @@ export type OrderOrderByWithRelationInput = {
   publicNumber?: Prisma.SortOrder
   customerName?: Prisma.SortOrderInput | Prisma.SortOrder
   customerPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   requestKeyHash?: Prisma.SortOrderInput | Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -340,6 +349,7 @@ export type OrderWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.OrderWhereInput | Prisma.OrderWhereInput[]
   customerName?: Prisma.StringNullableFilter<"Order"> | string | null
   customerPhone?: Prisma.StringNullableFilter<"Order"> | string | null
+  customerAddress?: Prisma.StringNullableFilter<"Order"> | string | null
   requestFingerprint?: Prisma.StringNullableFilter<"Order"> | string | null
   status?: Prisma.EnumOrderStatusFilter<"Order"> | $Enums.OrderStatus
   currency?: Prisma.StringFilter<"Order"> | string
@@ -361,6 +371,7 @@ export type OrderOrderByWithAggregationInput = {
   publicNumber?: Prisma.SortOrder
   customerName?: Prisma.SortOrderInput | Prisma.SortOrder
   customerPhone?: Prisma.SortOrderInput | Prisma.SortOrder
+  customerAddress?: Prisma.SortOrderInput | Prisma.SortOrder
   requestKeyHash?: Prisma.SortOrderInput | Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -388,6 +399,7 @@ export type OrderScalarWhereWithAggregatesInput = {
   publicNumber?: Prisma.StringWithAggregatesFilter<"Order"> | string
   customerName?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   customerPhone?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
+  customerAddress?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   requestKeyHash?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   requestFingerprint?: Prisma.StringNullableWithAggregatesFilter<"Order"> | string | null
   status?: Prisma.EnumOrderStatusWithAggregatesFilter<"Order"> | $Enums.OrderStatus
@@ -407,6 +419,7 @@ export type OrderCreateInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -429,6 +442,7 @@ export type OrderUncheckedCreateInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -451,6 +465,7 @@ export type OrderUpdateInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -473,6 +488,7 @@ export type OrderUncheckedUpdateInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -495,6 +511,7 @@ export type OrderCreateManyInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -514,6 +531,7 @@ export type OrderUpdateManyMutationInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -533,6 +551,7 @@ export type OrderUncheckedUpdateManyInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -552,6 +571,7 @@ export type OrderCountOrderByAggregateInput = {
   publicNumber?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
+  customerAddress?: Prisma.SortOrder
   requestKeyHash?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -575,6 +595,7 @@ export type OrderMaxOrderByAggregateInput = {
   publicNumber?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
+  customerAddress?: Prisma.SortOrder
   requestKeyHash?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -594,6 +615,7 @@ export type OrderMinOrderByAggregateInput = {
   publicNumber?: Prisma.SortOrder
   customerName?: Prisma.SortOrder
   customerPhone?: Prisma.SortOrder
+  customerAddress?: Prisma.SortOrder
   requestKeyHash?: Prisma.SortOrder
   requestFingerprint?: Prisma.SortOrder
   status?: Prisma.SortOrder
@@ -675,6 +697,7 @@ export type OrderCreateWithoutItemsInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -696,6 +719,7 @@ export type OrderUncheckedCreateWithoutItemsInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -733,6 +757,7 @@ export type OrderUpdateWithoutItemsInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -754,6 +779,7 @@ export type OrderUncheckedUpdateWithoutItemsInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -775,6 +801,7 @@ export type OrderCreateWithoutInventoryMovementsInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -796,6 +823,7 @@ export type OrderUncheckedCreateWithoutInventoryMovementsInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -833,6 +861,7 @@ export type OrderUpdateWithoutInventoryMovementsInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -854,6 +883,7 @@ export type OrderUncheckedUpdateWithoutInventoryMovementsInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -875,6 +905,7 @@ export type OrderCreateWithoutStatusHistoryInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -896,6 +927,7 @@ export type OrderUncheckedCreateWithoutStatusHistoryInput = {
   publicNumber: string
   customerName?: string | null
   customerPhone?: string | null
+  customerAddress?: string | null
   requestKeyHash?: string | null
   requestFingerprint?: string | null
   status?: $Enums.OrderStatus
@@ -933,6 +965,7 @@ export type OrderUpdateWithoutStatusHistoryInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -954,6 +987,7 @@ export type OrderUncheckedUpdateWithoutStatusHistoryInput = {
   publicNumber?: Prisma.StringFieldUpdateOperationsInput | string
   customerName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   customerPhone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  customerAddress?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestKeyHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   requestFingerprint?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
@@ -1024,6 +1058,7 @@ export type OrderSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   publicNumber?: boolean
   customerName?: boolean
   customerPhone?: boolean
+  customerAddress?: boolean
   requestKeyHash?: boolean
   requestFingerprint?: boolean
   status?: boolean
@@ -1047,6 +1082,7 @@ export type OrderSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   publicNumber?: boolean
   customerName?: boolean
   customerPhone?: boolean
+  customerAddress?: boolean
   requestKeyHash?: boolean
   requestFingerprint?: boolean
   status?: boolean
@@ -1066,6 +1102,7 @@ export type OrderSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensi
   publicNumber?: boolean
   customerName?: boolean
   customerPhone?: boolean
+  customerAddress?: boolean
   requestKeyHash?: boolean
   requestFingerprint?: boolean
   status?: boolean
@@ -1085,6 +1122,7 @@ export type OrderSelectScalar = {
   publicNumber?: boolean
   customerName?: boolean
   customerPhone?: boolean
+  customerAddress?: boolean
   requestKeyHash?: boolean
   requestFingerprint?: boolean
   status?: boolean
@@ -1099,7 +1137,7 @@ export type OrderSelectScalar = {
   updatedAt?: boolean
 }
 
-export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicNumber" | "customerName" | "customerPhone" | "requestKeyHash" | "requestFingerprint" | "status" | "currency" | "subtotalMinor" | "whatsappPhoneSnapshot" | "whatsappIntroSnapshot" | "confirmedAt" | "completedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
+export type OrderOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "publicNumber" | "customerName" | "customerPhone" | "customerAddress" | "requestKeyHash" | "requestFingerprint" | "status" | "currency" | "subtotalMinor" | "whatsappPhoneSnapshot" | "whatsappIntroSnapshot" | "confirmedAt" | "completedAt" | "cancelledAt" | "createdAt" | "updatedAt", ExtArgs["result"]["order"]>
 export type OrderInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   items?: boolean | Prisma.Order$itemsArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Order$inventoryMovementsArgs<ExtArgs>
@@ -1121,6 +1159,7 @@ export type $OrderPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     publicNumber: string
     customerName: string | null
     customerPhone: string | null
+    customerAddress: string | null
     requestKeyHash: string | null
     requestFingerprint: string | null
     status: $Enums.OrderStatus
@@ -1563,6 +1602,7 @@ export interface OrderFieldRefs {
   readonly publicNumber: Prisma.FieldRef<"Order", 'String'>
   readonly customerName: Prisma.FieldRef<"Order", 'String'>
   readonly customerPhone: Prisma.FieldRef<"Order", 'String'>
+  readonly customerAddress: Prisma.FieldRef<"Order", 'String'>
   readonly requestKeyHash: Prisma.FieldRef<"Order", 'String'>
   readonly requestFingerprint: Prisma.FieldRef<"Order", 'String'>
   readonly status: Prisma.FieldRef<"Order", 'OrderStatus'>

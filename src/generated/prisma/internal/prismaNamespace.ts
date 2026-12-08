@@ -1371,6 +1371,7 @@ export const OrderScalarFieldEnum = {
   publicNumber: 'publicNumber',
   customerName: 'customerName',
   customerPhone: 'customerPhone',
+  customerAddress: 'customerAddress',
   requestKeyHash: 'requestKeyHash',
   requestFingerprint: 'requestFingerprint',
   status: 'status',

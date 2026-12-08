@@ -10,6 +10,8 @@ type WhatsAppOrderLine = {
 type WhatsAppOrder = {
   publicNumber: string;
   customerName: string;
+  customerPhone: string;
+  customerAddress: string;
   intro: string;
   subtotalMinor: string;
   items: WhatsAppOrderLine[];
@@ -25,6 +27,8 @@ function buildWhatsAppMessage(order: WhatsAppOrder) {
     "",
     `Solicitud: ${order.publicNumber}`,
     `Nombre: ${singleLine(order.customerName)}`,
+    `Teléfono: ${singleLine(order.customerPhone)}`,
+    `Dirección: ${singleLine(order.customerAddress)}`,
     "",
     ...order.items.map(
       (item) => `• ${item.quantity} × ${singleLine(item.name)} (${item.sku}) — ${formatUyu((BigInt(item.unitPriceMinor) * BigInt(item.quantity)).toString())}`,

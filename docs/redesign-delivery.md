@@ -77,5 +77,5 @@ La suite de integración con PostgreSQL queda condicionada a una `TEST_DATABASE_
 - No se recibió logo vectorial o PNG transparente autorizado; permanece un wordmark tipográfico temporal.
 - Los productos persistidos de desarrollo no tienen imágenes Cloudinary, por lo que muestran un placeholder honesto en lugar de asociarles fotos sin evidencia.
 - `public/images/demo/*` contiene imágenes ficticias heredadas; sólo se usan en el catálogo mock y permanecen rotuladas como `Demo`.
-- Número definitivo de WhatsApp, costos/plazos de envío y otros datos comerciales siguen pendientes de aprobación.
+- El WhatsApp aprobado es `097 774 665` (`59897774665` para `wa.me`). Costos/plazos de envío y otros datos comerciales siguen pendientes de aprobación.
 - No se publicaron piezas ni se ejecutó deploy o push.

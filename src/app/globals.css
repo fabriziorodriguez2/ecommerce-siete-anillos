@@ -58,7 +58,7 @@
   --color-admin-background: var(--admin-background);
 
   --font-sans: var(--font-manrope);
-  --font-display: var(--font-cormorant);
+  --font-display: var(--font-manrope);
 
   --radius-control: var(--shape-control);
   --radius-card: var(--shape-card);
@@ -116,21 +116,10 @@ input {
 }
 
 .editorial-kicker {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-}
-
-.editorial-kicker::before {
-  width: 2.25rem;
-  height: 1px;
-  content: "";
-  background: currentColor;
-  opacity: 0.55;
 }
 
 .hero-media {
@@ -152,10 +141,6 @@ input {
 
 .hero-media img {
   animation: hero-breathe 8s ease-in-out infinite;
-}
-
-.spiral-orbit {
-  animation: orbit-turn 20s linear infinite;
 }
 
 .editorial-reveal {
@@ -191,10 +176,6 @@ input {
   55%, 100% { transform: translateX(510%) rotate(12deg); opacity: 0; }
 }
 
-@keyframes orbit-turn {
-  to { transform: rotate(360deg); }
-}
-
 @keyframes editorial-reveal {
   from { clip-path: inset(10% 12% 10% 12%); transform: translateY(2rem); }
   to { clip-path: inset(0); transform: translateY(0); }
@@ -212,7 +193,6 @@ input {
 
   .hero-media::after,
   .hero-media img,
-  .spiral-orbit,
   .editorial-reveal {
     animation: none !important;
   }

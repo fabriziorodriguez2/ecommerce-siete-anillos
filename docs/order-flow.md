@@ -2,7 +2,7 @@
 
 ## Alcance implementado
 
-El carrito continúa siendo local y no reserva inventario. Al continuar, el comprador informa únicamente nombre y teléfono, y el navegador envía al servidor `{ productId, quantity }` junto con una clave UUID de idempotencia. No se envían ni aceptan precios desde el cliente.
+El carrito continúa siendo local y no reserva inventario. Al continuar, el comprador informa nombre, teléfono y dirección de entrega, y el navegador envía al servidor esos datos junto con `{ productId, quantity }` y una clave UUID de idempotencia. No se envían ni aceptan precios desde el cliente.
 
 El servidor vuelve a consultar productos, publicación, categoría, precio, disponibilidad y configuración de WhatsApp. En una transacción crea una orden `AWAITING_CONTACT`, sus líneas con snapshots de nombre, SKU y precio, el subtotal exacto en unidades menores y el primer evento del historial. Esta operación no modifica stock.
 
@@ -12,13 +12,13 @@ La UUID del navegador se persiste solamente como SHA-256. También se guarda un 
 
 ## WhatsApp
 
-La solicitud conserva snapshots del número de destino y el texto introductorio. El mensaje incluye referencia, nombre, productos, cantidades, SKU y total estimado. La UI permite volver a abrir WhatsApp o copiar el mensaje de la última solicitud de la pestaña.
+La solicitud conserva snapshots del número de destino y el texto introductorio. El mensaje incluye referencia, nombre, teléfono, dirección de entrega, productos, cantidades, SKU y total estimado. La UI permite volver a abrir WhatsApp o copiar el mensaje de la última solicitud de la pestaña.
 
 Abrir `wa.me` no cambia el estado, no acredita el envío del mensaje, no reserva stock y no confirma una venta. No existe integración con WhatsApp Business API.
 
 ## Datos personales mínimos
 
-La petición actual requiere explícitamente nombre y teléfono para identificar y responder la solicitud. No se guardan email, dirección, documento, datos de pago ni cuenta de comprador. Los registros anteriores a la migración pueden tener esos campos en `NULL`; las nuevas solicitudes los validan como obligatorios. Debe definirse una política operativa de retención antes del lanzamiento.
+La petición actual requiere explícitamente nombre, teléfono y dirección de entrega para identificar, responder y coordinar la solicitud. No se guardan email, documento, datos de pago ni cuenta de comprador. Los registros anteriores a la migración pueden tener esos campos en `NULL`; las nuevas solicitudes los validan como obligatorios. Debe definirse una política operativa de retención antes del lanzamiento.
 
 ## Operación administrativa
 

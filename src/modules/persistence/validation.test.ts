@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { productCreateInputSchema, productImageFileSchema, productInputSchema, slugFromName } from "./validation";
+import { orderRequestInputSchema, productCreateInputSchema, productImageFileSchema, productInputSchema, slugFromName } from "./validation";
 
 describe("catalog validation", () => {
   it("rechaza precio decimal y material desconocido", () => {
@@ -31,5 +31,17 @@ describe("catalog validation", () => {
     expect(productCreateInputSchema.safeParse({ ...base, initialStock: -1 }).success).toBe(false);
     expect(productCreateInputSchema.safeParse({ ...base, initialStock: 1.5 }).success).toBe(false);
     expect(productCreateInputSchema.safeParse({ ...base, initialStock: Number.NaN }).success).toBe(false);
+  });
+
+  it("exige una dirección de entrega completa en la solicitud", () => {
+    const request = {
+      customerName: "Cliente",
+      customerPhone: "59899123456",
+      customerAddress: "18 de Julio 1234, Montevideo",
+      idempotencyKey: "d9428888-122b-11e1-b85c-61cd3cbb3210",
+      items: [{ productId: "d9428888-122b-11e1-b85c-61cd3cbb3210", quantity: 1 }],
+    };
+    expect(orderRequestInputSchema.safeParse(request).success).toBe(true);
+    expect(orderRequestInputSchema.safeParse({ ...request, customerAddress: "  " }).success).toBe(false);
   });
 });

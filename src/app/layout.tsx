@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Manrope } from "next/font/google";
 
 import { AppChrome } from "@/components/layout/app-chrome";
 import { getServerEnv } from "@/lib/env/server";
@@ -9,13 +9,6 @@ import "./globals.css";
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
-  display: "swap",
-});
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["500", "600"],
-  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -38,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={`${manrope.variable} ${cormorant.variable}`}>
+    <html lang="es" className={manrope.variable}>
       <body>
         <AppChrome>{children}</AppChrome>
       </body>
