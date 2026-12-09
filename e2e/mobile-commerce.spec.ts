@@ -24,6 +24,9 @@ test("catálogo, producto y carrito permanecen utilizables a 320 px", async ({ p
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/catalogo");
   await expectNoHorizontalOverflow(page, "catálogo");
+  await page.locator("header summary").click();
+  await expect(page.locator('header a[href="/admin/login"]').filter({ visible: true })).toHaveText(/Ingresar como administrador/);
+  await page.locator("header summary").click();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", /\/catalogo$/);
   expect(await page.locator('script[type="application/ld\+json"]').evaluateAll((scripts) => scripts.some((script) => script.textContent?.includes("CollectionPage")))).toBe(true);
 

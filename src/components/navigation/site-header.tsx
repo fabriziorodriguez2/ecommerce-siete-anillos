@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Menu, Search, ShoppingBag } from "lucide-react";
+import { LogIn, Menu, Search, ShoppingBag } from "lucide-react";
 
 import { Wordmark } from "@/components/brand/wordmark";
 import { Container } from "@/components/layout/container";
@@ -57,6 +57,11 @@ function SiteHeader({
           </div>
 
           <div className="flex items-center gap-1">
+            <Button variant="outline" size="sm" asChild className="hidden lg:inline-flex">
+              <Link href="/admin/login">
+                <LogIn aria-hidden="true" /> Ingresar
+              </Link>
+            </Button>
             <Button
               variant="ghost"
               size="icon"
@@ -94,6 +99,13 @@ function SiteHeader({
                   Buscar
                 </Link>
                 <NavigationLinks items={items} mobile />
+                <div className="border-t border-border p-2 pt-3">
+                  <Button asChild className="w-full">
+                    <Link href="/admin/login">
+                      <LogIn aria-hidden="true" /> Ingresar como administrador
+                    </Link>
+                  </Button>
+                </div>
               </div>
             </details>
           </div>
