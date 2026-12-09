@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Gem, MapPin, MessageCircle, ShieldCheck } from "lucide-react";
+import { Gem, MapPin, MessageCircle } from "lucide-react";
 
 import { ProductGrid } from "@/components/catalog/product-grid";
 import { Container } from "@/components/layout/container";
@@ -109,15 +109,31 @@ export default async function HomePage() {
 
       <Container>
         <section className="py-[var(--section-space)]" aria-labelledby="trust-title">
-          <div className="grid gap-10 lg:grid-cols-[0.7fr_1.3fr]">
-            <div><p className="editorial-kicker text-muted-foreground">Antes de elegir</p><h2 id="trust-title" className="mt-4 font-display text-5xl font-medium leading-[0.92] tracking-[-0.045em]">Cercanía en cada paso</h2></div>
-            <div className="trust-motion grid gap-3 sm:grid-cols-3">
-              {trustItems.map((item) => <article key={item.title} className="bg-surface/65 p-6 sm:p-7"><item.icon className="size-5 stroke-[1.5] text-champagne" aria-hidden="true" /><h3 className="mt-5 font-display text-3xl font-medium">{item.title}</h3><p className="mt-3 text-sm leading-6 text-muted-foreground">{item.text}</p></article>)}
+          <div className="rounded-[2rem] border border-border/70 bg-surface/45 p-5 sm:p-8 lg:p-12">
+            <div className="grid gap-7 border-b border-border pb-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+              <div className="max-w-2xl">
+                <p className="editorial-kicker text-muted-foreground">Antes de elegir</p>
+                <h2 id="trust-title" className="mt-4 break-words font-display text-[clamp(2.75rem,8vw,5rem)] font-medium leading-[0.9] tracking-[-0.05em]">Cercanía en cada paso</h2>
+              </div>
+              <Button variant="outline" size="lg" asChild>
+                <Link href="/catalogo">Explorar el catálogo</Link>
+              </Button>
             </div>
-          </div>
-          <div className="cta-motion mt-14 flex flex-col items-start justify-between gap-7 bg-dark px-6 py-9 text-dark-foreground sm:flex-row sm:items-center sm:px-10 lg:px-14 lg:py-12">
-            <div><div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.16em] text-champagne-soft"><ShieldCheck className="size-4" aria-hidden="true" /> Solicitud sin compromiso</div><h2 className="mt-3 font-display text-4xl font-medium tracking-[-0.035em] sm:text-5xl">Elegí tus piezas. Coordinamos por WhatsApp.</h2><p className="mt-3 max-w-2xl text-sm leading-6 text-dark-foreground/65">La solicitud no reserva stock ni confirma una compra hasta que el equipo la revise.</p></div>
-            <Button variant="secondary" size="lg" asChild><Link href="/catalogo">Empezar a explorar</Link></Button>
+
+            <div className="trust-motion mt-5 grid gap-3 md:grid-cols-3">
+              {trustItems.map((item, index) => (
+                <article key={item.title} className="group min-w-0 rounded-[1.5rem] border border-border/75 bg-surface p-6 transition-[transform,border-color,box-shadow] duration-300 hover:-translate-y-1 hover:border-champagne/55 hover:shadow-card sm:p-7">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="grid size-11 place-items-center rounded-full bg-champagne-soft/65 text-champagne-foreground">
+                      <item.icon className="size-5 stroke-[1.5]" aria-hidden="true" />
+                    </span>
+                    <span className="text-xs font-bold tabular-nums tracking-[0.16em] text-muted-foreground/65">0{index + 1}</span>
+                  </div>
+                  <h3 className="mt-8 break-words font-display text-3xl font-medium leading-none tracking-[-0.035em]">{item.title}</h3>
+                  <p className="mt-4 text-sm leading-6 text-muted-foreground">{item.text}</p>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       </Container>

@@ -228,10 +228,11 @@ test("Cercanía en cada paso termina nítida en móvil", async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 844 });
   await page.goto("/");
   const section = page.getByRole("heading", { name: "Cercanía en cada paso" }).locator("xpath=ancestor::section");
-  await section.locator(".cta-motion").scrollIntoViewIfNeeded();
+  await section.locator(".trust-motion").scrollIntoViewIfNeeded();
   await page.waitForTimeout(100);
-  const styles = await section.locator(".trust-motion > article, .cta-motion").evaluateAll((elements) =>
+  const styles = await section.locator(".trust-motion > article").evaluateAll((elements) =>
     elements.map((element) => ({ filter: getComputedStyle(element).filter, opacity: Number(getComputedStyle(element).opacity) })),
   );
-  expect(styles).toEqual(Array.from({ length: 4 }, () => ({ filter: "none", opacity: 1 })));
+  expect(styles).toEqual(Array.from({ length: 3 }, () => ({ filter: "none", opacity: 1 })));
+  await expect(section.locator(".cta-motion")).toHaveCount(0);
 });

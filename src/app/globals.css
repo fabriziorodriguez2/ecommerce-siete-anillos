@@ -176,8 +176,7 @@ input {
 }
 
 .category-motion,
-.trust-motion > article,
-.cta-motion {
+.trust-motion > article {
   transition: translate 500ms cubic-bezier(.16, 1, .3, 1),
     scale 500ms cubic-bezier(.16, 1, .3, 1),
     box-shadow 500ms cubic-bezier(.16, 1, .3, 1),
@@ -197,10 +196,6 @@ input {
     box-shadow: var(--elevation-card);
   }
 
-  .cta-motion:hover {
-    scale: 1.012;
-    box-shadow: var(--elevation-lifted);
-  }
 }
 
 @supports (animation-timeline: view()) {
@@ -290,7 +285,6 @@ input {
   .category-motion,
   .reveal-grid > *,
   .trust-motion > article,
-  .cta-motion,
   .pendant-cinematic > img {
     animation: none !important;
     opacity: 1 !important;
