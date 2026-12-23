@@ -33,7 +33,7 @@ Usarlas cuando la misma pieza se vende en opciones que el cliente debe elegir. S
 6. Repartir el stock. El sistema muestra cuántas unidades existentes quedan sin asignar y no deja repartir de más. Las unidades sin asignar no se venden.
 7. Revisar **Vista previa del selector en la tienda** y guardar.
 
-Estados de una combinación: **En stock** se vende mientras haya unidades y si no figura agotada; **A consultar** sólo permite escribir por WhatsApp; desactivada no aparece.
+Estados de una combinación: **A la venta** se vende mientras haya unidades y si no figura agotada; **A consultar** sólo permite escribir por WhatsApp; desactivada no aparece.
 
 Después del reparto inicial, todo aumento o baja pide un motivo. Quitar una combinación con ventas la archiva y conserva su historial. Desactivar las variantes devuelve las unidades al producto.
 
