@@ -1,7 +1,7 @@
 "use client";
 
 import { useSearchParams } from "next/navigation";
-import { useDeferredValue, useMemo, useRef, useState } from "react";
+import { useDeferredValue, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 
 import { ProductGrid } from "@/components/catalog/product-grid";
@@ -41,16 +41,29 @@ function toggle<T>(list: T[], value: T) {
   return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
 }
 
+const FILTERS_EVENT = "catalog-filters";
+
+function subscribeToSearch(onChange: () => void) {
+  window.addEventListener("popstate", onChange);
+  window.addEventListener(FILTERS_EVENT, onChange);
+  return () => {
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener(FILTERS_EVENT, onChange);
+  };
+}
+
 const checkRow = "flex min-h-11 cursor-pointer items-center gap-3 text-sm";
 
 function CatalogExperience({ items, facets, lockCategory = false }: CatalogExperienceProps) {
   const searchParams = useSearchParams();
   const sheetRef = useRef<HTMLDialogElement>(null);
   // La URL es la única fuente de los filtros: se comparten, sobreviven a recargar y vuelven con "atrás".
+  // Se lee directo del navegador porque `useSearchParams` llega un instante después y haría saltar los campos.
+  const search = useSyncExternalStore(subscribeToSearch, () => window.location.search, () => `?${searchParams}`);
   const filters = useMemo(() => {
-    const parsed = parseFilters(searchParams, facets.materials, materialCodeFromLabel);
+    const parsed = parseFilters(new URLSearchParams(search), facets.materials, materialCodeFromLabel);
     return lockCategory ? { ...parsed, category: "" } : parsed;
-  }, [facets.materials, lockCategory, searchParams]);
+  }, [facets.materials, lockCategory, search]);
   const [query, setQuery] = useState(filters.query);
   const [syncedQuery, setSyncedQuery] = useState(filters.query);
   if (syncedQuery !== filters.query) {
@@ -66,6 +79,7 @@ function CatalogExperience({ items, facets, lockCategory = false }: CatalogExper
     const current = parseFilters(new URLSearchParams(window.location.search), facets.materials, materialCodeFromLabel);
     const search = serializeFilters({ ...current, ...changes }, materialCodeFromLabel);
     window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+    window.dispatchEvent(new Event(FILTERS_EVENT));
   }
 
   function clear() {

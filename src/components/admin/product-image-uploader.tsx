@@ -71,6 +71,7 @@ function ProductImageUploader({ productId }: { productId: string }) {
           multiple
           accept={ACCEPTED_TYPES.join(",")}
           disabled={pending}
+          className="py-2.5 file:mr-3 file:font-semibold"
           aria-describedby={`${inputId}-help`}
         />
         <FieldDescription id={`${inputId}-help`}>

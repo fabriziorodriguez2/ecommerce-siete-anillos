@@ -5,6 +5,7 @@ import { PrismaClient } from "../src/generated/prisma/client";
 import { ARGON2ID_OPTIONS } from "../src/modules/auth/bootstrap";
 
 import { e2eAdmin, e2eDatabaseUrl } from "./env";
+import { seedVariantFixtures } from "./variant-fixtures";
 
 // Se ejecuta con tsx desde global-setup.ts (el cliente Prisma generado es ESM).
 async function main() {
@@ -24,6 +25,7 @@ async function main() {
       update: {},
       create: { id: 1, whatsappPhone: "59899000000", whatsappIntro: "Hola, quiero consultar:", updatedById: admin.id },
     });
+    await seedVariantFixtures(prisma);
   } finally {
     await prisma.$disconnect();
   }

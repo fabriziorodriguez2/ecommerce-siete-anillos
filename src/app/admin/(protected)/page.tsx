@@ -39,11 +39,11 @@ export default async function AdminDashboardPage() {
     },
     {
       label: "Productos con stock bajo",
-      value: adminProducts.filter((product) => product.stockOnHand <= 2).length,
+      value: adminProducts.filter((product) => product.totalStock <= 2).length,
       detail: "Umbral operativo: 2 unidades",
     },
   ];
-  const lowStockProducts = adminProducts.filter((product) => product.stockOnHand <= 2).slice(0, 4);
+  const lowStockProducts = adminProducts.filter((product) => product.totalStock <= 2).slice(0, 4);
 
   return (
     <div className="grid grid-cols-[minmax(0,1fr)] gap-7">
@@ -85,7 +85,7 @@ export default async function AdminDashboardPage() {
                     {product.name}
                   </Link>
                 </div>
-                <span className="shrink-0 text-sm font-bold tabular-nums">{product.stockOnHand} u.</span>
+                <span className="shrink-0 text-sm font-bold tabular-nums">{product.totalStock} u.</span>
               </li>
             ))}
           </ul>

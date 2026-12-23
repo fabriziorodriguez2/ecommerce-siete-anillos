@@ -46,7 +46,7 @@ function ProductCard({ item, priority = false, highlightNew = true }: { item: Ca
       <p className="mt-1 text-sm tabular-nums text-muted-foreground">
         {item.priceVaries ? "Desde " : null}
         {formatUyu(item.priceMinor)}
-        {item.compareAtPriceMinor ? <><span className="sr-only">, antes </span><s className="ml-2 opacity-80">{formatUyu(item.compareAtPriceMinor)}</s></> : null}
+        {item.compareAtPriceMinor ? <><span className="sr-only">, antes </span><s className="ml-2">{formatUyu(item.compareAtPriceMinor)}</s></> : null}
       </p>
       {item.colors.length > 1 ? (
         <p className="mt-2.5 flex items-center gap-1.5 text-xs text-muted-foreground">

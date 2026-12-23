@@ -13,3 +13,4 @@ export type {
   InventoryMovement,
   OrderStatus,
 } from "./types";
+export { stockRows, type StockRow } from "./stock-rows";

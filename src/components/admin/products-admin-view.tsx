@@ -18,7 +18,18 @@ import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import type { AdminProduct, AdminProductStatus } from "@/modules/admin";
-import { formatUyu } from "@/modules/catalog";
+import { formatUyu, priceRange } from "@/modules/catalog";
+
+/** Con variantes el precio y el stock salen de las combinaciones, no del precio base. */
+function productSummary(product: AdminProduct) {
+  const range = product.hasVariants ? priceRange(product.variants.filter((variant) => variant.isActive).map(({ priceMinor }) => ({ priceMinor }))) : null;
+  return {
+    price: `${range?.varies ? "Desde " : ""}${formatUyu(range?.fromMinor ?? product.priceMinor)}`,
+    detail: product.hasVariants
+      ? `${product.variants.length} ${product.variants.length === 1 ? "variante" : "variantes"}${product.stockOnHand ? ` · ${product.stockOnHand} u. sin asignar` : ""}`
+      : null,
+  };
+}
 
 function ProductsAdminView({ products }: { products: AdminProduct[] }) {
   const [query, setQuery] = useState("");
@@ -87,12 +98,13 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
                   <h2 className="truncate text-sm font-bold">{product.name}</h2>
+                  {productSummary(product).detail ? <p className="text-xs text-muted-foreground">{productSummary(product).detail}</p> : null}
                 </div>
                 <StatusBadge status={product.status} />
               </div>
               <div className="mt-3 flex items-center justify-between text-sm">
-                <span>{formatUyu(product.priceMinor)}</span>
-                <span className="font-bold">{product.stockOnHand} u.</span>
+                <span>{productSummary(product).price}</span>
+                <span className="font-bold">{product.totalStock} u.</span>
               </div>
               <Button variant="outline" size="sm" className="mt-3 w-full" asChild>
                 <Link href={`/admin/productos/${product.id}`}><Edit3 aria-hidden="true" /> Editar</Link>
@@ -121,12 +133,12 @@ function ProductsAdminView({ products }: { products: AdminProduct[] }) {
                     <div className="relative size-12 overflow-hidden rounded-panel bg-muted">
                       {product.images[0] ? <Image src={product.images[0].src} alt="" fill sizes="48px" className="object-cover" /> : <span className="sr-only">Sin foto</span>}
                     </div>
-                    <span className="max-w-64 truncate font-bold">{product.name}</span>
+                    <span className="max-w-72"><span className="block truncate font-bold">{product.name}</span>{productSummary(product).detail ? <span className="block text-xs text-muted-foreground">{productSummary(product).detail}</span> : null}</span>
                   </div>
                 </AdminTableCell>
                 <AdminTableCell><StatusBadge status={product.status} /></AdminTableCell>
-                <AdminTableCell className="tabular-nums">{formatUyu(product.priceMinor)}</AdminTableCell>
-                <AdminTableCell className="font-bold tabular-nums">{product.stockOnHand}</AdminTableCell>
+                <AdminTableCell className="tabular-nums">{productSummary(product).price}</AdminTableCell>
+                <AdminTableCell className="font-bold tabular-nums">{product.totalStock}</AdminTableCell>
                 <AdminTableCell className="text-right">
                   <Button variant="ghost" size="sm" asChild>
                     <Link href={`/admin/productos/${product.id}`}><Edit3 aria-hidden="true" /> Editar</Link>

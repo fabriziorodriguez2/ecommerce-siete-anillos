@@ -41,7 +41,7 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
         description={`Creado ${formatAdminDateTime(order.createdAt)} · ${order.contactLabel}`}
         action={<StatusBadge status={order.status} className="px-3 py-2" />}
       />
-      {errorCode ? <p role="alert" className="rounded-panel bg-destructive/10 p-4 text-sm text-destructive">{errorCode === "stock" ? "No hay stock suficiente. La orden y el inventario no cambiaron." : errorCode === "transition" ? "La orden cambió de estado y esa acción ya no está permitida." : "No se pudo completar la operación."}</p> : null}
+      {errorCode ? <p role="alert" className="rounded-panel bg-destructive/10 p-4 text-sm text-destructive">{errorCode === "stock" ? "No hay stock suficiente. La orden y el inventario no cambiaron." : errorCode === "variant" ? "Una de las opciones pedidas ya no existe o cambió. La orden y el inventario no cambiaron: coordiná el cambio con la persona y cancelá esta solicitud." : errorCode === "transition" ? "La orden cambió de estado y esa acción ya no está permitida." : "No se pudo completar la operación."}</p> : null}
 
       <div className="grid gap-6 xl:grid-cols-[minmax(0,1fr)_22rem] xl:items-start">
         <div className="grid gap-6">
@@ -49,8 +49,10 @@ export default async function AdminOrderDetailPage({ params, searchParams }: Ord
             <h2 className="text-lg font-bold tracking-[-0.025em]">Productos</h2>
             <div className="mt-5 divide-y divide-border">
               {order.items.map((item) => (
-                <div key={item.productId} className="grid grid-cols-[1fr_auto] gap-4 py-4 first:pt-0 last:pb-0">
-                  <div><p className="font-bold">{item.nameSnapshot}</p><p className="mt-1 text-xs text-muted-foreground">{item.quantity} × {formatUyu(item.unitPriceMinor)}</p></div>
+                <div key={item.id} className="grid grid-cols-[1fr_auto] gap-4 py-4 first:pt-0 last:pb-0">
+                  <div><p className="font-bold">{item.nameSnapshot}</p>
+                    {item.options.length ? <dl className="mt-1 text-sm">{item.options.map((option) => <div key={option.name} className="flex gap-1.5"><dt className="text-muted-foreground">{option.name}:</dt><dd>{option.value}</dd></div>)}</dl> : null}
+                    <p className="mt-1 text-xs text-muted-foreground">SKU {item.sku}</p><p className="mt-1 text-xs text-muted-foreground">{item.quantity} × {formatUyu(item.unitPriceMinor)}</p></div>
                   <p className="font-semibold tabular-nums">{formatUyu(multiplyMinor(item.unitPriceMinor, item.quantity))}</p>
                 </div>
               ))}

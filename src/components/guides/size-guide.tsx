@@ -40,7 +40,7 @@ function FingerIllustration() {
       </g>
       <g {...mark}>
         <path d="M53 124c14 8 39 8 53 0v14c-14 8-39 8-53 0z" fill="var(--champagne-soft)" />
-        <path d="M92 128.500v14" strokeWidth="1.8" />
+        <path d="M92 128.5v14" strokeWidth="1.8" />
       </g>
       <g {...line}>
         <rect x="140" y="84" width="116" height="14" fill="var(--champagne-soft)" />

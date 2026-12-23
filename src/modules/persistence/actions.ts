@@ -353,35 +353,24 @@ async function uploadProductImageAction(productId: string, formData: FormData): 
   return {};
 }
 
-async function setProductCoverImageAction(imageId: string, productId: string) {
-  await requireAdmin();
+type ImageOperation = "cover" | "remove" | "up" | "down";
+
+/** Devuelve el error en lugar de redirigir: la ficha conserva los cambios que todavía no se guardaron. */
+async function changeProductImageAction(imageId: string, productId: string, operation: ImageOperation): Promise<PersistenceActionState> {
+  const admin = await requireAdmin();
   try {
-    await setProductCoverImage(z.string().uuid().parse(imageId));
+    const id = z.string().uuid().parse(imageId);
+    if (operation === "cover") await setProductCoverImage(id);
+    else if (operation === "remove") await removeProductImage(id);
+    else await moveProductImage(id, z.enum(["up", "down"]).parse(operation));
   } catch {
-    redirect(`/admin/productos/${productId}?error=image-cover`);
+    logger.error("product_image_change_failed", { productId, adminUserId: admin.id, operation });
+    return { error: "No se pudo cambiar la fotografía. Probá de nuevo." };
   }
   revalidatePath(`/admin/productos/${productId}`);
   revalidatePath("/admin/productos");
   revalidateCatalog();
-}
-
-async function removeProductImageAction(imageId: string, productId: string) {
-  await requireAdmin();
-  try {
-    await removeProductImage(z.string().uuid().parse(imageId));
-  } catch {
-    redirect(`/admin/productos/${productId}?error=image-delete`);
-  }
-  revalidatePath(`/admin/productos/${productId}`);
-  revalidateCatalog();
-  redirect(`/admin/productos/${productId}`);
-}
-
-async function moveProductImageAction(imageId: string, productId: string, direction: "up" | "down") {
-  await requireAdmin();
-  await moveProductImage(z.string().uuid().parse(imageId), direction);
-  revalidatePath(`/admin/productos/${productId}`);
-  revalidateCatalog();
+  return {};
 }
 
 /** El selector de inventario envía "producto" o "producto:variante". */
@@ -470,6 +459,7 @@ async function cancelOrderAction(orderId: string, formData: FormData) {
 export {
   adjustInventoryAction,
   cancelOrderAction,
+  changeProductImageAction,
   completeOrderAction,
   confirmOrderAction,
   createCategoryAction,
@@ -477,10 +467,7 @@ export {
   deleteCategoryAction,
   deleteCollectionAction,
   deleteProductAction,
-  moveProductImageAction,
-  removeProductImageAction,
   saveCollectionAction,
-  setProductCoverImageAction,
   updateCategoryAction,
   updateProductAction,
   updateSizeGuideAction,

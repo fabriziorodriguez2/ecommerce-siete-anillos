@@ -3,6 +3,8 @@ import { defineConfig, devices } from "@playwright/test";
 import { e2eDatabaseUrl } from "./e2e/env";
 
 const port = 3100;
+// Con un Chromium propio (CI, contenedores) no está el ffmpeg de Playwright que graba los videos.
+const chromiumPath = process.env.PLAYWRIGHT_CHROMIUM_PATH;
 
 // Requiere un build previo (`npm run build`). El servidor usa la base aislada de E2E,
 // nunca la de desarrollo: ver docs/operations.md.
@@ -17,10 +19,16 @@ export default defineConfig({
     baseURL: `http://127.0.0.1:${port}`,
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
-    video: "retain-on-failure",
+    video: chromiumPath ? "off" : "retain-on-failure",
   },
   projects: [
-    { name: "chromium", use: { ...devices["Desktop Chrome"] } },
+    {
+      name: "chromium",
+      use: {
+        ...devices["Desktop Chrome"],
+        launchOptions: { executablePath: chromiumPath },
+      },
+    },
   ],
   webServer: {
     command: `npm run start -- -p ${port}`,

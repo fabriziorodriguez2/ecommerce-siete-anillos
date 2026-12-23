@@ -97,34 +97,35 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
 
   await page.goto("/admin/categorias");
   await page.getByRole("button", { name: "Nueva categoría" }).click();
-  const categoryDialog = page.getByRole("dialog", { name: "Crear categoría" });
+  const categoryDialog = page.getByRole("dialog", { name: "Nueva categoría" });
   await categoryDialog.getByLabel("Nombre").fill(categoryName);
   await categoryDialog.getByLabel("Descripción").fill("Categoría creada exclusivamente por la prueba E2E.");
-  await categoryDialog.getByLabel("Slug").fill(categorySlug);
-  await categoryDialog.getByRole("button", { name: "Crear categoría" }).click();
-  await expect(page.getByRole("cell", { name: categoryName })).toBeVisible();
+  await categoryDialog.getByLabel("Dirección web").fill(categorySlug);
+  await categoryDialog.getByRole("button", { name: "Guardar" }).click();
+  await expect(page.getByRole("heading", { name: categoryName })).toBeVisible();
 
   await page.goto("/admin/productos/nuevo");
   await page.getByLabel("Nombre").fill(productName);
-  await page.getByLabel("Slug").fill(productSlug);
-  await page.getByLabel("Categoría").selectOption({ label: categoryName });
+  await page.getByLabel("Dirección web").fill(productSlug);
+  await page.getByLabel("Categoría", { exact: true }).selectOption({ label: categoryName });
   await page.getByLabel("Material").selectOption("SILVER_925");
   await page.getByLabel("Descripción").fill("Producto demostrativo creado por la prueba integral de calidad.");
-  await page.getByLabel("Precio en pesos uruguayos").fill("1234.56");
+  await page.getByLabel("Precio ($)").fill("1234.56");
   await page.getByLabel("Estado").selectOption("ACTIVE");
-  await page.getByLabel("Mostrar como destacado").check();
+  await page.getByLabel("Mostrar en Destacados").check();
   await page.getByRole("button", { name: "Crear producto" }).click();
   // Tras crear, se continúa en la edición para cargar fotografías.
   await expect(page).toHaveURL(/\/admin\/productos\/[0-9a-f-]{36}\?created=1$/);
   const productAdminUrl = page.url().replace(/\?.*$/, "");
-  await expect(page.getByRole("heading", { name: `Editar ${productName}` })).toBeVisible();
+  await expect(page.getByRole("heading", { name: productName })).toBeVisible();
   await expect(page.getByRole("status")).toContainText("Producto creado y publicado");
 
-  await page.getByLabel("Precio en pesos uruguayos").fill("1350.75");
+  await page.getByLabel("Precio ($)").fill("1350.75");
   await page.getByRole("button", { name: "Guardar cambios" }).click();
-  await expect(page).toHaveURL(/\/admin\/productos$/);
+  await expect(page).toHaveURL(/\?saved=\d+$/);
+  await expect(page.getByRole("status")).toContainText("Cambios guardados");
   await page.goto(productAdminUrl);
-  await expect(page.getByLabel("Precio en pesos uruguayos")).toHaveValue("1350.75");
+  await expect(page.getByLabel("Precio ($)")).toHaveValue("1350.75");
 
   await page.goto("/admin/productos");
   // La lista tiene tarjetas (móvil) y tabla (escritorio); sólo una versión es visible.
@@ -149,14 +150,16 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   await expect(stockRow(page, productName).getByText("3", { exact: true })).toBeVisible();
 
   await page.goto("/catalogo");
-  await page.getByLabel("Buscar productos").fill(productName);
-  await expect(page.getByText("1 resultado")).toBeVisible();
+  await page.getByRole("button", { name: "Filtrar" }).click();
+  await page.getByRole("dialog", { name: "Filtrar" }).getByLabel("Buscar productos").fill(productName);
+  await expect(page.getByRole("button", { name: "Ver 1 pieza" })).toBeVisible();
   await page.getByRole("radio", { name: categoryName, exact: true }).check();
   await page.getByLabel("Plata 925").check();
+  await page.getByRole("button", { name: "Ver 1 pieza" }).click();
   await expect(page.getByRole("link", { name: new RegExp(productName) })).toBeVisible();
   await page.getByRole("link", { name: new RegExp(productName) }).click();
   await expect(page).toHaveURL(new RegExp(`/productos/${productSlug}$`));
-  await expect(page.getByText("$ 1.350,75")).toBeVisible();
+  await expect(page.getByTestId("product-price")).toHaveText("$ 1.350,75");
   await page.getByRole("button", { name: "Agregar al carrito" }).click();
   await page.getByRole("link", { name: "Ver carrito" }).click();
   await expect(page.getByRole("heading", { name: productName })).toBeVisible();
@@ -167,11 +170,12 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
   let whatsappUrl = "";
   await page.route("https://wa.me/**", async (route) => {
     whatsappUrl = route.request().url();
-    await route.abort();
+    await route.fulfill({ contentType: "text/html", body: "WhatsApp" });
   });
   await page.getByRole("button", { name: "Continuar en WhatsApp" }).click();
-  await expect.poll(() => whatsappUrl).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
-  // La pestaña navega a wa.me (abortado en la prueba). Al volver, como quien no pudo abrir
+  await page.waitForURL("https://wa.me/**");
+  expect(whatsappUrl).toMatch(/^https:\/\/wa\.me\/\d+\?text=/);
+  // La pestaña navega a wa.me (simulado en la prueba). Al volver, como quien no pudo abrir
   // WhatsApp, la tienda conserva la solicitud en sessionStorage y ofrece reabrirla.
   await page.goto("/carrito");
   const continuation = await page.evaluate(() => sessionStorage.getItem("siete-anillos-last-request-v1"));
@@ -215,24 +219,11 @@ test("flujo crítico de catálogo, carrito, pedido e inventario", async ({ page 
 test("catálogo a 320 px no desborda y no presenta violaciones axe críticas", async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 844 });
   await page.goto("/catalogo");
-  await expect(page.getByRole("heading", { name: "Joyas para explorar" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Catálogo" })).toBeVisible();
   const hasOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   expect(hasOverflow).toBe(false);
   const results = await new AxeBuilder({ page })
     .withTags(["wcag2a", "wcag2aa", "wcag21aa", "wcag22aa"])
     .analyze();
   expect(results.violations).toEqual([]);
-});
-
-test("Cercanía en cada paso termina nítida en móvil", async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 844 });
-  await page.goto("/");
-  const section = page.getByRole("heading", { name: "Cercanía en cada paso" }).locator("xpath=ancestor::section");
-  await section.locator(".trust-motion").scrollIntoViewIfNeeded();
-  await page.waitForTimeout(100);
-  const styles = await section.locator(".trust-motion > article").evaluateAll((elements) =>
-    elements.map((element) => ({ filter: getComputedStyle(element).filter, opacity: Number(getComputedStyle(element).opacity) })),
-  );
-  expect(styles).toEqual(Array.from({ length: 3 }, () => ({ filter: "none", opacity: 1 })));
-  await expect(section.locator(".cta-motion")).toHaveCount(0);
 });

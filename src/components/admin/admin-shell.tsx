@@ -6,9 +6,11 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import {
   Boxes,
+  CircleDashed,
   ClipboardList,
   FolderTree,
   Gem,
+  Layers,
   LayoutDashboard,
   Menu,
   Settings,
@@ -24,8 +26,10 @@ const adminNavigation = [
   { label: "Resumen", href: "/admin", icon: LayoutDashboard },
   { label: "Productos", href: "/admin/productos", icon: Gem },
   { label: "Categorías", href: "/admin/categorias", icon: FolderTree },
+  { label: "Colecciones", href: "/admin/colecciones", icon: Layers },
   { label: "Inventario", href: "/admin/inventario", icon: Boxes },
   { label: "Pedidos", href: "/admin/pedidos", icon: ClipboardList },
+  { label: "Guía de talles", href: "/admin/guia-de-talles", icon: CircleDashed },
   { label: "Administradores", href: "/admin/usuarios", icon: Users },
   { label: "Configuración", href: "/admin/configuracion", icon: Settings },
 ];
@@ -35,6 +39,8 @@ const pageTitles: Record<string, string> = {
   "/admin/productos": "Productos",
   "/admin/productos/nuevo": "Nuevo producto",
   "/admin/categorias": "Categorías",
+  "/admin/colecciones": "Colecciones",
+  "/admin/guia-de-talles": "Guía de talles",
   "/admin/inventario": "Inventario",
   "/admin/pedidos": "Pedidos",
   "/admin/usuarios": "Administradores",

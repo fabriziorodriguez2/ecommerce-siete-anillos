@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 
 import { ProductForm } from "@/components/admin/product-form";
-import { listAdminCategories } from "@/modules/persistence/admin-queries";
+import { listAdminCategories, listAdminCollections } from "@/modules/persistence/admin-queries";
 
 export const metadata: Metadata = { title: "Nuevo producto" };
 
 export default async function NewAdminProductPage() {
-  return <ProductForm categories={await listAdminCategories()} />;
+  const [categories, collections] = await Promise.all([listAdminCategories(), listAdminCollections()]);
+  return <ProductForm categories={categories} collections={collections} />;
 }

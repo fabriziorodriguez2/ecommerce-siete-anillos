@@ -62,12 +62,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             url: siteUrl,
             logo: `${siteUrl}/images/brand/siete-anillos-emblem-round.png`,
             sameAs: ["https://www.instagram.com/siete.anillos/"],
-            contactPoint: {
-              "@type": "ContactPoint",
-              telephone: "+59897774665",
-              contactType: "customer service",
-              availableLanguage: "Spanish",
-            },
             areaServed: { "@type": "Country", name: "Uruguay" },
             location: { "@type": "Place", name: "Montevideo, Uruguay" },
           },
