@@ -76,7 +76,7 @@ function ProductGallery({ images, productName, artKind }: ProductGalleryProps) {
         >
           {images.map((image, position) => (
             <li key={image.src} className="relative aspect-[4/5] w-full shrink-0 snap-center">
-              <Image src={image.src} alt={image.alt} fill priority={position === 0} sizes="(max-width: 1024px) 100vw, 52vw" className="object-cover" />
+              <Image src={image.src} alt={image.alt} fill priority={position === 0} sizes="(max-width: 768px) 100vw, 52vw" className="object-cover" />
               <button
                 type="button"
                 tabIndex={position === index ? 0 : -1}

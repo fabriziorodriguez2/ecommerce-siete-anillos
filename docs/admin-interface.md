@@ -11,6 +11,8 @@ Rutas incluidas:
 - `/admin/productos/nuevo`: alta persistente; después del primer guardado permite gestionar fotografías en Cloudinary.
 - `/admin/productos/[id]`: edición persistente de producto.
 - `/admin/categorias`: listado, creación y edición persistente de categorías.
+- `/admin/colecciones`: colecciones publicables.
+- `/admin/guia-de-talles`: sistema, equivalencias y publicación.
 - `/admin/inventario`: existencias, alertas, ajustes transaccionales e historial de movimientos.
 - `/admin/pedidos`: resumen, búsqueda y filtros por estado.
 - `/admin/pedidos/[id]`: detalle, línea de tiempo y transiciones persistentes de estado.
@@ -48,9 +50,8 @@ Los componentes interactivos mantienen estado efímero de interfaz —por ejempl
 - Foco visible y contraste coherente con el Design System.
 - Verificación manual automatizada a 390 px y escritorio, sin desborde horizontal del documento.
 
-## Pendientes para la etapa funcional
+## Formulario de producto
 
-- Subida, orden y eliminación real de imágenes mediante Cloudinary.
-- Pruebas end-to-end del login y los flujos protegidos en un entorno desplegado.
+Ocho secciones: información, fotografías, categoría y colección, precios, características y variantes, inventario, consultas, y visibilidad. El editor de variantes sólo aparece al activarlo. La vista previa usa el mismo selector y las mismas reglas que la tienda.
 
 La carga, el orden y la eliminación de fotografías usan la integración firmada con Cloudinary y metadata persistida.

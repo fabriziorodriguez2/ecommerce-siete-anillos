@@ -245,6 +245,25 @@ describe("PostgreSQL persistence and authorization", () => {
     expect(await prisma.category.findUnique({ where: { id: disposableCategory.id } })).toBeNull();
   });
 
+  it("crea todas las solicitudes simultáneas de compradores distintos sin fallar por conflictos", async () => {
+    const product = await prisma.product.create({
+      data: {
+        categoryId, sku: `BURST-${suffix}`.toUpperCase(), name: "Producto muy pedido", slug: `burst-${suffix}`,
+        description: "Concurrencia", priceMinor: 100000n, stockOnHand: 1, status: "ACTIVE",
+      },
+    });
+    const results = await Promise.allSettled(Array.from({ length: 10 }, (_, index) => createOrderRequest({
+      customerName: `Cliente ${index}`,
+      customerPhone: "+598 99 111 222",
+      customerAddress: "18 de Julio 1234, Montevideo",
+      idempotencyKey: randomUUID(),
+      items: [{ productId: product.id, quantity: 1 }],
+    })));
+    expect(results.filter((result) => result.status === "rejected").map((result) => String(result.reason?.code ?? result.reason))).toEqual([]);
+    const orders = await prisma.order.findMany({ where: { items: { some: { productId: product.id } } } });
+    expect(new Set(orders.map((order) => order.publicNumber)).size).toBe(10);
+  });
+
   it("crea una sola solicitud idempotente, recalcula snapshots y no descuenta stock", async () => {
     const product = await prisma.product.create({
       data: {

@@ -152,10 +152,10 @@ function ProductDetail({ product, productUrl, whatsappPhone, artKind, isRing, in
   }
 
   return (
-    <div ref={sectionRef} className="grid min-w-0 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(21rem,1fr)] lg:gap-16 xl:gap-24">
+    <div ref={sectionRef} className="grid min-w-0 gap-8 md:grid-cols-2 lg:grid-cols-[minmax(0,1.35fr)_minmax(21rem,1fr)] lg:gap-16 xl:gap-24">
       <ProductGallery images={images} productName={product.name} artKind={artKind} />
 
-      <div className="min-w-0 lg:sticky lg:top-[calc(var(--header-height)+2rem)] lg:self-start">
+      <div className="min-w-0 md:sticky md:top-[calc(var(--header-height)+2rem)] md:self-start">
         {header}
         <h1 className="text-title break-words text-[clamp(2.1rem,7.5vw,3.25rem)]">{product.name}</h1>
         <p className="mt-3 text-lg" aria-live="polite" aria-atomic="true" data-testid="product-price"><Price price={price} /></p>

@@ -3,7 +3,7 @@
 ## Artefactos entregados
 
 - Aplicación Next.js full-stack con panel, catálogo, carrito y flujo manual de pedidos.
-- PostgreSQL/Prisma con cuatro migraciones versionadas.
+- PostgreSQL/Prisma con migraciones versionadas.
 - Integración Cloudinary server-side y entrega optimizada.
 - `.railway/railway.ts` (Infrastructure as Code de Railway), healthcheck dependiente de DB, logs JSON y comandos operativos.
 - Runbooks de despliegue, operaciones y uso administrativo.

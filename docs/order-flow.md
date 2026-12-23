@@ -2,7 +2,7 @@
 
 ## Alcance implementado
 
-El carrito continúa siendo local y no reserva inventario. Al continuar, el comprador informa nombre, teléfono y dirección de entrega, y el navegador envía al servidor esos datos junto con `{ productId, quantity }` y una clave UUID de idempotencia. No se envían ni aceptan precios desde el cliente.
+El carrito continúa siendo local y no reserva inventario. Al continuar, el comprador informa nombre, teléfono y dirección de entrega, y el navegador envía al servidor esos datos junto con `{ productId, variantId?, quantity }` y una clave UUID de idempotencia. No se envían ni aceptan precios desde el cliente.
 
 El servidor vuelve a consultar productos, publicación, categoría, precio, disponibilidad y configuración de WhatsApp. En una transacción crea una orden `AWAITING_CONTACT`, sus líneas con snapshots de nombre, identificador técnico interno y precio, el subtotal exacto en unidades menores y el primer evento del historial. Esta operación no modifica stock.
 
@@ -15,6 +15,22 @@ La UUID del navegador se persiste solamente como SHA-256. También se guarda un 
 La solicitud conserva snapshots del número de destino y el texto introductorio. El mensaje incluye referencia, nombre, teléfono, dirección de entrega, productos, cantidades y total estimado. La UI permite volver a abrir WhatsApp o copiar el mensaje de la última solicitud de la pestaña.
 
 Abrir `wa.me` no cambia el estado, no acredita el envío del mensaje, no reserva stock y no confirma una venta. No existe integración con WhatsApp Business API.
+
+Cada línea incluye las características elegidas:
+
+```text
+• Anillo Aurora
+  Talle: 16
+  Piedra: Verde esmeralda
+  Cantidad: 1
+  Precio: $ 1.700
+```
+
+Las consultas desde la ficha (otra medida, otro largo, reposición, variante a consultar) sólo abren WhatsApp: no crean solicitud ni pedido.
+
+## Variantes en el pedido
+
+El servidor rechaza una variante inexistente, inactiva, archivada, de otro producto, agotada o a consultar, y un producto con variantes enviado sin elegir. El pedido congela nombre, SKU, características y precio. Confirmar descuenta el stock de esa variante; cancelar lo repone en la misma. Los pedidos anteriores siguen operando sobre el stock del producto.
 
 ## Datos personales mínimos
 

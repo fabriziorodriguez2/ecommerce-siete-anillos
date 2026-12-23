@@ -19,7 +19,8 @@ Ante contradicción, prevalece el brief y luego los requisitos de producto. No a
 - Abrir `wa.me` no demuestra que se envió un mensaje ni que ocurrió una venta.
 - El carrito no reserva inventario.
 - Sólo una confirmación administrativa cambia una solicitud a `CONFIRMED` y descuenta stock.
-- No agregar variantes, cupones, envíos calculados, reseñas, favoritos, analítica avanzada, roles múltiples u otras funciones fuera del brief.
+- Las variantes de producto, las colecciones y la guía de talles forman parte del alcance por decisión del responsable (diciembre de 2026).
+- No agregar cupones, envíos calculados, reseñas, favoritos, analítica avanzada, roles múltiples u otras funciones fuera del brief.
 - No usar lenguaje de “compra confirmada” antes de la confirmación del administrador.
 
 ## Arquitectura obligatoria
@@ -39,6 +40,9 @@ Ante contradicción, prevalece el brief y luego los requisitos de producto. No a
 - Totales y snapshots se calculan en servidor; jamás confiar en precio, estado o stock enviados por cliente.
 - Stock es entero no negativo y sólo cambia dentro del servicio de inventario, acompañado por `inventory_movements` en la misma transacción.
 - Confirmación/cancelación de orden debe ser atómica, idempotente y segura bajo concurrencia. Conservar transición condicional, aislamiento `Serializable`, decremento condicionado y clave única.
+- Con variantes, el stock vendible vive sólo en `product_variants.stock_on_hand`; `products.stock_on_hand` pasa a ser "unidades sin asignar" y nunca se vende. No sumar ambos como disponibles.
+- No exponer stock exacto en la tienda: sólo disponible, agotado o a consultar.
+- No publicar equivalencias de talles sin confirmación de la joyería ni medir en pantalla sin calibrar.
 - Una confirmación con un ítem sin stock revierte todos los cambios.
 - Repetir confirmación o cancelación no vuelve a descontar/reponer.
 - No eliminar historial de órdenes, ítems, eventos ni movimientos. Archivar/desactivar catálogo referenciado.

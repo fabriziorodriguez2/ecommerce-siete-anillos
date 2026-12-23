@@ -102,3 +102,5 @@ npm run test:e2e
 ```
 
 Cubren cabeceras de seguridad y protección del panel; el flujo categoría → producto → stock → catálogo → carrito → solicitud → confirmación → cancelación con verificación de inventario; y el catálogo a 320 px sin desborde ni violaciones axe. Cada corrida agrega datos con sufijo único a la base de pruebas.
+
+Para usar un Chromium ya instalado, definir `PLAYWRIGHT_CHROMIUM_PATH`; en ese caso no se graban videos.

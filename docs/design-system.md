@@ -12,24 +12,22 @@ Los tokens viven en `src/app/globals.css` y se exponen a Tailwind mediante `@the
 
 | Rol | Valor | Uso |
 |---|---:|---|
-| `background` | `#F6F1E8` | lienzo marfil |
-| `surface` | `#FFFFFF` | formularios y superficies de lectura |
-| `foreground` | `#171513` | texto principal |
-| `muted` | `#EBE4D9` | fondos secundarios y placeholders |
-| `muted-foreground` | `#68615A` | texto secundario |
-| `border` | `#DDD3C5` | divisores y contornos |
-| `champagne` | `#B58A49` | acento, iconos y detalles grandes |
-| `champagne-soft` | `#EAD9B8` | CTA secundario y fondos de acento |
-| `dark` | `#201C18` | hero, footer y CTA principal |
-| `success` | `#237A57` | disponibilidad confirmada |
-| `destructive` | `#B42318` | errores y acciones destructivas |
+| `background` | `#FBF8F2` | lienzo marfil |
+| `surface` | `#FFFEFB` | formularios y superficies de lectura |
+| `foreground` | `#1F1B17` | texto principal |
+| `muted` | `#F3EDE2` | fondos secundarios y piezas sin foto |
+| `muted-foreground` | `#6A6158` | texto secundario |
+| `border` / `input` | `#E5DCCD` / `#CFC3B1` | divisores / controles |
+| `champagne` | `#B99A62` | líneas y dibujos; no se usa para texto sobre marfil |
+| `ring` | `#7A5B2B` | foco y acentos de texto con contraste AA |
+| `dark` | `#1F1B17` | pie y acción principal |
+| `success` / `destructive` | `#2C6A4D` / `#A3281C` | estados |
 
-- Display e interfaz: Manrope 500–700.
-- UI: Manrope 400–700.
+- Títulos de la tienda: Newsreader (`text-title`). Interfaz, precios, logo y panel: Manrope.
 - Contenedor público: 1440 px máximo, con gutter fluido de 16–72 px.
 - Sección: 72–136 px según viewport.
 - Target táctil mínimo: 44×44 px.
-- Controles: pill cuando la forma comunica una acción compacta.
+- Controles: esquinas de 2 px y sin sombra. Círculos sólo para talles y colores.
 - Medios editoriales y tarjetas de producto: bordes rectos o radio contenido; no se redondea cada superficie.
 
 ## Jerarquía y composición
@@ -55,26 +53,19 @@ Las placas de campaña generadas se basan en fotos reales entregadas y bloquean 
 
 ## Motion
 
-El sitio implementa una secuencia de motion propia sin dependencia adicional:
-
-1. entrada cinematográfica del hero con profundidad, barrido metálico y copy escalonado;
-2. revelados por scroll con blur, escala y ritmo progresivo en secciones y productos;
-3. desplazamiento fotográfico lento en el banner de dijes;
-4. brillo direccional y elevación física al explorar tarjetas, categorías y CTA.
-
-Todos se desactivan mediante `prefers-reduced-motion`. Ninguno bloquea scroll, autoplay o interacción táctil.
+Transiciones de 200–500 ms en color, opacidad y paneles; sin revelados al desplazar. Con `prefers-reduced-motion` se anulan.
 
 ## Componentes públicos
 
-| Componente | Responsabilidad |
+| Componente | Función |
 |---|---|
-| `SiteHeader` | navegación sticky, búsqueda, carrito y disclosure móvil |
-| `ProductCard` / `ProductGrid` | lectura image-first responsive 2/3/4 columnas |
-| `CatalogExperience` | búsqueda, filtros, orden, URL compartible y estados vacíos |
-| `ProductGallery` | selección de imagen y ampliación modal nativa |
-| `ProductPurchasePanel` | cantidad, agregado y estado sin stock |
-| `CartPageContent` | carrito local, validación, datos mínimos y continuación por WhatsApp |
-| `EmptyState` / `ProductGridSkeleton` | vacíos y carga sin layout shift relevante |
+| `ProductDetail` | configuración, precio en vivo, acción principal y barra fija móvil |
+| `OptionSelector` | talles, largos, colores y características propias; radios nativos |
+| `ProductGallery` | deslizamiento, miniaturas y ampliación |
+| `CatalogExperience` | filtros en URL, orden y estados vacíos |
+| `Sheet` | modal en escritorio y panel inferior en móvil |
+| `SizeGuide`, `SizeCalculator`, `LengthGuide` | guías ilustradas |
+| `JewelryArt` | dibujo discreto para piezas sin fotografía |
 
 ## Accesibilidad
 
@@ -83,6 +74,6 @@ Todos se desactivan mediante `prefers-reduced-motion`. Ninguno bloquea scroll, a
 - labels persistentes y errores asociados;
 - controles con estados hover, active, disabled y `aria-*`;
 - navegación operable por teclado;
-- ampliación de producto con `dialog`, cierre por botón, fondo o Escape;
+- diálogos con `dialog`, cierre por botón, fondo o Escape y foco devuelto;
 - contraste AA en pares de texto;
 - motion reducido a duración mínima cuando el sistema lo solicita.

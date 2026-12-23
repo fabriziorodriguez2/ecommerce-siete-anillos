@@ -82,7 +82,19 @@ Una categoría con productos no se elimina físicamente; se desactiva.
 | `is_featured` | boolean | default false |
 | timestamps | timestamptz | requeridos |
 
-`ARCHIVED` preserva referencias históricas. No hay stock por talla/material en el MVP.
+`ARCHIVED` preserva referencias históricas. Con `has_variants = true`, `stock_on_hand` son unidades sin asignar y no se venden. `collection_id`, `compare_at_price_minor`, `inquiry_enabled` e `inquiry_message` son opcionales o tienen valor por defecto.
+
+### Variantes
+
+| Tabla | Contenido | Garantías |
+|---|---|---|
+| `product_options` | característica: `RING_SIZE`, `LENGTH`, `COLOR` o `CUSTOM` | nombre único por producto |
+| `product_option_values` | valor, color hexadecimal y foto de muestra | etiqueta única por característica |
+| `product_variants` | combinación: precio, precio anterior, SKU, stock, disponibilidad, activa/archivada | `(product_id, combination_key)` único; SKU único; stock y precio `>= 0`; archivada implica inactiva y sin stock |
+| `product_variant_values` | valor elegido de cada característica | FKs compuestas: no admite valores de otra característica o producto |
+| `product_variant_images` | fotos de la combinación | FK compuesta: sólo fotos del mismo producto |
+
+`collections`, `size_guide_settings` y `ring_size_equivalences` completan el modelo. La base rechaza una equivalencia cuya circunferencia no corresponda a π × diámetro (tolerancia 0,6 mm).
 
 ### `product_images`
 
@@ -136,7 +148,7 @@ No se almacena “mensaje enviado”, porque la aplicación no puede comprobarlo
 | `quantity` | integer | check `> 0` |
 | `line_total_minor` | bigint | unidades menores, check `>= 0` |
 
-Unique `(order_id, product_id)` en el MVP: el carrito consolida cantidades por producto. Los totales se calculan en servidor y la DB protege rango/precisión.
+Una línea por variante (`unique (order_id, variant_id)`) y una por producto simple (índice único parcial sobre `(order_id, product_id)` con `variant_id IS NULL`). `options_snapshot` congela las características elegidas; los pedidos anteriores lo tienen en `NULL`. Los totales se calculan en servidor y la DB protege rango/precisión.
 
 ### `order_status_events`
 
@@ -166,6 +178,8 @@ Es append-only y aporta trazabilidad; el estado actual vive en `orders`.
 | `reason` | varchar(500) nullable | obligatorio para ajuste manual |
 | `idempotency_key` | varchar(200) | único |
 | `created_at` | timestamptz | requerido |
+
+`STOCK_TRANSFER` registra pares que reparten unidades entre el producto y sus variantes: el par suma cero. `variant_id` identifica la variante afectada.
 
 Para una línea de orden, la clave se deriva de `order:{orderId}:product:{productId}:{type}`. Para ajustes manuales, la acción genera UUID. La tabla es append-only.
 
@@ -204,7 +218,7 @@ En una transacción corta: leer/validar productos activos, comprobar cantidades 
 - aislamiento `Serializable` con reintentos acotados para errores serializables;
 - transición condicional del estado esperado;
 - decrementos atómicos condicionados por stock suficiente;
-- un movimiento por producto con clave única;
+- un movimiento por producto simple o variante con clave única;
 - evento de estado y `confirmed_at` en la misma transacción;
 - cualquier fallo revierte todo.
 

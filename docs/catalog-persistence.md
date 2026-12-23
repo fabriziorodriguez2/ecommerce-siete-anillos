@@ -2,13 +2,17 @@
 
 ## Resultado
 
-La tienda pública y el panel administrativo comparten PostgreSQL como única fuente de verdad. Las rutas públicas sólo exponen categorías activas y productos `ACTIVE`; precio, material, destacado y disponibilidad se derivan de datos persistidos. La disponibilidad se calcula con `stock_on_hand > 0` y el carrito sigue sin reservar inventario.
+La tienda pública y el panel administrativo comparten PostgreSQL como única fuente de verdad. Las rutas públicas sólo exponen categorías activas y productos `ACTIVE`; precio, material, destacado y disponibilidad se derivan de datos persistidos. La disponibilidad se calcula con el stock del producto simple o de sus variantes activas y el carrito sigue sin reservar inventario.
 
 El panel permite crear, editar, publicar, despublicar, archivar y eliminar productos sin historial. Las categorías admiten alta, edición, activación y eliminación cuando no contienen productos. Un producto con ítems de pedido o movimientos de inventario no puede eliminarse: debe archivarse para conservar las referencias.
 
 ## Inventario
 
 Los ajustes pasan exclusivamente por `adjustInventory`, dentro de una transacción `Serializable`. Cada formulario recibe una clave UUID estable para que un reintento de la misma operación sea idempotente. El decremento es condicionado, la base aplica `CHECK (stock_on_hand >= 0)` y el movimiento con su motivo se crea en la misma transacción.
+
+### Stock y variantes
+
+Al activar variantes, las unidades existentes quedan "sin asignar" y se reparten explícitamente (`STOCK_TRANSFER`): la suma no cambia. Mientras haya unidades sin asignar no se puede cargar por encima de ellas. Sin unidades pendientes, un aumento o una baja es un `MANUAL_ADJUSTMENT` con motivo. Desactivar variantes devuelve sus unidades al producto. Una variante con historial se archiva; sin historial, se elimina. El guardado compara el stock que veía el formulario con el actual y rechaza ediciones desactualizadas.
 
 ## Cloudinary
 

@@ -61,6 +61,31 @@ La restauración es una operación de incidente y requiere aprobación. Nunca pr
 
 El backup de PostgreSQL no contiene assets Cloudinary. Definir por separado retención/backup de Cloudinary y comprobar que los `cloudinary_public_id` referenciados sigan disponibles.
 
+## Migración `20261223200000_product_variants`
+
+Es de expansión: agrega tablas, columnas opcionales o con valor por defecto, un valor de enum e índices. No modifica ni borra filas; todos los productos existentes quedan simples. Reemplaza el índice único `(order_id, product_id)` por dos equivalentes. No requiere variables nuevas.
+
+**Publicar**
+
+1. Elegir un horario de poca actividad y hacer un backup manual en Railway; confirmar que terminó.
+2. Desplegar primero en staging con una copia de datos y ejecutar los smoke tests.
+3. En producción, el despliegue ejecuta `npm run db:deploy` antes de iniciar la nueva versión. Si falla, el despliegue se detiene y sigue la versión anterior.
+4. Verificar que coincidan los conteos y el stock previos:
+
+```sql
+SELECT count(*), sum(stock_on_hand) FROM products;
+SELECT count(*) FROM orders;
+SELECT count(*) FROM products WHERE has_variants; -- 0 al terminar
+```
+
+5. Probar un producto simple completo antes de cargar la primera variante.
+
+**Volver atrás**
+
+- *Antes de usar variantes:* redesplegar la versión anterior desde Railway. No hay que tocar la base: las pruebas de integración de la versión anterior se ejecutaron contra la base migrada.
+- *Después de usar variantes:* la versión anterior ignora las variantes. Un producto con todo el stock repartido se ve agotado, pero los pedidos con variantes no se deben confirmar ni cancelar en esa versión, porque operaría sobre el stock del producto. El historial de inventario tampoco se podrá leer si contiene movimientos `STOCK_TRANSFER`. Por eso conviene corregir hacia adelante. Si es imprescindible volver: despublicar los productos con variantes, resolver los pedidos pendientes que las incluyan y recién entonces redesplegar.
+- Restaurar el backup pierde los pedidos posteriores: último recurso, con aprobación. No borrar tablas ni columnas a mano.
+
 ## Incidentes
 
 ### Aplicación no saludable

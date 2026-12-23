@@ -192,6 +192,11 @@ input {
   opacity: 1;
 }
 
+/* El espacio reservado para la barra de desplazamiento acompaña al fondo oscurecido. */
+html:has(.sheet[open]) {
+  background: color-mix(in srgb, var(--background) 58%, rgb(31 27 23));
+}
+
 @starting-style {
   .sheet[open] {
     opacity: 0;

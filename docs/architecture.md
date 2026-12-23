@@ -141,7 +141,7 @@ Server Actions son la opción principal para formularios y mutaciones internas. 
 
 ### Carrito y WhatsApp
 
-1. El navegador mantiene `{productId, quantity}`.
+1. El navegador mantiene `{productId, variantId?, quantity}`.
 2. Al continuar, el servidor valida nuevamente cada producto y cantidad.
 3. En una transacción se crea una `Order` en `AWAITING_CONTACT` y sus `OrderItem` con nombre, identificador técnico interno y precio congelados; no se descuenta stock.
 4. La respuesta contiene el número público de la orden y el enlace `wa.me` con mensaje codificado.
@@ -223,5 +223,8 @@ Compartidos: primitivas shadcn/ui, `FormField`, `SubmitButton`, `Pagination`, `A
 3. `bigint` en unidades menores para UYU: precisión exacta y snapshots históricos; serialización como string.
 4. Carrito local sin reserva: coincide con el flujo WhatsApp y evita inventario retenido.
 5. Solicitud previa al redirect con estado explícito: permite correlación sin afirmar que hubo mensaje.
-6. Una categoría y stock por producto: el brief no exige variantes. Una futura variante requerirá migración y decisión de producto explícita.
-
+6. Una categoría por producto. El stock es del producto si es simple y de la variante si tiene variantes; nunca de ambos.
+7. Variantes (decisión del responsable, diciembre de 2026): las reglas de selección, precio y disponibilidad son puras en `src/modules/catalog/variants.ts`; el borrador del editor, en `src/modules/admin/variant-draft.ts`; la escritura transaccional, en `src/modules/persistence/variant-service.ts`.
+8. Los filtros del catálogo viven en la URL (`q`, `categoria`, `material`, `talle`, `piedra`, `desde`, `hasta`, `disponibles`, `orden`): se comparten y se conservan al volver. `?variante=<id>` abre una ficha ya configurada.
+9. Los diálogos usan `<dialog>` nativo (`src/components/ui/sheet.tsx`), sin dependencias nuevas.
+10. Las transacciones `Serializable` reintentan conflictos con espera aleatoria (`src/modules/persistence/transaction.ts`), incluidos los que aparecen al cerrar la transacción.

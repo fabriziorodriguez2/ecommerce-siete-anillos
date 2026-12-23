@@ -34,39 +34,7 @@ Se adapta o descarta:
 
 Los valores son dirección de diseño y deben validarse en prototipo accesible.
 
-### Color
-
-| Token semántico | Valor inicial | Uso |
-|---|---:|---|
-| `background` | `#FAF7F0` | marfil de página |
-| `surface` | `#FFFFFF` | tarjetas y formularios |
-| `foreground` | `#171615` | texto principal y CTA primario |
-| `muted` | `#F1ECE2` | bandas y estados sutiles |
-| `muted-foreground` | `#6C675F` | texto secundario |
-| `border` | `#E7DFD1` | separadores y campos |
-| `champagne` | `#B68A45` | acento de marca, íconos grandes y detalles |
-| `champagne-soft` | `#E7D5B4` | fondos decorativos y foco complementario |
-| `destructive` | `#B42318` | errores y acciones destructivas |
-| `success` | `#237A57` | confirmación y disponibilidad |
-
-El CTA principal es negro con texto marfil. Champagne se reserva para acentos y no comunica por sí solo un estado. Todos los pares deben alcanzar WCAG AA.
-
-### Tipografía
-
-- **Display e interfaz:** Manrope, peso 500–700, para una voz contemporánea sin contraste serif clásico.
-- **UI y cuerpo:** Manrope, peso 400–600, para lectura, precios, controles y panel.
-- Fallbacks definidos con `next/font`; no depender de tipografías comerciales no licenciadas.
-- Escala fluida: display 40–64 px, H1 interior 32–48 px, H2 26–36 px, cuerpo 16–18 px, metadata mínimo 14 px.
-- Precios y números con cifras tabulares en administración.
-
-### Forma, espacio y elevación
-
-- escala base de 4 px; espacios frecuentes 8, 12, 16, 24, 32, 48, 64 y 80;
-- radio de tarjeta pública 24 px, imágenes internas 18–20 px, inputs/botones 9999 px;
-- panel: radios de 8–12 px para mayor densidad;
-- sombras difusas de baja opacidad; bordes sutiles para formularios;
-- ancho público máximo 1200–1280 px y padding móvil 16 px;
-- targets táctiles de al menos 44×44 px.
+Los valores vigentes están en `docs/design-system.md` y en `src/app/globals.css`. Dirección: marfil cálido, texto casi negro, champagne sólo como línea o acento, esquinas casi rectas, sin sombras ni gradientes, y la fotografía como protagonista.
 
 ## 4. Fotografía y logo
 

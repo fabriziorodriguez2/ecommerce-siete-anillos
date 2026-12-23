@@ -27,7 +27,9 @@ Crear una tienda de joyería profesional para Siete Anillos, Montevideo, con cat
 - carga, orden y eliminación de fotos mediante Cloudinary;
 - edición de precio y ajustes auditados de stock;
 - listado/detalle de solicitudes y órdenes, filtros por estado y transiciones válidas;
-- configuración de número y texto base de WhatsApp.
+- configuración de número y texto base de WhatsApp;
+- variantes de producto (talle, largo, color de piedra y características propias) con precio, SKU, stock, fotos y disponibilidad por combinación;
+- colecciones, precio anterior, barra de anuncios y guía de talles configurables desde el panel.
 
 ### Excluido
 
@@ -37,7 +39,6 @@ Crear una tienda de joyería profesional para Siete Anillos, Montevideo, con cat
 - reservas de stock al agregar al carrito o abrir WhatsApp;
 - cálculo automatizado de costo de envío, tracking o integración logística;
 - cupones, promociones, reseñas, puntos, newsletters o marketplace;
-- variantes/talles/materiales como inventarios separados;
 - multiidioma, multimoneda, múltiples depósitos o roles administrativos diferenciados;
 - importación masiva y analítica avanzada.
 
@@ -62,6 +63,14 @@ Esas exclusiones no deben aparecer como controles inactivos ni tablas “por si 
 - La página muestra galería ordenada, descripción, categoría, precio y stock cualitativo.
 - Un producto agotado no puede agregarse al carrito.
 - No se publica la cantidad exacta salvo decisión posterior del negocio.
+
+### RF-03b — Variantes
+
+- Un producto puede ser simple o tener variantes; los simples no cambian.
+- Sólo existen las combinaciones que la administración crea. Una combinación inexistente no se puede comprar.
+- El precio es "Desde $X" si las variantes difieren y exacto al completar la selección.
+- "A consultar" abre WhatsApp y nunca entra al carrito ni a un pedido.
+- La guía de talles explica cómo medir. La tabla y la calculadora aparecen sólo cuando la joyería indica su sistema y publica sus equivalencias.
 
 ### RF-04 — Carrito
 
@@ -147,4 +156,3 @@ Antes de cargar contenido real deben confirmarse, sin bloquear la arquitectura:
 - catálogo/categorías iniciales, precios y stock de apertura;
 - licencia o reemplazo vectorial del logo y derechos de las fotografías;
 - qué condición operativa permite marcar una orden `COMPLETED`.
-
