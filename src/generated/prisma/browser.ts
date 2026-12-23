@@ -6,7 +6,7 @@
 /*
  * This file should be your main import to use Prisma-related types and utilities in a browser. 
  * Use it to get access to models, enums, and input types.
- *
+ * 
  * This file does not contain a `PrismaClient` class, nor several other helpers that are intended as server-side only.
  * See `client.ts` for the standard, server-side entry point.
  *
@@ -19,12 +19,12 @@ export * as $Enums from './enums'
 export * from './enums';
 /**
  * Model User
- *
+ * 
  */
 export type User = Prisma.UserModel
 /**
  * Model AdminAuditEvent
- *
+ * 
  */
 export type AdminAuditEvent = Prisma.AdminAuditEventModel
 /**
@@ -43,10 +43,40 @@ export type PublicThrottle = Prisma.PublicThrottleModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model Collection
+ * 
+ */
+export type Collection = Prisma.CollectionModel
+/**
  * Model Product
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model ProductOption
+ * 
+ */
+export type ProductOption = Prisma.ProductOptionModel
+/**
+ * Model ProductOptionValue
+ * 
+ */
+export type ProductOptionValue = Prisma.ProductOptionValueModel
+/**
+ * Model ProductVariant
+ * 
+ */
+export type ProductVariant = Prisma.ProductVariantModel
+/**
+ * Model ProductVariantValue
+ * Las FK compuestas garantizan que variante, característica y valor pertenezcan al mismo producto.
+ */
+export type ProductVariantValue = Prisma.ProductVariantValueModel
+/**
+ * Model ProductVariantImage
+ * 
+ */
+export type ProductVariantImage = Prisma.ProductVariantImageModel
 /**
  * Model ProductImage
  * 
@@ -77,3 +107,13 @@ export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
  * 
  */
 export type StoreSettings = Prisma.StoreSettingsModel
+/**
+ * Model SizeGuideSettings
+ * Guía de talles. Sin publicar no se muestran equivalencias ni calculadora.
+ */
+export type SizeGuideSettings = Prisma.SizeGuideSettingsModel
+/**
+ * Model RingSizeEquivalence
+ * Medidas en centésimas de milímetro para evitar coma flotante.
+ */
+export type RingSizeEquivalence = Prisma.RingSizeEquivalenceModel

@@ -8,24 +8,31 @@ import { deleteCloudinaryImage } from "@/integrations/cloudinary/server";
 import { isCloudinaryConfigured } from "@/lib/env/server";
 import { logger } from "@/lib/logger";
 import { getAdminProduct } from "@/modules/persistence/admin-queries";
+import { decimalInputToMinor } from "@/modules/catalog";
 import { requireAdmin } from "@/modules/auth/server";
 import {
   CatalogConflictError,
   createCategory,
+  createCollection,
   createProduct,
   deleteCategory,
+  deleteCollection,
   deleteProduct,
   updateCategory,
+  updateCollection,
   updateProduct,
+  updateProductWithVariants,
+  updateSizeGuide,
   updateStoreSettings,
 } from "@/modules/persistence/catalog-service";
-import { adjustInventory, InsufficientStockError, ProductNotFoundError } from "@/modules/persistence/inventory-service";
+import { adjustInventory, InsufficientStockError, ProductNotFoundError, VariantRequiredError } from "@/modules/persistence/inventory-service";
 import {
   cancelOrder,
   completeOrder,
   confirmOrder,
   InvalidOrderTransitionError,
   OrderStockError,
+  OrderVariantError,
 } from "@/modules/persistence/order-service";
 import {
   addProductImages,
@@ -33,6 +40,7 @@ import {
   removeProductImage,
   setProductCoverImage,
 } from "@/modules/persistence/product-image-service";
+import { VariantConfigurationError } from "@/modules/persistence/variant-service";
 import { orderReasonSchema, slugFromName } from "@/modules/persistence/validation";
 
 type PersistenceActionState = {
@@ -40,6 +48,7 @@ type PersistenceActionState = {
   fieldErrors?: Record<string, string>;
   productId?: string;
   productSlug?: string;
+  saved?: boolean;
 };
 
 function priceInputToMinor(value: FormDataEntryValue | null) {
@@ -57,6 +66,7 @@ function stringField(formData: FormData, name: string) {
 
 function productInputFromForm(formData: FormData) {
   const name = stringField(formData, "name");
+  const compareAt = stringField(formData, "compareAtPrice");
   return {
     categoryId: formData.get("categoryId"),
     name,
@@ -64,7 +74,12 @@ function productInputFromForm(formData: FormData) {
     slug: stringField(formData, "slug") || slugFromName(name),
     description: formData.get("description"),
     material: formData.get("material"),
+    collectionId: formData.get("collectionId"),
     priceMinor: priceInputToMinor(formData.get("price")),
+    // Un valor ilegible se envía tal cual para que la validación lo rechace en vez de ignorarlo.
+    compareAtPriceMinor: compareAt ? decimalInputToMinor(compareAt) ?? "invalid" : null,
+    inquiryEnabled: formData.get("inquiryEnabled") === "on",
+    inquiryMessage: formData.get("inquiryMessage"),
     status: formData.get("status"),
     isFeatured: formData.get("featured") === "on",
   };
@@ -76,22 +91,38 @@ const productFieldLabels: Record<string, string> = {
   categoryId: "categoría",
   description: "descripción",
   material: "material",
+  collectionId: "colección",
   priceMinor: "precio",
+  compareAtPriceMinor: "precio anterior: debe ser mayor al precio actual",
+  inquiryMessage: "mensaje de consulta",
   status: "estado",
   initialStock: "stock inicial",
   creationKey: "identificador del alta",
 };
 
 function persistenceError(error: unknown): Pick<PersistenceActionState, "error" | "fieldErrors"> {
+  if (error instanceof VariantConfigurationError) return { error: error.message, fieldErrors: { variants: error.message } };
   if (error instanceof z.ZodError) {
     const fieldErrors: Record<string, string> = {};
     for (const issue of error.issues) {
       const field = String(issue.path[0] ?? "form");
+      if (field === "variants" || field === "options") {
+        // Los mensajes propios ya son legibles; los genéricos de Zod no lo son para quien edita.
+        const message = issue.code === "custom" || /^[A-ZÁÉÍÓÚ].*(característica|valor|Color|stock)/.test(issue.message)
+          ? issue.message
+          : "Revisá precios, stock y SKU de las combinaciones.";
+        fieldErrors.variants ??= message;
+        continue;
+      }
       fieldErrors[field] ??= `Revisá ${productFieldLabels[field] ?? "este campo"}.`;
     }
-    return { error: "Hay datos que necesitan corrección.", fieldErrors };
+    return { error: fieldErrors.variants ?? "Hay datos que necesitan corrección.", fieldErrors };
   }
   if (typeof error === "object" && error !== null && "code" in error && error.code === "P2002") {
+    if (JSON.stringify(error).includes("sku")) {
+      const message = "Uno de los SKU ya se usa en otra variante. Cada SKU debe ser único.";
+      return { error: message, fieldErrors: { variants: message } };
+    }
     return { error: "Ya existe un producto con ese slug. Elegí otra URL.", fieldErrors: { slug: "Este slug ya está en uso." } };
   }
   return { error: "No se pudo guardar el producto. Intentá nuevamente; si continúa, revisá los registros del servidor." };
@@ -146,16 +177,28 @@ async function updateProductAction(
   _state: PersistenceActionState,
   formData: FormData,
 ): Promise<PersistenceActionState> {
-  await requireAdmin();
+  const admin = await requireAdmin();
   try {
-    const product = await updateProduct(id, productInputFromForm(formData));
+    const rawVariants = stringField(formData, "variants");
+    const input = productInputFromForm(formData);
+    const product = rawVariants
+      ? await updateProductWithVariants(id, input, JSON.parse(rawVariants) as unknown, admin.id)
+      : await updateProduct(id, input);
     revalidateCatalog(product.slug);
+    logger.info("product_updated", { productId: id, adminUserId: admin.id, withVariants: Boolean(rawVariants) });
   } catch (error: unknown) {
+    logger.error("product_update_failed", {
+      productId: id,
+      adminUserId: admin.id,
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
     return persistenceError(error);
   }
   revalidatePath("/admin/productos");
+  revalidatePath("/admin/inventario");
   revalidatePath(`/admin/productos/${id}`);
-  redirect("/admin/productos");
+  // El sello distingue cada guardado: la ficha se vuelve a montar con el stock y las claves vigentes.
+  redirect(`/admin/productos/${id}?saved=${Date.now()}`);
 }
 
 async function updateStoreSettingsAction(
@@ -168,21 +211,63 @@ async function updateStoreSettingsAction(
       {
         whatsappPhone: formData.get("whatsappPhone"),
         whatsappIntro: formData.get("whatsappIntro"),
+        announcementEnabled: formData.get("announcementEnabled") === "on",
+        announcementText: formData.get("announcementText"),
+        announcementHref: formData.get("announcementHref"),
       },
       admin.id,
     );
   } catch (error: unknown) {
-    if (error instanceof z.ZodError) return { error: "Revisá el número y el texto introductorio." };
+    if (error instanceof z.ZodError) {
+      const announcement = error.issues.find((issue) => String(issue.path[0]).startsWith("announcement"));
+      return { error: announcement ? `Anuncio: ${announcement.message}.` : "Revisá el número y el texto introductorio." };
+    }
     return { error: "No se pudo guardar la configuración." };
   }
-  revalidatePath("/admin/configuracion");
-  return {};
+  revalidatePath("/", "layout");
+  return { saved: true };
+}
+
+async function updateSizeGuideAction(_state: PersistenceActionState, formData: FormData): Promise<PersistenceActionState> {
+  const admin = await requireAdmin();
+  try {
+    await updateSizeGuide(JSON.parse(stringField(formData, "guide")) as unknown, admin.id);
+    logger.info("size_guide_updated", { adminUserId: admin.id });
+  } catch (error: unknown) {
+    if (error instanceof z.ZodError) return { error: error.issues[0]?.message ?? "Revisá la tabla." };
+    return { error: "No se pudo guardar la guía de talles." };
+  }
+  revalidatePath("/", "layout");
+  return { saved: true };
+}
+
+async function saveCollectionAction(id: string | null, formData: FormData) {
+  await requireAdmin();
+  try {
+    const input = categoryInputFromForm(formData);
+    await (id ? updateCollection(z.string().uuid().parse(id), input) : createCollection(input));
+  } catch (error: unknown) {
+    redirect(`/admin/colecciones?error=${error instanceof z.ZodError ? "invalid" : "duplicate"}`);
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/colecciones");
+}
+
+async function deleteCollectionAction(id: string) {
+  await requireAdmin();
+  try {
+    await deleteCollection(z.string().uuid().parse(id));
+  } catch {
+    redirect("/admin/colecciones?error=delete");
+  }
+  revalidatePath("/", "layout");
+  redirect("/admin/colecciones");
 }
 
 function categoryInputFromForm(formData: FormData, fallbackSortOrder = 0) {
   return {
     name: formData.get("name"),
-    slug: formData.get("slug"),
+    slug: stringField(formData, "slug") || slugFromName(stringField(formData, "name")).slice(0, 120),
     description: formData.get("description") || null,
     isActive: formData.get("isActive") === "on",
     sortOrder: Number(formData.get("sortOrder") ?? fallbackSortOrder),
@@ -299,13 +384,19 @@ async function moveProductImageAction(imageId: string, productId: string, direct
   revalidateCatalog();
 }
 
+/** El selector de inventario envía "producto" o "producto:variante". */
+function stockTargetFromForm(formData: FormData) {
+  const [productId, variantId] = stringField(formData, "target").split(":");
+  return { productId, variantId };
+}
+
 async function adjustInventoryAction(formData: FormData) {
   const admin = await requireAdmin();
   const rawDelta = formData.get("quantityDelta");
   try {
     await adjustInventory(
       {
-        productId: formData.get("productId"),
+        ...stockTargetFromForm(formData),
         quantityDelta: typeof rawDelta === "string" ? Number(rawDelta) : Number.NaN,
         reason: formData.get("reason"),
         idempotencyKey: formData.get("idempotencyKey"),
@@ -315,6 +406,8 @@ async function adjustInventoryAction(formData: FormData) {
   } catch (error: unknown) {
     const code = error instanceof InsufficientStockError
       ? "stock"
+      : error instanceof VariantRequiredError
+        ? "variant"
       : error instanceof ProductNotFoundError
         ? "missing"
         : error instanceof z.ZodError
@@ -334,7 +427,7 @@ async function confirmOrderAction(orderId: string, formData: FormData) {
     const reason = orderReasonSchema.parse(formData.get("reason"));
     await confirmOrder(orderId, admin.id, reason);
   } catch (error: unknown) {
-    const code = error instanceof OrderStockError ? "stock" : error instanceof InvalidOrderTransitionError ? "transition" : "unexpected";
+    const code = error instanceof OrderStockError ? "stock" : error instanceof OrderVariantError ? "variant" : error instanceof InvalidOrderTransitionError ? "transition" : "unexpected";
     redirect(`/admin/pedidos/${orderId}?error=${code}`);
   }
   revalidatePath("/admin/pedidos");
@@ -382,12 +475,15 @@ export {
   createCategoryAction,
   createProductAction,
   deleteCategoryAction,
+  deleteCollectionAction,
   deleteProductAction,
   moveProductImageAction,
   removeProductImageAction,
+  saveCollectionAction,
   setProductCoverImageAction,
   updateCategoryAction,
   updateProductAction,
+  updateSizeGuideAction,
   updateStoreSettingsAction,
   uploadProductImageAction,
   type PersistenceActionState,

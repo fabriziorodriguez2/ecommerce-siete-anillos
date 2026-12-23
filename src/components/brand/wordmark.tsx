@@ -13,18 +13,18 @@ function Wordmark({ className, href = "/" }: WordmarkProps) {
     <Link
       href={href}
       className={cn(
-        "inline-flex min-h-11 items-center gap-2.5 font-display text-xl font-semibold leading-none tracking-[-0.035em] text-dark sm:text-2xl",
+        "inline-flex min-h-11 items-center gap-2.5 text-lg font-semibold leading-none tracking-[-0.03em] text-dark sm:text-xl",
         className,
       )}
       aria-label="Siete Anillos, inicio"
     >
       <Image
         src="/images/brand/siete-anillos-emblem-round.png"
-        width={44}
-        height={44}
-        sizes="44px"
+        width={40}
+        height={40}
+        sizes="40px"
         alt=""
-        className="size-11 shrink-0 rounded-full"
+        className="size-9 shrink-0 sm:size-10 rounded-full"
       />
       <span>Siete Anillos<span className="ml-1 text-champagne" aria-hidden="true">·</span></span>
     </Link>

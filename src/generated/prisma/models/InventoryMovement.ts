@@ -39,6 +39,7 @@ export type InventoryMovementSumAggregateOutputType = {
 export type InventoryMovementMinAggregateOutputType = {
   id: string | null
   productId: string | null
+  variantId: string | null
   orderId: string | null
   userId: string | null
   type: $Enums.InventoryMovementType | null
@@ -52,6 +53,7 @@ export type InventoryMovementMinAggregateOutputType = {
 export type InventoryMovementMaxAggregateOutputType = {
   id: string | null
   productId: string | null
+  variantId: string | null
   orderId: string | null
   userId: string | null
   type: $Enums.InventoryMovementType | null
@@ -65,6 +67,7 @@ export type InventoryMovementMaxAggregateOutputType = {
 export type InventoryMovementCountAggregateOutputType = {
   id: number
   productId: number
+  variantId: number
   orderId: number
   userId: number
   type: number
@@ -90,6 +93,7 @@ export type InventoryMovementSumAggregateInputType = {
 export type InventoryMovementMinAggregateInputType = {
   id?: true
   productId?: true
+  variantId?: true
   orderId?: true
   userId?: true
   type?: true
@@ -103,6 +107,7 @@ export type InventoryMovementMinAggregateInputType = {
 export type InventoryMovementMaxAggregateInputType = {
   id?: true
   productId?: true
+  variantId?: true
   orderId?: true
   userId?: true
   type?: true
@@ -116,6 +121,7 @@ export type InventoryMovementMaxAggregateInputType = {
 export type InventoryMovementCountAggregateInputType = {
   id?: true
   productId?: true
+  variantId?: true
   orderId?: true
   userId?: true
   type?: true
@@ -216,6 +222,7 @@ export type InventoryMovementGroupByArgs<ExtArgs extends runtime.Types.Extension
 export type InventoryMovementGroupByOutputType = {
   id: string
   productId: string
+  variantId: string | null
   orderId: string | null
   userId: string | null
   type: $Enums.InventoryMovementType
@@ -252,6 +259,7 @@ export type InventoryMovementWhereInput = {
   NOT?: Prisma.InventoryMovementWhereInput | Prisma.InventoryMovementWhereInput[]
   id?: Prisma.UuidFilter<"InventoryMovement"> | string
   productId?: Prisma.UuidFilter<"InventoryMovement"> | string
+  variantId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   orderId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   userId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   type?: Prisma.EnumInventoryMovementTypeFilter<"InventoryMovement"> | $Enums.InventoryMovementType
@@ -261,6 +269,7 @@ export type InventoryMovementWhereInput = {
   idempotencyKey?: Prisma.StringFilter<"InventoryMovement"> | string
   createdAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }
@@ -268,6 +277,7 @@ export type InventoryMovementWhereInput = {
 export type InventoryMovementOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   productId?: Prisma.SortOrder
+  variantId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -277,6 +287,7 @@ export type InventoryMovementOrderByWithRelationInput = {
   idempotencyKey?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   product?: Prisma.ProductOrderByWithRelationInput
+  variant?: Prisma.ProductVariantOrderByWithRelationInput
   order?: Prisma.OrderOrderByWithRelationInput
   user?: Prisma.UserOrderByWithRelationInput
 }
@@ -288,6 +299,7 @@ export type InventoryMovementWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.InventoryMovementWhereInput[]
   NOT?: Prisma.InventoryMovementWhereInput | Prisma.InventoryMovementWhereInput[]
   productId?: Prisma.UuidFilter<"InventoryMovement"> | string
+  variantId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   orderId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   userId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   type?: Prisma.EnumInventoryMovementTypeFilter<"InventoryMovement"> | $Enums.InventoryMovementType
@@ -296,6 +308,7 @@ export type InventoryMovementWhereUniqueInput = Prisma.AtLeast<{
   reason?: Prisma.StringNullableFilter<"InventoryMovement"> | string | null
   createdAt?: Prisma.DateTimeFilter<"InventoryMovement"> | Date | string
   product?: Prisma.XOR<Prisma.ProductScalarRelationFilter, Prisma.ProductWhereInput>
+  variant?: Prisma.XOR<Prisma.ProductVariantNullableScalarRelationFilter, Prisma.ProductVariantWhereInput> | null
   order?: Prisma.XOR<Prisma.OrderNullableScalarRelationFilter, Prisma.OrderWhereInput> | null
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
 }, "id" | "idempotencyKey">
@@ -303,6 +316,7 @@ export type InventoryMovementWhereUniqueInput = Prisma.AtLeast<{
 export type InventoryMovementOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   productId?: Prisma.SortOrder
+  variantId?: Prisma.SortOrderInput | Prisma.SortOrder
   orderId?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -324,6 +338,7 @@ export type InventoryMovementScalarWhereWithAggregatesInput = {
   NOT?: Prisma.InventoryMovementScalarWhereWithAggregatesInput | Prisma.InventoryMovementScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"InventoryMovement"> | string
   productId?: Prisma.UuidWithAggregatesFilter<"InventoryMovement"> | string
+  variantId?: Prisma.UuidNullableWithAggregatesFilter<"InventoryMovement"> | string | null
   orderId?: Prisma.UuidNullableWithAggregatesFilter<"InventoryMovement"> | string | null
   userId?: Prisma.UuidNullableWithAggregatesFilter<"InventoryMovement"> | string | null
   type?: Prisma.EnumInventoryMovementTypeWithAggregatesFilter<"InventoryMovement"> | $Enums.InventoryMovementType
@@ -343,6 +358,7 @@ export type InventoryMovementCreateInput = {
   idempotencyKey: string
   createdAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutInventoryMovementsInput
+  variant?: Prisma.ProductVariantCreateNestedOneWithoutInventoryMovementsInput
   order?: Prisma.OrderCreateNestedOneWithoutInventoryMovementsInput
   user?: Prisma.UserCreateNestedOneWithoutInventoryMovementsInput
 }
@@ -350,6 +366,7 @@ export type InventoryMovementCreateInput = {
 export type InventoryMovementUncheckedCreateInput = {
   id?: string
   productId: string
+  variantId?: string | null
   orderId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
@@ -369,6 +386,7 @@ export type InventoryMovementUpdateInput = {
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryMovementsNestedInput
+  variant?: Prisma.ProductVariantUpdateOneWithoutInventoryMovementsNestedInput
   order?: Prisma.OrderUpdateOneWithoutInventoryMovementsNestedInput
   user?: Prisma.UserUpdateOneWithoutInventoryMovementsNestedInput
 }
@@ -376,6 +394,7 @@ export type InventoryMovementUpdateInput = {
 export type InventoryMovementUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
@@ -389,6 +408,7 @@ export type InventoryMovementUncheckedUpdateInput = {
 export type InventoryMovementCreateManyInput = {
   id?: string
   productId: string
+  variantId?: string | null
   orderId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
@@ -412,6 +432,7 @@ export type InventoryMovementUpdateManyMutationInput = {
 export type InventoryMovementUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
@@ -435,6 +456,7 @@ export type InventoryMovementOrderByRelationAggregateInput = {
 export type InventoryMovementCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   productId?: Prisma.SortOrder
+  variantId?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -453,6 +475,7 @@ export type InventoryMovementAvgOrderByAggregateInput = {
 export type InventoryMovementMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   productId?: Prisma.SortOrder
+  variantId?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -466,6 +489,7 @@ export type InventoryMovementMaxOrderByAggregateInput = {
 export type InventoryMovementMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   productId?: Prisma.SortOrder
+  variantId?: Prisma.SortOrder
   orderId?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   type?: Prisma.SortOrder
@@ -565,6 +589,48 @@ export type InventoryMovementUncheckedUpdateManyWithoutProductNestedInput = {
   deleteMany?: Prisma.InventoryMovementScalarWhereInput | Prisma.InventoryMovementScalarWhereInput[]
 }
 
+export type InventoryMovementCreateNestedManyWithoutVariantInput = {
+  create?: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput> | Prisma.InventoryMovementCreateWithoutVariantInput[] | Prisma.InventoryMovementUncheckedCreateWithoutVariantInput[]
+  connectOrCreate?: Prisma.InventoryMovementCreateOrConnectWithoutVariantInput | Prisma.InventoryMovementCreateOrConnectWithoutVariantInput[]
+  createMany?: Prisma.InventoryMovementCreateManyVariantInputEnvelope
+  connect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+}
+
+export type InventoryMovementUncheckedCreateNestedManyWithoutVariantInput = {
+  create?: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput> | Prisma.InventoryMovementCreateWithoutVariantInput[] | Prisma.InventoryMovementUncheckedCreateWithoutVariantInput[]
+  connectOrCreate?: Prisma.InventoryMovementCreateOrConnectWithoutVariantInput | Prisma.InventoryMovementCreateOrConnectWithoutVariantInput[]
+  createMany?: Prisma.InventoryMovementCreateManyVariantInputEnvelope
+  connect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+}
+
+export type InventoryMovementUpdateManyWithoutVariantNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput> | Prisma.InventoryMovementCreateWithoutVariantInput[] | Prisma.InventoryMovementUncheckedCreateWithoutVariantInput[]
+  connectOrCreate?: Prisma.InventoryMovementCreateOrConnectWithoutVariantInput | Prisma.InventoryMovementCreateOrConnectWithoutVariantInput[]
+  upsert?: Prisma.InventoryMovementUpsertWithWhereUniqueWithoutVariantInput | Prisma.InventoryMovementUpsertWithWhereUniqueWithoutVariantInput[]
+  createMany?: Prisma.InventoryMovementCreateManyVariantInputEnvelope
+  set?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  disconnect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  delete?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  connect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  update?: Prisma.InventoryMovementUpdateWithWhereUniqueWithoutVariantInput | Prisma.InventoryMovementUpdateWithWhereUniqueWithoutVariantInput[]
+  updateMany?: Prisma.InventoryMovementUpdateManyWithWhereWithoutVariantInput | Prisma.InventoryMovementUpdateManyWithWhereWithoutVariantInput[]
+  deleteMany?: Prisma.InventoryMovementScalarWhereInput | Prisma.InventoryMovementScalarWhereInput[]
+}
+
+export type InventoryMovementUncheckedUpdateManyWithoutVariantNestedInput = {
+  create?: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput> | Prisma.InventoryMovementCreateWithoutVariantInput[] | Prisma.InventoryMovementUncheckedCreateWithoutVariantInput[]
+  connectOrCreate?: Prisma.InventoryMovementCreateOrConnectWithoutVariantInput | Prisma.InventoryMovementCreateOrConnectWithoutVariantInput[]
+  upsert?: Prisma.InventoryMovementUpsertWithWhereUniqueWithoutVariantInput | Prisma.InventoryMovementUpsertWithWhereUniqueWithoutVariantInput[]
+  createMany?: Prisma.InventoryMovementCreateManyVariantInputEnvelope
+  set?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  disconnect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  delete?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  connect?: Prisma.InventoryMovementWhereUniqueInput | Prisma.InventoryMovementWhereUniqueInput[]
+  update?: Prisma.InventoryMovementUpdateWithWhereUniqueWithoutVariantInput | Prisma.InventoryMovementUpdateWithWhereUniqueWithoutVariantInput[]
+  updateMany?: Prisma.InventoryMovementUpdateManyWithWhereWithoutVariantInput | Prisma.InventoryMovementUpdateManyWithWhereWithoutVariantInput[]
+  deleteMany?: Prisma.InventoryMovementScalarWhereInput | Prisma.InventoryMovementScalarWhereInput[]
+}
+
 export type InventoryMovementCreateNestedManyWithoutOrderInput = {
   create?: Prisma.XOR<Prisma.InventoryMovementCreateWithoutOrderInput, Prisma.InventoryMovementUncheckedCreateWithoutOrderInput> | Prisma.InventoryMovementCreateWithoutOrderInput[] | Prisma.InventoryMovementUncheckedCreateWithoutOrderInput[]
   connectOrCreate?: Prisma.InventoryMovementCreateOrConnectWithoutOrderInput | Prisma.InventoryMovementCreateOrConnectWithoutOrderInput[]
@@ -620,12 +686,14 @@ export type InventoryMovementCreateWithoutUserInput = {
   idempotencyKey: string
   createdAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutInventoryMovementsInput
+  variant?: Prisma.ProductVariantCreateNestedOneWithoutInventoryMovementsInput
   order?: Prisma.OrderCreateNestedOneWithoutInventoryMovementsInput
 }
 
 export type InventoryMovementUncheckedCreateWithoutUserInput = {
   id?: string
   productId: string
+  variantId?: string | null
   orderId?: string | null
   type: $Enums.InventoryMovementType
   quantityDelta: number
@@ -667,6 +735,7 @@ export type InventoryMovementScalarWhereInput = {
   NOT?: Prisma.InventoryMovementScalarWhereInput | Prisma.InventoryMovementScalarWhereInput[]
   id?: Prisma.UuidFilter<"InventoryMovement"> | string
   productId?: Prisma.UuidFilter<"InventoryMovement"> | string
+  variantId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   orderId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   userId?: Prisma.UuidNullableFilter<"InventoryMovement"> | string | null
   type?: Prisma.EnumInventoryMovementTypeFilter<"InventoryMovement"> | $Enums.InventoryMovementType
@@ -685,12 +754,14 @@ export type InventoryMovementCreateWithoutProductInput = {
   reason?: string | null
   idempotencyKey: string
   createdAt?: Date | string
+  variant?: Prisma.ProductVariantCreateNestedOneWithoutInventoryMovementsInput
   order?: Prisma.OrderCreateNestedOneWithoutInventoryMovementsInput
   user?: Prisma.UserCreateNestedOneWithoutInventoryMovementsInput
 }
 
 export type InventoryMovementUncheckedCreateWithoutProductInput = {
   id?: string
+  variantId?: string | null
   orderId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
@@ -727,6 +798,57 @@ export type InventoryMovementUpdateManyWithWhereWithoutProductInput = {
   data: Prisma.XOR<Prisma.InventoryMovementUpdateManyMutationInput, Prisma.InventoryMovementUncheckedUpdateManyWithoutProductInput>
 }
 
+export type InventoryMovementCreateWithoutVariantInput = {
+  id?: string
+  type: $Enums.InventoryMovementType
+  quantityDelta: number
+  balanceAfter: number
+  reason?: string | null
+  idempotencyKey: string
+  createdAt?: Date | string
+  product: Prisma.ProductCreateNestedOneWithoutInventoryMovementsInput
+  order?: Prisma.OrderCreateNestedOneWithoutInventoryMovementsInput
+  user?: Prisma.UserCreateNestedOneWithoutInventoryMovementsInput
+}
+
+export type InventoryMovementUncheckedCreateWithoutVariantInput = {
+  id?: string
+  orderId?: string | null
+  userId?: string | null
+  type: $Enums.InventoryMovementType
+  quantityDelta: number
+  balanceAfter: number
+  reason?: string | null
+  idempotencyKey: string
+  createdAt?: Date | string
+}
+
+export type InventoryMovementCreateOrConnectWithoutVariantInput = {
+  where: Prisma.InventoryMovementWhereUniqueInput
+  create: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput>
+}
+
+export type InventoryMovementCreateManyVariantInputEnvelope = {
+  data: Prisma.InventoryMovementCreateManyVariantInput | Prisma.InventoryMovementCreateManyVariantInput[]
+  skipDuplicates?: boolean
+}
+
+export type InventoryMovementUpsertWithWhereUniqueWithoutVariantInput = {
+  where: Prisma.InventoryMovementWhereUniqueInput
+  update: Prisma.XOR<Prisma.InventoryMovementUpdateWithoutVariantInput, Prisma.InventoryMovementUncheckedUpdateWithoutVariantInput>
+  create: Prisma.XOR<Prisma.InventoryMovementCreateWithoutVariantInput, Prisma.InventoryMovementUncheckedCreateWithoutVariantInput>
+}
+
+export type InventoryMovementUpdateWithWhereUniqueWithoutVariantInput = {
+  where: Prisma.InventoryMovementWhereUniqueInput
+  data: Prisma.XOR<Prisma.InventoryMovementUpdateWithoutVariantInput, Prisma.InventoryMovementUncheckedUpdateWithoutVariantInput>
+}
+
+export type InventoryMovementUpdateManyWithWhereWithoutVariantInput = {
+  where: Prisma.InventoryMovementScalarWhereInput
+  data: Prisma.XOR<Prisma.InventoryMovementUpdateManyMutationInput, Prisma.InventoryMovementUncheckedUpdateManyWithoutVariantInput>
+}
+
 export type InventoryMovementCreateWithoutOrderInput = {
   id?: string
   type: $Enums.InventoryMovementType
@@ -736,12 +858,14 @@ export type InventoryMovementCreateWithoutOrderInput = {
   idempotencyKey: string
   createdAt?: Date | string
   product: Prisma.ProductCreateNestedOneWithoutInventoryMovementsInput
+  variant?: Prisma.ProductVariantCreateNestedOneWithoutInventoryMovementsInput
   user?: Prisma.UserCreateNestedOneWithoutInventoryMovementsInput
 }
 
 export type InventoryMovementUncheckedCreateWithoutOrderInput = {
   id?: string
   productId: string
+  variantId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
   quantityDelta: number
@@ -780,6 +904,7 @@ export type InventoryMovementUpdateManyWithWhereWithoutOrderInput = {
 export type InventoryMovementCreateManyUserInput = {
   id?: string
   productId: string
+  variantId?: string | null
   orderId?: string | null
   type: $Enums.InventoryMovementType
   quantityDelta: number
@@ -798,12 +923,14 @@ export type InventoryMovementUpdateWithoutUserInput = {
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryMovementsNestedInput
+  variant?: Prisma.ProductVariantUpdateOneWithoutInventoryMovementsNestedInput
   order?: Prisma.OrderUpdateOneWithoutInventoryMovementsNestedInput
 }
 
 export type InventoryMovementUncheckedUpdateWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
@@ -816,6 +943,7 @@ export type InventoryMovementUncheckedUpdateWithoutUserInput = {
 export type InventoryMovementUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
@@ -827,6 +955,7 @@ export type InventoryMovementUncheckedUpdateManyWithoutUserInput = {
 
 export type InventoryMovementCreateManyProductInput = {
   id?: string
+  variantId?: string | null
   orderId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
@@ -845,12 +974,14 @@ export type InventoryMovementUpdateWithoutProductInput = {
   reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  variant?: Prisma.ProductVariantUpdateOneWithoutInventoryMovementsNestedInput
   order?: Prisma.OrderUpdateOneWithoutInventoryMovementsNestedInput
   user?: Prisma.UserUpdateOneWithoutInventoryMovementsNestedInput
 }
 
 export type InventoryMovementUncheckedUpdateWithoutProductInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
@@ -862,6 +993,56 @@ export type InventoryMovementUncheckedUpdateWithoutProductInput = {
 }
 
 export type InventoryMovementUncheckedUpdateManyWithoutProductInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
+  quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfter?: Prisma.IntFieldUpdateOperationsInput | number
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryMovementCreateManyVariantInput = {
+  id?: string
+  orderId?: string | null
+  userId?: string | null
+  type: $Enums.InventoryMovementType
+  quantityDelta: number
+  balanceAfter: number
+  reason?: string | null
+  idempotencyKey: string
+  createdAt?: Date | string
+}
+
+export type InventoryMovementUpdateWithoutVariantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
+  quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfter?: Prisma.IntFieldUpdateOperationsInput | number
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  product?: Prisma.ProductUpdateOneRequiredWithoutInventoryMovementsNestedInput
+  order?: Prisma.OrderUpdateOneWithoutInventoryMovementsNestedInput
+  user?: Prisma.UserUpdateOneWithoutInventoryMovementsNestedInput
+}
+
+export type InventoryMovementUncheckedUpdateWithoutVariantInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
+  quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
+  balanceAfter?: Prisma.IntFieldUpdateOperationsInput | number
+  reason?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type InventoryMovementUncheckedUpdateManyWithoutVariantInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   orderId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
@@ -876,6 +1057,7 @@ export type InventoryMovementUncheckedUpdateManyWithoutProductInput = {
 export type InventoryMovementCreateManyOrderInput = {
   id?: string
   productId: string
+  variantId?: string | null
   userId?: string | null
   type: $Enums.InventoryMovementType
   quantityDelta: number
@@ -894,12 +1076,14 @@ export type InventoryMovementUpdateWithoutOrderInput = {
   idempotencyKey?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   product?: Prisma.ProductUpdateOneRequiredWithoutInventoryMovementsNestedInput
+  variant?: Prisma.ProductVariantUpdateOneWithoutInventoryMovementsNestedInput
   user?: Prisma.UserUpdateOneWithoutInventoryMovementsNestedInput
 }
 
 export type InventoryMovementUncheckedUpdateWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
@@ -912,6 +1096,7 @@ export type InventoryMovementUncheckedUpdateWithoutOrderInput = {
 export type InventoryMovementUncheckedUpdateManyWithoutOrderInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   productId?: Prisma.StringFieldUpdateOperationsInput | string
+  variantId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   type?: Prisma.EnumInventoryMovementTypeFieldUpdateOperationsInput | $Enums.InventoryMovementType
   quantityDelta?: Prisma.IntFieldUpdateOperationsInput | number
@@ -926,6 +1111,7 @@ export type InventoryMovementUncheckedUpdateManyWithoutOrderInput = {
 export type InventoryMovementSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   productId?: boolean
+  variantId?: boolean
   orderId?: boolean
   userId?: boolean
   type?: boolean
@@ -935,6 +1121,7 @@ export type InventoryMovementSelect<ExtArgs extends runtime.Types.Extensions.Int
   idempotencyKey?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryMovement"]>
@@ -942,6 +1129,7 @@ export type InventoryMovementSelect<ExtArgs extends runtime.Types.Extensions.Int
 export type InventoryMovementSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   productId?: boolean
+  variantId?: boolean
   orderId?: boolean
   userId?: boolean
   type?: boolean
@@ -951,6 +1139,7 @@ export type InventoryMovementSelectCreateManyAndReturn<ExtArgs extends runtime.T
   idempotencyKey?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryMovement"]>
@@ -958,6 +1147,7 @@ export type InventoryMovementSelectCreateManyAndReturn<ExtArgs extends runtime.T
 export type InventoryMovementSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   productId?: boolean
+  variantId?: boolean
   orderId?: boolean
   userId?: boolean
   type?: boolean
@@ -967,6 +1157,7 @@ export type InventoryMovementSelectUpdateManyAndReturn<ExtArgs extends runtime.T
   idempotencyKey?: boolean
   createdAt?: boolean
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }, ExtArgs["result"]["inventoryMovement"]>
@@ -974,6 +1165,7 @@ export type InventoryMovementSelectUpdateManyAndReturn<ExtArgs extends runtime.T
 export type InventoryMovementSelectScalar = {
   id?: boolean
   productId?: boolean
+  variantId?: boolean
   orderId?: boolean
   userId?: boolean
   type?: boolean
@@ -984,19 +1176,22 @@ export type InventoryMovementSelectScalar = {
   createdAt?: boolean
 }
 
-export type InventoryMovementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "orderId" | "userId" | "type" | "quantityDelta" | "balanceAfter" | "reason" | "idempotencyKey" | "createdAt", ExtArgs["result"]["inventoryMovement"]>
+export type InventoryMovementOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "productId" | "variantId" | "orderId" | "userId" | "type" | "quantityDelta" | "balanceAfter" | "reason" | "idempotencyKey" | "createdAt", ExtArgs["result"]["inventoryMovement"]>
 export type InventoryMovementInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }
 export type InventoryMovementIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }
 export type InventoryMovementIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   product?: boolean | Prisma.ProductDefaultArgs<ExtArgs>
+  variant?: boolean | Prisma.InventoryMovement$variantArgs<ExtArgs>
   order?: boolean | Prisma.InventoryMovement$orderArgs<ExtArgs>
   user?: boolean | Prisma.InventoryMovement$userArgs<ExtArgs>
 }
@@ -1005,12 +1200,14 @@ export type $InventoryMovementPayload<ExtArgs extends runtime.Types.Extensions.I
   name: "InventoryMovement"
   objects: {
     product: Prisma.$ProductPayload<ExtArgs>
+    variant: Prisma.$ProductVariantPayload<ExtArgs> | null
     order: Prisma.$OrderPayload<ExtArgs> | null
     user: Prisma.$UserPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     productId: string
+    variantId: string | null
     orderId: string | null
     userId: string | null
     type: $Enums.InventoryMovementType
@@ -1414,6 +1611,7 @@ readonly fields: InventoryMovementFieldRefs;
 export interface Prisma__InventoryMovementClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   product<T extends Prisma.ProductDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.ProductDefaultArgs<ExtArgs>>): Prisma.Prisma__ProductClient<runtime.Types.Result.GetResult<Prisma.$ProductPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  variant<T extends Prisma.InventoryMovement$variantArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryMovement$variantArgs<ExtArgs>>): Prisma.Prisma__ProductVariantClient<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   order<T extends Prisma.InventoryMovement$orderArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryMovement$orderArgs<ExtArgs>>): Prisma.Prisma__OrderClient<runtime.Types.Result.GetResult<Prisma.$OrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   user<T extends Prisma.InventoryMovement$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.InventoryMovement$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
@@ -1447,6 +1645,7 @@ export interface Prisma__InventoryMovementClient<T, Null = never, ExtArgs extend
 export interface InventoryMovementFieldRefs {
   readonly id: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly productId: Prisma.FieldRef<"InventoryMovement", 'String'>
+  readonly variantId: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly orderId: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly userId: Prisma.FieldRef<"InventoryMovement", 'String'>
   readonly type: Prisma.FieldRef<"InventoryMovement", 'InventoryMovementType'>
@@ -1853,6 +2052,25 @@ export type InventoryMovementDeleteManyArgs<ExtArgs extends runtime.Types.Extens
    * Limit how many InventoryMovements to delete.
    */
   limit?: number
+}
+
+/**
+ * InventoryMovement.variant
+ */
+export type InventoryMovement$variantArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductVariant
+   */
+  select?: Prisma.ProductVariantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductVariant
+   */
+  omit?: Prisma.ProductVariantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductVariantInclude<ExtArgs> | null
+  where?: Prisma.ProductVariantWhereInput
 }
 
 /**

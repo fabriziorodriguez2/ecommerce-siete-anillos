@@ -43,7 +43,26 @@ export const InventoryMovementType = {
   OPENING_BALANCE: 'OPENING_BALANCE',
   MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT',
   ORDER_CONFIRMATION: 'ORDER_CONFIRMATION',
-  ORDER_CANCELLATION: 'ORDER_CANCELLATION'
+  ORDER_CANCELLATION: 'ORDER_CANCELLATION',
+  STOCK_TRANSFER: 'STOCK_TRANSFER'
 } as const
 
 export type InventoryMovementType = (typeof InventoryMovementType)[keyof typeof InventoryMovementType]
+
+
+export const ProductOptionKind = {
+  RING_SIZE: 'RING_SIZE',
+  LENGTH: 'LENGTH',
+  COLOR: 'COLOR',
+  CUSTOM: 'CUSTOM'
+} as const
+
+export type ProductOptionKind = (typeof ProductOptionKind)[keyof typeof ProductOptionKind]
+
+
+export const VariantAvailability = {
+  STOCK: 'STOCK',
+  ON_REQUEST: 'ON_REQUEST'
+} as const
+
+export type VariantAvailability = (typeof VariantAvailability)[keyof typeof VariantAvailability]

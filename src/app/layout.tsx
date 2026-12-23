@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import { Manrope } from "next/font/google";
+import { Manrope, Newsreader } from "next/font/google";
 
-import { AppChrome } from "@/components/layout/app-chrome";
 import { JsonLd } from "@/components/seo/json-ld";
 import { getServerEnv } from "@/lib/env/server";
 
@@ -10,6 +9,13 @@ import "./globals.css";
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-newsreader",
   display: "swap",
 });
 
@@ -45,7 +51,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="es" className={manrope.variable}>
+    <html lang="es" className={`${manrope.variable} ${newsreader.variable}`}>
       <body>
         <JsonLd data={[
           {
@@ -75,7 +81,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
             publisher: { "@id": `${siteUrl}/#organization` },
           },
         ]} />
-        <AppChrome>{children}</AppChrome>
+        {children}
       </body>
     </html>
   );

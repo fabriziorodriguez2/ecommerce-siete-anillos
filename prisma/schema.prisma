@@ -39,26 +39,46 @@ enum InventoryMovementType {
   MANUAL_ADJUSTMENT
   ORDER_CONFIRMATION
   ORDER_CANCELLATION
+  /// Traslado entre el saldo sin asignar del producto y una de sus variantes. Nunca crea ni destruye unidades.
+  STOCK_TRANSFER
 
   @@map("inventory_movement_type")
 }
 
-model User {
-  id                String   @id @default(uuid()) @db.Uuid
-  email             String   @unique @db.VarChar(320)
-  name              String   @db.VarChar(120)
-  passwordHash      String   @map("password_hash")
-  isActive          Boolean  @default(true) @map("is_active")
-  passwordChangedAt DateTime @default(now()) @map("password_changed_at") @db.Timestamptz(6)
-  lastLoginAt       DateTime? @map("last_login_at") @db.Timestamptz(6)
-  createdAt         DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt         DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+/// Define el comportamiento del selector en la tienda; el nombre visible es libre.
+enum ProductOptionKind {
+  RING_SIZE
+  LENGTH
+  COLOR
+  CUSTOM
 
-  inventoryMovements InventoryMovement[]
-  orderStatusHistory OrderStatusHistory[]
-  settingsUpdates    StoreSettings[]
-  auditEventsAuthored AdminAuditEvent[] @relation("AuditActor")
-  auditEventsTargeted AdminAuditEvent[] @relation("AuditTarget")
+  @@map("product_option_kind")
+}
+
+enum VariantAvailability {
+  STOCK
+  ON_REQUEST
+
+  @@map("variant_availability")
+}
+
+model User {
+  id                String    @id @default(uuid()) @db.Uuid
+  email             String    @unique @db.VarChar(320)
+  name              String    @db.VarChar(120)
+  passwordHash      String    @map("password_hash")
+  isActive          Boolean   @default(true) @map("is_active")
+  passwordChangedAt DateTime  @default(now()) @map("password_changed_at") @db.Timestamptz(6)
+  lastLoginAt       DateTime? @map("last_login_at") @db.Timestamptz(6)
+  createdAt         DateTime  @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt         DateTime  @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  inventoryMovements  InventoryMovement[]
+  orderStatusHistory  OrderStatusHistory[]
+  settingsUpdates     StoreSettings[]
+  sizeGuideUpdates    SizeGuideSettings[]
+  auditEventsAuthored AdminAuditEvent[]    @relation("AuditActor")
+  auditEventsTargeted AdminAuditEvent[]    @relation("AuditTarget")
 
   @@map("admin_users")
 }
@@ -116,23 +136,49 @@ model Category {
   @@map("categories")
 }
 
+model Collection {
+  id          String   @id @default(uuid()) @db.Uuid
+  name        String   @db.VarChar(100)
+  slug        String   @unique @db.VarChar(120)
+  description String?
+  isActive    Boolean  @default(true) @map("is_active")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  products Product[]
+
+  @@index([isActive, sortOrder])
+  @@map("collections")
+}
+
 model Product {
-  id          String          @id @default(uuid()) @db.Uuid
-  categoryId  String          @map("category_id") @db.Uuid
-  sku         String          @unique @db.VarChar(64)
-  name        String          @db.VarChar(160)
-  slug        String          @unique @db.VarChar(180)
-  description String
-  material    ProductMaterial @default(SILVER_925)
-  priceMinor  BigInt          @map("price_minor") @db.BigInt
-  currency    String          @default("UYU") @db.Char(3)
-  stockOnHand Int             @default(0) @map("stock_on_hand")
-  status      ProductStatus   @default(DRAFT)
-  isFeatured  Boolean         @default(false) @map("is_featured")
-  createdAt   DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
-  updatedAt   DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                  String          @id @default(uuid()) @db.Uuid
+  categoryId          String          @map("category_id") @db.Uuid
+  collectionId        String?         @map("collection_id") @db.Uuid
+  sku                 String          @unique @db.VarChar(64)
+  name                String          @db.VarChar(160)
+  slug                String          @unique @db.VarChar(180)
+  description         String
+  material            ProductMaterial @default(SILVER_925)
+  /// Precio de venta si es simple; precio sugerido para nuevas combinaciones si tiene variantes.
+  priceMinor          BigInt          @map("price_minor") @db.BigInt
+  compareAtPriceMinor BigInt?         @map("compare_at_price_minor") @db.BigInt
+  currency            String          @default("UYU") @db.Char(3)
+  /// Simple: stock vendible. Con variantes: unidades todavía sin asignar (no vendibles).
+  stockOnHand         Int             @default(0) @map("stock_on_hand")
+  hasVariants         Boolean         @default(false) @map("has_variants")
+  inquiryEnabled      Boolean         @default(true) @map("inquiry_enabled")
+  inquiryMessage      String?         @map("inquiry_message") @db.VarChar(300)
+  status              ProductStatus   @default(DRAFT)
+  isFeatured          Boolean         @default(false) @map("is_featured")
+  createdAt           DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   category           Category            @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  collection         Collection?         @relation(fields: [collectionId], references: [id], onDelete: SetNull)
+  options            ProductOption[]
+  variants           ProductVariant[]
   images             ProductImage[]
   orderItems         OrderItem[]
   inventoryMovements InventoryMovement[]
@@ -140,7 +186,100 @@ model Product {
   @@index([status, categoryId, createdAt(sort: Desc)])
   @@index([isFeatured, status])
   @@index([material, status])
+  @@index([collectionId, status])
   @@map("products")
+}
+
+model ProductOption {
+  id        String            @id @default(uuid()) @db.Uuid
+  productId String            @map("product_id") @db.Uuid
+  name      String            @db.VarChar(60)
+  kind      ProductOptionKind @default(CUSTOM)
+  sortOrder Int               @default(0) @map("sort_order")
+
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  values        ProductOptionValue[]
+  variantValues ProductVariantValue[]
+
+  @@unique([productId, name])
+  @@unique([id, productId])
+  @@map("product_options")
+}
+
+model ProductOptionValue {
+  id            String  @id @default(uuid()) @db.Uuid
+  optionId      String  @map("option_id") @db.Uuid
+  label         String  @db.VarChar(60)
+  colorHex      String? @map("color_hex") @db.Char(7)
+  swatchImageId String? @map("swatch_image_id") @db.Uuid
+  sortOrder     Int     @default(0) @map("sort_order")
+
+  option        ProductOption         @relation(fields: [optionId], references: [id], onDelete: Cascade)
+  swatchImage   ProductImage?         @relation(fields: [swatchImageId], references: [id], onDelete: SetNull)
+  variantValues ProductVariantValue[]
+
+  @@unique([optionId, label])
+  @@unique([id, optionId])
+  @@map("product_option_values")
+}
+
+model ProductVariant {
+  id                  String              @id @default(uuid()) @db.Uuid
+  productId           String              @map("product_id") @db.Uuid
+  /// Ids de valores ordenados; `archived:<id>` cuando la combinación dejó de existir.
+  combinationKey      String              @map("combination_key") @db.VarChar(200)
+  /// Descripción legible de la combinación para inventario e historial.
+  title               String              @db.VarChar(320)
+  sku                 String?             @unique @db.VarChar(64)
+  priceMinor          BigInt              @map("price_minor") @db.BigInt
+  compareAtPriceMinor BigInt?             @map("compare_at_price_minor") @db.BigInt
+  stockOnHand         Int                 @default(0) @map("stock_on_hand")
+  availability        VariantAvailability @default(STOCK)
+  isActive            Boolean             @default(true) @map("is_active")
+  archivedAt          DateTime?           @map("archived_at") @db.Timestamptz(6)
+  sortOrder           Int                 @default(0) @map("sort_order")
+  createdAt           DateTime            @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt           DateTime            @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  product            Product               @relation(fields: [productId], references: [id], onDelete: Restrict)
+  values             ProductVariantValue[]
+  images             ProductVariantImage[]
+  orderItems         OrderItem[]
+  inventoryMovements InventoryMovement[]
+
+  @@unique([productId, combinationKey])
+  @@unique([id, productId])
+  @@index([productId, isActive, sortOrder])
+  @@map("product_variants")
+}
+
+/// Las FK compuestas garantizan que variante, característica y valor pertenezcan al mismo producto.
+model ProductVariantValue {
+  variantId String @map("variant_id") @db.Uuid
+  optionId  String @map("option_id") @db.Uuid
+  valueId   String @map("value_id") @db.Uuid
+  productId String @map("product_id") @db.Uuid
+
+  variant ProductVariant     @relation(fields: [variantId, productId], references: [id, productId], onDelete: Cascade)
+  option  ProductOption      @relation(fields: [optionId, productId], references: [id, productId], onDelete: Cascade)
+  value   ProductOptionValue @relation(fields: [valueId, optionId], references: [id, optionId], onDelete: Cascade)
+
+  @@id([variantId, optionId])
+  @@index([valueId])
+  @@map("product_variant_values")
+}
+
+model ProductVariantImage {
+  variantId String @map("variant_id") @db.Uuid
+  imageId   String @map("image_id") @db.Uuid
+  productId String @map("product_id") @db.Uuid
+
+  variant ProductVariant @relation(fields: [variantId, productId], references: [id, productId], onDelete: Cascade)
+  image   ProductImage   @relation(fields: [imageId, productId], references: [id, productId], onDelete: Cascade)
+
+  @@id([variantId, imageId])
+  @@index([imageId])
+  @@map("product_variant_images")
 }
 
 model ProductImage {
@@ -155,9 +294,12 @@ model ProductImage {
   sortOrder          Int      @default(0) @map("sort_order")
   createdAt          DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  product       Product               @relation(fields: [productId], references: [id], onDelete: Cascade)
+  variantImages ProductVariantImage[]
+  swatchValues  ProductOptionValue[]
 
   @@unique([productId, sortOrder])
+  @@unique([id, productId])
   @@index([productId])
   @@map("product_images")
 }
@@ -191,19 +333,24 @@ model Order {
 }
 
 model OrderItem {
-  id             String @id @default(uuid()) @db.Uuid
-  orderId        String @map("order_id") @db.Uuid
-  productId      String @map("product_id") @db.Uuid
-  skuSnapshot    String @map("sku_snapshot") @db.VarChar(64)
-  nameSnapshot   String @map("name_snapshot") @db.VarChar(160)
-  unitPriceMinor BigInt @map("unit_price_minor") @db.BigInt
-  quantity       Int
-  lineTotalMinor BigInt @map("line_total_minor") @db.BigInt
+  id              String  @id @default(uuid()) @db.Uuid
+  orderId         String  @map("order_id") @db.Uuid
+  productId       String  @map("product_id") @db.Uuid
+  variantId       String? @map("variant_id") @db.Uuid
+  skuSnapshot     String  @map("sku_snapshot") @db.VarChar(64)
+  nameSnapshot    String  @map("name_snapshot") @db.VarChar(160)
+  /// Copia inmutable de las características elegidas: [{ "name": "Talle", "value": "16" }].
+  optionsSnapshot Json?   @map("options_snapshot") @db.JsonB
+  unitPriceMinor  BigInt  @map("unit_price_minor") @db.BigInt
+  quantity        Int
+  lineTotalMinor  BigInt  @map("line_total_minor") @db.BigInt
 
-  order   Order   @relation(fields: [orderId], references: [id], onDelete: Restrict)
-  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+  order   Order           @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  product Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variant ProductVariant? @relation(fields: [variantId, productId], references: [id, productId], onDelete: Restrict)
 
-  @@unique([orderId, productId])
+  // Además existe un índice único parcial (order_id, product_id) WHERE variant_id IS NULL en la migración.
+  @@unique([orderId, variantId])
   @@index([productId])
   @@map("order_items")
 }
@@ -211,6 +358,7 @@ model OrderItem {
 model InventoryMovement {
   id             String                @id @default(uuid()) @db.Uuid
   productId      String                @map("product_id") @db.Uuid
+  variantId      String?               @map("variant_id") @db.Uuid
   orderId        String?               @map("order_id") @db.Uuid
   userId         String?               @map("admin_user_id") @db.Uuid
   type           InventoryMovementType
@@ -220,11 +368,13 @@ model InventoryMovement {
   idempotencyKey String                @unique @map("idempotency_key") @db.VarChar(200)
   createdAt      DateTime              @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
-  order   Order?  @relation(fields: [orderId], references: [id], onDelete: Restrict)
-  user    User?   @relation(fields: [userId], references: [id], onDelete: Restrict)
+  product Product         @relation(fields: [productId], references: [id], onDelete: Restrict)
+  variant ProductVariant? @relation(fields: [variantId, productId], references: [id, productId], onDelete: Restrict)
+  order   Order?          @relation(fields: [orderId], references: [id], onDelete: Restrict)
+  user    User?           @relation(fields: [userId], references: [id], onDelete: Restrict)
 
   @@index([productId, createdAt(sort: Desc)])
+  @@index([variantId, createdAt(sort: Desc)])
   @@index([orderId, type])
   @@map("inventory_movements")
 }
@@ -246,13 +396,40 @@ model OrderStatusHistory {
 }
 
 model StoreSettings {
-  id            Int      @id @default(1) @db.SmallInt
-  whatsappPhone String   @map("whatsapp_phone") @db.VarChar(20)
-  whatsappIntro String   @map("whatsapp_intro") @db.VarChar(500)
-  updatedById   String   @map("updated_by") @db.Uuid
-  updatedAt     DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+  id                  Int      @id @default(1) @db.SmallInt
+  whatsappPhone       String   @map("whatsapp_phone") @db.VarChar(20)
+  whatsappIntro       String   @map("whatsapp_intro") @db.VarChar(500)
+  announcementEnabled Boolean  @default(false) @map("announcement_enabled")
+  announcementText    String?  @map("announcement_text") @db.VarChar(160)
+  announcementHref    String?  @map("announcement_href") @db.VarChar(300)
+  updatedById         String   @map("updated_by") @db.Uuid
+  updatedAt           DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
 
   updatedBy User @relation(fields: [updatedById], references: [id], onDelete: Restrict)
 
   @@map("store_settings")
+}
+
+/// Guía de talles. Sin publicar no se muestran equivalencias ni calculadora.
+model SizeGuideSettings {
+  id          Int      @id @default(1) @db.SmallInt
+  systemName  String?  @map("system_name") @db.VarChar(120)
+  notes       String?  @db.VarChar(500)
+  isPublished Boolean  @default(false) @map("is_published")
+  updatedById String   @map("updated_by") @db.Uuid
+  updatedAt   DateTime @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  updatedBy User @relation(fields: [updatedById], references: [id], onDelete: Restrict)
+
+  @@map("size_guide_settings")
+}
+
+/// Medidas en centésimas de milímetro para evitar coma flotante.
+model RingSizeEquivalence {
+  id                      String @id @default(uuid()) @db.Uuid
+  sizeLabel               String @unique @map("size_label") @db.VarChar(20)
+  diameterHundredths      Int    @map("diameter_hundredths")
+  circumferenceHundredths Int    @unique @map("circumference_hundredths")
+
+  @@map("ring_size_equivalences")
 }

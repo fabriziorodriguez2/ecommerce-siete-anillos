@@ -6,12 +6,14 @@ import { Prisma } from "@/generated/prisma/client";
 import { buildWhatsAppMessage, buildWhatsAppUrl } from "@/integrations/whatsapp/message";
 import { getPrisma } from "@/lib/db/prisma";
 import type { OrderContinuation } from "@/modules/orders/types";
+import { parseOptionsSnapshot } from "@/modules/orders/options-snapshot";
 import { withSerializableRetry } from "@/modules/persistence/transaction";
 import { orderRequestInputSchema } from "@/modules/persistence/validation";
 
 type OrderRequestErrorCode =
   | "CONFIGURATION_MISSING"
   | "PRODUCT_UNAVAILABLE"
+  | "VARIANT_REQUIRED"
   | "INSUFFICIENT_STOCK"
   | "IDEMPOTENCY_CONFLICT"
   | "MESSAGE_TOO_LONG";
@@ -37,7 +39,10 @@ function fingerprint(input: ReturnType<typeof orderRequestInputSchema.parse>) {
     customerName: input.customerName,
     customerPhone: input.customerPhone,
     customerAddress: input.customerAddress,
-    items: [...input.items].sort((a, b) => a.productId.localeCompare(b.productId)),
+    // Sin variante el objeto queda igual que antes: los reintentos en curso conservan su huella.
+    items: [...input.items]
+      .sort((a, b) => a.productId.localeCompare(b.productId) || (a.variantId ?? "").localeCompare(b.variantId ?? ""))
+      .map(({ productId, variantId, quantity }) => (variantId ? { productId, variantId, quantity } : { productId, quantity })),
   }));
 }
 
@@ -61,6 +66,7 @@ function toContinuation(order: CreatedOrderRecord): OrderContinuation {
     subtotalMinor: order.subtotalMinor.toString(),
     items: order.items.map((item) => ({
       name: item.nameSnapshot,
+      options: parseOptionsSnapshot(item.optionsSnapshot),
       quantity: item.quantity,
       unitPriceMinor: item.unitPriceMinor.toString(),
     })),
@@ -98,7 +104,13 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
             const productIds = input.items.map((item) => item.productId);
             const products = await tx.product.findMany({
               where: { id: { in: productIds } },
-              include: { category: true },
+              include: {
+                category: true,
+                variants: {
+                  where: { id: { in: input.items.flatMap((item) => item.variantId ?? []) }, isActive: true, archivedAt: null },
+                  include: { values: { include: { option: true, value: true }, orderBy: { option: { sortOrder: "asc" } } } },
+                },
+              },
             });
             const productById = new Map(products.map((product) => [product.id, product]));
             let subtotalMinor = 0n;
@@ -107,12 +119,32 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
               if (!product || product.status !== "ACTIVE" || !product.category.isActive) {
                 throw new OrderRequestError("PRODUCT_UNAVAILABLE", "Uno de los productos ya no está disponible.");
               }
-              if (product.stockOnHand < item.quantity) {
-                throw new OrderRequestError("INSUFFICIENT_STOCK", `No hay disponibilidad suficiente para ${product.name}.`);
+              if (product.hasVariants && !item.variantId) {
+                throw new OrderRequestError("VARIANT_REQUIRED", `Elegí las características de ${product.name} antes de continuar.`);
               }
-              const lineTotalMinor = product.priceMinor * BigInt(item.quantity);
+              const variant = product.hasVariants ? product.variants.find((candidate) => candidate.id === item.variantId) : undefined;
+              if (item.variantId && !variant) {
+                throw new OrderRequestError("PRODUCT_UNAVAILABLE", `La opción elegida de ${product.name} ya no está disponible.`);
+              }
+              if (variant?.availability === "ON_REQUEST") {
+                throw new OrderRequestError("PRODUCT_UNAVAILABLE", `${product.name} (${variant.title}) se coordina por consulta.`);
+              }
+              const source = variant ?? product;
+              if (source.stockOnHand < item.quantity) {
+                const label = variant ? `${product.name} (${variant.title})` : product.name;
+                throw new OrderRequestError("INSUFFICIENT_STOCK", `No hay disponibilidad suficiente para ${label}.`);
+              }
+              const lineTotalMinor = source.priceMinor * BigInt(item.quantity);
               subtotalMinor += lineTotalMinor;
-              return { product, quantity: item.quantity, lineTotalMinor };
+              return {
+                product,
+                variantId: variant?.id,
+                sku: variant?.sku ?? product.sku,
+                options: variant?.values.map(({ option, value }) => ({ name: option.name, value: value.label })) ?? [],
+                unitPriceMinor: source.priceMinor,
+                quantity: item.quantity,
+                lineTotalMinor,
+              };
             });
             const publicNumber = publicOrderNumber();
             const messagePreview = buildWhatsAppMessage({
@@ -122,11 +154,11 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
               customerAddress: input.customerAddress,
               intro: settings.whatsappIntro,
               subtotalMinor: subtotalMinor.toString(),
-              items: lines.map(({ product, quantity }) => ({
-                sku: product.sku,
+              items: lines.map(({ product, options, quantity, unitPriceMinor }) => ({
                 name: product.name,
+                options,
                 quantity,
-                unitPriceMinor: product.priceMinor.toString(),
+                unitPriceMinor: unitPriceMinor.toString(),
               })),
             });
             if (messagePreview.length > 3500) {
@@ -145,11 +177,13 @@ async function createOrderRequest(rawInput: unknown): Promise<OrderContinuation>
                 whatsappPhoneSnapshot: settings.whatsappPhone,
                 whatsappIntroSnapshot: settings.whatsappIntro,
                 items: {
-                  create: lines.map(({ product, quantity, lineTotalMinor }) => ({
+                  create: lines.map(({ product, variantId, sku, options, unitPriceMinor, quantity, lineTotalMinor }) => ({
                     productId: product.id,
-                    skuSnapshot: product.sku,
+                    variantId,
+                    skuSnapshot: sku,
                     nameSnapshot: product.name,
-                    unitPriceMinor: product.priceMinor,
+                    optionsSnapshot: options.length ? options : undefined,
+                    unitPriceMinor,
                     quantity,
                     lineTotalMinor,
                   })),

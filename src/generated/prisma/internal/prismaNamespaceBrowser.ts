@@ -56,13 +56,21 @@ export const ModelName = {
   AuthThrottle: 'AuthThrottle',
   PublicThrottle: 'PublicThrottle',
   Category: 'Category',
+  Collection: 'Collection',
   Product: 'Product',
+  ProductOption: 'ProductOption',
+  ProductOptionValue: 'ProductOptionValue',
+  ProductVariant: 'ProductVariant',
+  ProductVariantValue: 'ProductVariantValue',
+  ProductVariantImage: 'ProductVariantImage',
   ProductImage: 'ProductImage',
   Order: 'Order',
   OrderItem: 'OrderItem',
   InventoryMovement: 'InventoryMovement',
   OrderStatusHistory: 'OrderStatusHistory',
-  StoreSettings: 'StoreSettings'
+  StoreSettings: 'StoreSettings',
+  SizeGuideSettings: 'SizeGuideSettings',
+  RingSizeEquivalence: 'RingSizeEquivalence'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -143,17 +151,36 @@ export const CategoryScalarFieldEnum = {
 export type CategoryScalarFieldEnum = (typeof CategoryScalarFieldEnum)[keyof typeof CategoryScalarFieldEnum]
 
 
+export const CollectionScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  slug: 'slug',
+  description: 'description',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type CollectionScalarFieldEnum = (typeof CollectionScalarFieldEnum)[keyof typeof CollectionScalarFieldEnum]
+
+
 export const ProductScalarFieldEnum = {
   id: 'id',
   categoryId: 'categoryId',
+  collectionId: 'collectionId',
   sku: 'sku',
   name: 'name',
   slug: 'slug',
   description: 'description',
   material: 'material',
   priceMinor: 'priceMinor',
+  compareAtPriceMinor: 'compareAtPriceMinor',
   currency: 'currency',
   stockOnHand: 'stockOnHand',
+  hasVariants: 'hasVariants',
+  inquiryEnabled: 'inquiryEnabled',
+  inquiryMessage: 'inquiryMessage',
   status: 'status',
   isFeatured: 'isFeatured',
   createdAt: 'createdAt',
@@ -161,6 +188,68 @@ export const ProductScalarFieldEnum = {
 } as const
 
 export type ProductScalarFieldEnum = (typeof ProductScalarFieldEnum)[keyof typeof ProductScalarFieldEnum]
+
+
+export const ProductOptionScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  name: 'name',
+  kind: 'kind',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ProductOptionScalarFieldEnum = (typeof ProductOptionScalarFieldEnum)[keyof typeof ProductOptionScalarFieldEnum]
+
+
+export const ProductOptionValueScalarFieldEnum = {
+  id: 'id',
+  optionId: 'optionId',
+  label: 'label',
+  colorHex: 'colorHex',
+  swatchImageId: 'swatchImageId',
+  sortOrder: 'sortOrder'
+} as const
+
+export type ProductOptionValueScalarFieldEnum = (typeof ProductOptionValueScalarFieldEnum)[keyof typeof ProductOptionValueScalarFieldEnum]
+
+
+export const ProductVariantScalarFieldEnum = {
+  id: 'id',
+  productId: 'productId',
+  combinationKey: 'combinationKey',
+  title: 'title',
+  sku: 'sku',
+  priceMinor: 'priceMinor',
+  compareAtPriceMinor: 'compareAtPriceMinor',
+  stockOnHand: 'stockOnHand',
+  availability: 'availability',
+  isActive: 'isActive',
+  archivedAt: 'archivedAt',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type ProductVariantScalarFieldEnum = (typeof ProductVariantScalarFieldEnum)[keyof typeof ProductVariantScalarFieldEnum]
+
+
+export const ProductVariantValueScalarFieldEnum = {
+  variantId: 'variantId',
+  optionId: 'optionId',
+  valueId: 'valueId',
+  productId: 'productId'
+} as const
+
+export type ProductVariantValueScalarFieldEnum = (typeof ProductVariantValueScalarFieldEnum)[keyof typeof ProductVariantValueScalarFieldEnum]
+
+
+export const ProductVariantImageScalarFieldEnum = {
+  variantId: 'variantId',
+  imageId: 'imageId',
+  productId: 'productId'
+} as const
+
+export type ProductVariantImageScalarFieldEnum = (typeof ProductVariantImageScalarFieldEnum)[keyof typeof ProductVariantImageScalarFieldEnum]
 
 
 export const ProductImageScalarFieldEnum = {
@@ -206,8 +295,10 @@ export const OrderItemScalarFieldEnum = {
   id: 'id',
   orderId: 'orderId',
   productId: 'productId',
+  variantId: 'variantId',
   skuSnapshot: 'skuSnapshot',
   nameSnapshot: 'nameSnapshot',
+  optionsSnapshot: 'optionsSnapshot',
   unitPriceMinor: 'unitPriceMinor',
   quantity: 'quantity',
   lineTotalMinor: 'lineTotalMinor'
@@ -219,6 +310,7 @@ export type OrderItemScalarFieldEnum = (typeof OrderItemScalarFieldEnum)[keyof t
 export const InventoryMovementScalarFieldEnum = {
   id: 'id',
   productId: 'productId',
+  variantId: 'variantId',
   orderId: 'orderId',
   userId: 'userId',
   type: 'type',
@@ -249,11 +341,36 @@ export const StoreSettingsScalarFieldEnum = {
   id: 'id',
   whatsappPhone: 'whatsappPhone',
   whatsappIntro: 'whatsappIntro',
+  announcementEnabled: 'announcementEnabled',
+  announcementText: 'announcementText',
+  announcementHref: 'announcementHref',
   updatedById: 'updatedById',
   updatedAt: 'updatedAt'
 } as const
 
 export type StoreSettingsScalarFieldEnum = (typeof StoreSettingsScalarFieldEnum)[keyof typeof StoreSettingsScalarFieldEnum]
+
+
+export const SizeGuideSettingsScalarFieldEnum = {
+  id: 'id',
+  systemName: 'systemName',
+  notes: 'notes',
+  isPublished: 'isPublished',
+  updatedById: 'updatedById',
+  updatedAt: 'updatedAt'
+} as const
+
+export type SizeGuideSettingsScalarFieldEnum = (typeof SizeGuideSettingsScalarFieldEnum)[keyof typeof SizeGuideSettingsScalarFieldEnum]
+
+
+export const RingSizeEquivalenceScalarFieldEnum = {
+  id: 'id',
+  sizeLabel: 'sizeLabel',
+  diameterHundredths: 'diameterHundredths',
+  circumferenceHundredths: 'circumferenceHundredths'
+} as const
+
+export type RingSizeEquivalenceScalarFieldEnum = (typeof RingSizeEquivalenceScalarFieldEnum)[keyof typeof RingSizeEquivalenceScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -262,6 +379,14 @@ export const SortOrder = {
 } as const
 
 export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+export const NullableJsonNullValueInput = {
+  DbNull: DbNull,
+  JsonNull: JsonNull
+} as const
+
+export type NullableJsonNullValueInput = (typeof NullableJsonNullValueInput)[keyof typeof NullableJsonNullValueInput]
 
 
 export const QueryMode = {
@@ -278,4 +403,13 @@ export const NullsOrder = {
 } as const
 
 export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+export const JsonNullValueFilter = {
+  DbNull: DbNull,
+  JsonNull: JsonNull,
+  AnyNull: AnyNull
+} as const
+
+export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 

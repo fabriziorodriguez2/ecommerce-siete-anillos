@@ -3,25 +3,21 @@
 import { SiteHeader, type NavigationItem } from "@/components/navigation/site-header";
 import { useCart } from "@/modules/cart";
 
-const navigationItems: NavigationItem[] = [
-  { label: "Inicio", href: "/" },
-  { label: "Catálogo", href: "/catalogo" },
-  { label: "Categorías", href: "/#categorias" },
+const secondaryItems: NavigationItem[] = [
+  { label: "Guía de talles", href: "/guia-de-talles" },
   { label: "Envíos", href: "/envios" },
   { label: "Contacto", href: "/contacto" },
 ];
 
-function StoreHeader() {
+function StoreHeader({ categories, hasCollections }: { categories: NavigationItem[]; hasCollections: boolean }) {
   const { itemCount } = useCart();
+  const items = [
+    { label: "Catálogo", href: "/catalogo" },
+    ...categories,
+    ...(hasCollections ? [{ label: "Colecciones", href: "/colecciones" }] : []),
+  ];
 
-  return (
-    <SiteHeader
-      items={navigationItems}
-      cartCount={itemCount}
-      searchHref="/catalogo#buscar"
-      cartHref="/carrito"
-    />
-  );
+  return <SiteHeader items={items} secondaryItems={secondaryItems} cartCount={itemCount} />;
 }
 
 export { StoreHeader };

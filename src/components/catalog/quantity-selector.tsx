@@ -2,8 +2,6 @@
 
 import { Minus, Plus } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
-
 type QuantitySelectorProps = {
   value: number;
   onChange: (value: number) => void;
@@ -11,6 +9,8 @@ type QuantitySelectorProps = {
   max?: number;
   label?: string;
 };
+
+const stepButton = "grid size-11 cursor-pointer place-items-center transition-colors hover:bg-muted disabled:pointer-events-none disabled:opacity-35 focus-visible:outline-offset-[-3px]";
 
 function QuantitySelector({
   value,
@@ -20,33 +20,17 @@ function QuantitySelector({
   label = "Cantidad",
 }: QuantitySelectorProps) {
   return (
-    <div className="inline-flex items-center rounded-control border border-border bg-surface p-1 shadow-soft">
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="size-10 min-h-10"
-        onClick={() => onChange(Math.max(min, value - 1))}
-        disabled={value <= min}
-        aria-label={`Disminuir ${label.toLowerCase()}`}
-      >
-        <Minus aria-hidden="true" />
-      </Button>
-      <output className="min-w-10 px-2 text-center text-sm font-semibold tabular-nums" aria-live="polite">
+    <div className="inline-flex items-center rounded-control border border-input">
+      <button type="button" className={stepButton} onClick={() => onChange(Math.max(min, value - 1))} disabled={value <= min} aria-label={`Disminuir ${label.toLowerCase()}`}>
+        <Minus className="size-4 stroke-[1.4]" aria-hidden="true" />
+      </button>
+      <output className="min-w-8 text-center text-sm tabular-nums" aria-live="polite">
         <span className="sr-only">{label}: </span>
         {value}
       </output>
-      <Button
-        type="button"
-        variant="ghost"
-        size="icon"
-        className="size-10 min-h-10"
-        onClick={() => onChange(Math.min(max, value + 1))}
-        disabled={value >= max}
-        aria-label={`Aumentar ${label.toLowerCase()}`}
-      >
-        <Plus aria-hidden="true" />
-      </Button>
+      <button type="button" className={stepButton} onClick={() => onChange(Math.min(max, value + 1))} disabled={value >= max} aria-label={`Aumentar ${label.toLowerCase()}`}>
+        <Plus className="size-4 stroke-[1.4]" aria-hidden="true" />
+      </button>
     </div>
   );
 }

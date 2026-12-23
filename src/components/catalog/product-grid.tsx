@@ -1,28 +1,23 @@
 import { ProductCard } from "@/components/catalog/product-card";
-import { formatUyu, type Product } from "@/modules/catalog";
 import { cn } from "@/lib/utils";
+import type { CatalogItem } from "@/modules/catalog";
 
 type ProductGridProps = {
-  products: Product[];
+  items: CatalogItem[];
+  /** Cantidad de tarjetas visibles sin desplazar, que cargan su foto con prioridad. */
+  priorityCount?: number;
   className?: string;
 };
 
-function ProductGrid({ products, className }: ProductGridProps) {
+function ProductGrid({ items, priorityCount = 0, className }: ProductGridProps) {
+  // "Nuevo" sólo aporta cuando distingue: si casi todo lo visible es nuevo, se omite.
+  const highlightNew = items.filter((item) => item.isNew).length * 2 <= items.length;
   return (
-    <div className={cn("grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-3 md:gap-5 lg:grid-cols-4", className)}>
-      {products.map((product) => (
-        <ProductCard
-          key={product.id}
-          name={product.name}
-          price={formatUyu(product.priceMinor)}
-          href={`/productos/${product.slug}`}
-          imageSrc={product.images[0]?.src}
-          imageAlt={product.images[0]?.alt}
-          availability={product.availability}
-          demonstration={product.demonstration}
-        />
+    <ul className={cn("grid grid-cols-2 gap-x-3 gap-y-10 sm:gap-x-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-x-6 lg:gap-y-14", className)}>
+      {items.map((item, index) => (
+        <li key={item.id} className="min-w-0"><ProductCard item={item} priority={index < priorityCount} highlightNew={highlightNew} /></li>
       ))}
-    </div>
+    </ul>
   );
 }
 

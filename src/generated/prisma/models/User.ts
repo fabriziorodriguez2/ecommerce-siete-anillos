@@ -217,6 +217,7 @@ export type UserWhereInput = {
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   orderStatusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   settingsUpdates?: Prisma.StoreSettingsListRelationFilter
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsListRelationFilter
   auditEventsAuthored?: Prisma.AdminAuditEventListRelationFilter
   auditEventsTargeted?: Prisma.AdminAuditEventListRelationFilter
 }
@@ -234,6 +235,7 @@ export type UserOrderByWithRelationInput = {
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
   orderStatusHistory?: Prisma.OrderStatusHistoryOrderByRelationAggregateInput
   settingsUpdates?: Prisma.StoreSettingsOrderByRelationAggregateInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsOrderByRelationAggregateInput
   auditEventsAuthored?: Prisma.AdminAuditEventOrderByRelationAggregateInput
   auditEventsTargeted?: Prisma.AdminAuditEventOrderByRelationAggregateInput
 }
@@ -254,6 +256,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
   orderStatusHistory?: Prisma.OrderStatusHistoryListRelationFilter
   settingsUpdates?: Prisma.StoreSettingsListRelationFilter
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsListRelationFilter
   auditEventsAuthored?: Prisma.AdminAuditEventListRelationFilter
   auditEventsTargeted?: Prisma.AdminAuditEventListRelationFilter
 }, "id" | "email">
@@ -301,6 +304,7 @@ export type UserCreateInput = {
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
@@ -318,6 +322,7 @@ export type UserUncheckedCreateInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
@@ -335,6 +340,7 @@ export type UserUpdateInput = {
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
@@ -352,6 +358,7 @@ export type UserUncheckedUpdateInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
@@ -530,6 +537,20 @@ export type UserUpdateOneRequiredWithoutSettingsUpdatesNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSettingsUpdatesInput, Prisma.UserUpdateWithoutSettingsUpdatesInput>, Prisma.UserUncheckedUpdateWithoutSettingsUpdatesInput>
 }
 
+export type UserCreateNestedOneWithoutSizeGuideUpdatesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedCreateWithoutSizeGuideUpdatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSizeGuideUpdatesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutSizeGuideUpdatesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedCreateWithoutSizeGuideUpdatesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutSizeGuideUpdatesInput
+  upsert?: Prisma.UserUpsertWithoutSizeGuideUpdatesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutSizeGuideUpdatesInput, Prisma.UserUpdateWithoutSizeGuideUpdatesInput>, Prisma.UserUncheckedUpdateWithoutSizeGuideUpdatesInput>
+}
+
 export type UserCreateWithoutAuditEventsAuthoredInput = {
   id?: string
   email: string
@@ -543,6 +564,7 @@ export type UserCreateWithoutAuditEventsAuthoredInput = {
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
 
@@ -559,6 +581,7 @@ export type UserUncheckedCreateWithoutAuditEventsAuthoredInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
 
@@ -580,6 +603,7 @@ export type UserCreateWithoutAuditEventsTargetedInput = {
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
 }
 
@@ -596,6 +620,7 @@ export type UserUncheckedCreateWithoutAuditEventsTargetedInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
 }
 
@@ -628,6 +653,7 @@ export type UserUpdateWithoutAuditEventsAuthoredInput = {
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
 
@@ -644,6 +670,7 @@ export type UserUncheckedUpdateWithoutAuditEventsAuthoredInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
 
@@ -671,6 +698,7 @@ export type UserUpdateWithoutAuditEventsTargetedInput = {
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
 }
 
@@ -687,6 +715,7 @@ export type UserUncheckedUpdateWithoutAuditEventsTargetedInput = {
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
 }
 
@@ -702,6 +731,7 @@ export type UserCreateWithoutInventoryMovementsInput = {
   updatedAt?: Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
@@ -718,6 +748,7 @@ export type UserUncheckedCreateWithoutInventoryMovementsInput = {
   updatedAt?: Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
@@ -750,6 +781,7 @@ export type UserUpdateWithoutInventoryMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
@@ -766,6 +798,7 @@ export type UserUncheckedUpdateWithoutInventoryMovementsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
@@ -782,6 +815,7 @@ export type UserCreateWithoutOrderStatusHistoryInput = {
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
@@ -798,6 +832,7 @@ export type UserUncheckedCreateWithoutOrderStatusHistoryInput = {
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
@@ -830,6 +865,7 @@ export type UserUpdateWithoutOrderStatusHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
@@ -846,6 +882,7 @@ export type UserUncheckedUpdateWithoutOrderStatusHistoryInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
@@ -862,6 +899,7 @@ export type UserCreateWithoutSettingsUpdatesInput = {
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
 }
@@ -878,6 +916,7 @@ export type UserUncheckedCreateWithoutSettingsUpdatesInput = {
   updatedAt?: Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
 }
@@ -910,6 +949,7 @@ export type UserUpdateWithoutSettingsUpdatesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
 }
@@ -926,6 +966,91 @@ export type UserUncheckedUpdateWithoutSettingsUpdatesInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
   orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  sizeGuideUpdates?: Prisma.SizeGuideSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
+}
+
+export type UserCreateWithoutSizeGuideUpdatesInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventCreateNestedManyWithoutTargetInput
+}
+
+export type UserUncheckedCreateWithoutSizeGuideUpdatesInput = {
+  id?: string
+  email: string
+  name: string
+  passwordHash: string
+  isActive?: boolean
+  passwordChangedAt?: Date | string
+  lastLoginAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutUserInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedCreateNestedManyWithoutUserInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedCreateNestedManyWithoutUpdatedByInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutActorInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUncheckedCreateNestedManyWithoutTargetInput
+}
+
+export type UserCreateOrConnectWithoutSizeGuideUpdatesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedCreateWithoutSizeGuideUpdatesInput>
+}
+
+export type UserUpsertWithoutSizeGuideUpdatesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedUpdateWithoutSizeGuideUpdatesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedCreateWithoutSizeGuideUpdatesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutSizeGuideUpdatesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutSizeGuideUpdatesInput, Prisma.UserUncheckedUpdateWithoutSizeGuideUpdatesInput>
+}
+
+export type UserUpdateWithoutSizeGuideUpdatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUpdateManyWithoutUpdatedByNestedInput
+  auditEventsAuthored?: Prisma.AdminAuditEventUpdateManyWithoutActorNestedInput
+  auditEventsTargeted?: Prisma.AdminAuditEventUpdateManyWithoutTargetNestedInput
+}
+
+export type UserUncheckedUpdateWithoutSizeGuideUpdatesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  passwordHash?: Prisma.StringFieldUpdateOperationsInput | string
+  isActive?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  passwordChangedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  lastLoginAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutUserNestedInput
+  orderStatusHistory?: Prisma.OrderStatusHistoryUncheckedUpdateManyWithoutUserNestedInput
+  settingsUpdates?: Prisma.StoreSettingsUncheckedUpdateManyWithoutUpdatedByNestedInput
   auditEventsAuthored?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutActorNestedInput
   auditEventsTargeted?: Prisma.AdminAuditEventUncheckedUpdateManyWithoutTargetNestedInput
 }
@@ -939,6 +1064,7 @@ export type UserCountOutputType = {
   inventoryMovements: number
   orderStatusHistory: number
   settingsUpdates: number
+  sizeGuideUpdates: number
   auditEventsAuthored: number
   auditEventsTargeted: number
 }
@@ -947,6 +1073,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   inventoryMovements?: boolean | UserCountOutputTypeCountInventoryMovementsArgs
   orderStatusHistory?: boolean | UserCountOutputTypeCountOrderStatusHistoryArgs
   settingsUpdates?: boolean | UserCountOutputTypeCountSettingsUpdatesArgs
+  sizeGuideUpdates?: boolean | UserCountOutputTypeCountSizeGuideUpdatesArgs
   auditEventsAuthored?: boolean | UserCountOutputTypeCountAuditEventsAuthoredArgs
   auditEventsTargeted?: boolean | UserCountOutputTypeCountAuditEventsTargetedArgs
 }
@@ -985,6 +1112,13 @@ export type UserCountOutputTypeCountSettingsUpdatesArgs<ExtArgs extends runtime.
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountSizeGuideUpdatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.SizeGuideSettingsWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountAuditEventsAuthoredArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.AdminAuditEventWhereInput
 }
@@ -1010,6 +1144,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   inventoryMovements?: boolean | Prisma.User$inventoryMovementsArgs<ExtArgs>
   orderStatusHistory?: boolean | Prisma.User$orderStatusHistoryArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  sizeGuideUpdates?: boolean | Prisma.User$sizeGuideUpdatesArgs<ExtArgs>
   auditEventsAuthored?: boolean | Prisma.User$auditEventsAuthoredArgs<ExtArgs>
   auditEventsTargeted?: boolean | Prisma.User$auditEventsTargetedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1056,6 +1191,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   inventoryMovements?: boolean | Prisma.User$inventoryMovementsArgs<ExtArgs>
   orderStatusHistory?: boolean | Prisma.User$orderStatusHistoryArgs<ExtArgs>
   settingsUpdates?: boolean | Prisma.User$settingsUpdatesArgs<ExtArgs>
+  sizeGuideUpdates?: boolean | Prisma.User$sizeGuideUpdatesArgs<ExtArgs>
   auditEventsAuthored?: boolean | Prisma.User$auditEventsAuthoredArgs<ExtArgs>
   auditEventsTargeted?: boolean | Prisma.User$auditEventsTargetedArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
@@ -1069,6 +1205,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
     orderStatusHistory: Prisma.$OrderStatusHistoryPayload<ExtArgs>[]
     settingsUpdates: Prisma.$StoreSettingsPayload<ExtArgs>[]
+    sizeGuideUpdates: Prisma.$SizeGuideSettingsPayload<ExtArgs>[]
     auditEventsAuthored: Prisma.$AdminAuditEventPayload<ExtArgs>[]
     auditEventsTargeted: Prisma.$AdminAuditEventPayload<ExtArgs>[]
   }
@@ -1479,6 +1616,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   inventoryMovements<T extends Prisma.User$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderStatusHistory<T extends Prisma.User$orderStatusHistoryArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$orderStatusHistoryArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderStatusHistoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   settingsUpdates<T extends Prisma.User$settingsUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$settingsUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$StoreSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  sizeGuideUpdates<T extends Prisma.User$sizeGuideUpdatesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$sizeGuideUpdatesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$SizeGuideSettingsPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEventsAuthored<T extends Prisma.User$auditEventsAuthoredArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsAuthoredArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminAuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   auditEventsTargeted<T extends Prisma.User$auditEventsTargetedArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$auditEventsTargetedArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AdminAuditEventPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
@@ -1981,6 +2119,30 @@ export type User$settingsUpdatesArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.StoreSettingsScalarFieldEnum | Prisma.StoreSettingsScalarFieldEnum[]
+}
+
+/**
+ * User.sizeGuideUpdates
+ */
+export type User$sizeGuideUpdatesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the SizeGuideSettings
+   */
+  select?: Prisma.SizeGuideSettingsSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the SizeGuideSettings
+   */
+  omit?: Prisma.SizeGuideSettingsOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.SizeGuideSettingsInclude<ExtArgs> | null
+  where?: Prisma.SizeGuideSettingsWhereInput
+  orderBy?: Prisma.SizeGuideSettingsOrderByWithRelationInput | Prisma.SizeGuideSettingsOrderByWithRelationInput[]
+  cursor?: Prisma.SizeGuideSettingsWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.SizeGuideSettingsScalarFieldEnum | Prisma.SizeGuideSettingsScalarFieldEnum[]
 }
 
 /**

@@ -3,14 +3,34 @@ import "server-only";
 import { Prisma, type OrderStatus } from "@/generated/prisma/client";
 import { getPrisma } from "@/lib/db/prisma";
 import { logger } from "@/lib/logger";
+import { changeStock, recordMovement } from "@/modules/persistence/inventory-service";
 import { withSerializableRetry } from "@/modules/persistence/transaction";
 import { orderIdSchema } from "@/modules/persistence/validation";
 
 class InvalidOrderTransitionError extends Error {}
 class OrderStockError extends Error {}
+class OrderVariantError extends Error {}
 
-function movementKey(orderId: string, productId: string, type: "ORDER_CONFIRMATION" | "ORDER_CANCELLATION") {
-  return `order:${orderId}:product:${productId}:${type}`;
+function movementKey(
+  orderId: string,
+  item: { productId: string; variantId: string | null },
+  type: "ORDER_CONFIRMATION" | "ORDER_CANCELLATION",
+) {
+  const variant = item.variantId ? `:variant:${item.variantId}` : "";
+  return `order:${orderId}:product:${item.productId}${variant}:${type}`;
+}
+
+/**
+ * La reposición vuelve a la variante vendida. Si esa variante ya no existe o el producto cambió de
+ * modalidad, las unidades vuelven al producto (saldo sin asignar) para que nadie las pierda.
+ */
+async function restockTarget(tx: Prisma.TransactionClient, item: { productId: string; variantId: string | null }) {
+  if (!item.variantId) return null;
+  const variant = await tx.productVariant.findUnique({
+    where: { id: item.variantId },
+    select: { archivedAt: true, product: { select: { hasVariants: true } } },
+  });
+  return variant && !variant.archivedAt && variant.product.hasVariants ? item.variantId : null;
 }
 
 async function appendStatus(
@@ -42,22 +62,22 @@ async function confirmOrder(rawOrderId: unknown, adminUserId: string, reason?: s
         if (transitioned.count !== 1) throw new InvalidOrderTransitionError("La orden cambió de estado");
 
         for (const item of order.items) {
-          const decremented = await tx.product.updateMany({
-            where: { id: item.productId, stockOnHand: { gte: item.quantity } },
-            data: { stockOnHand: { decrement: item.quantity } },
-          });
-          if (decremented.count !== 1) throw new OrderStockError(`Stock insuficiente para ${item.skuSnapshot}`);
-          const product = await tx.product.findUniqueOrThrow({ where: { id: item.productId } });
-          await tx.inventoryMovement.create({
-            data: {
-              productId: item.productId,
-              orderId,
-              userId: adminUserId,
-              type: "ORDER_CONFIRMATION",
-              quantityDelta: -item.quantity,
-              balanceAfter: product.stockOnHand,
-              idempotencyKey: movementKey(orderId, item.productId, "ORDER_CONFIRMATION"),
-            },
+          if (!item.variantId) {
+            // Pedido anterior a que el producto tuviera variantes: no se sabe qué combinación descontar.
+            const product = await tx.product.findUniqueOrThrow({ where: { id: item.productId }, select: { hasVariants: true } });
+            if (product.hasVariants) throw new OrderVariantError(`${item.nameSnapshot} ahora tiene variantes`);
+          }
+          const balanceAfter = await changeStock(tx, item, -item.quantity);
+          if (balanceAfter === null) throw new OrderStockError(`Stock insuficiente para ${item.skuSnapshot}`);
+          await recordMovement(tx, {
+            productId: item.productId,
+            variantId: item.variantId,
+            orderId,
+            userId: adminUserId,
+            type: "ORDER_CONFIRMATION",
+            quantityDelta: -item.quantity,
+            balanceAfter,
+            idempotencyKey: movementKey(orderId, item, "ORDER_CONFIRMATION"),
           });
         }
 
@@ -89,20 +109,18 @@ async function cancelOrder(rawOrderId: unknown, adminUserId: string, reason?: st
 
         if (previousStatus === "CONFIRMED") {
           for (const item of order.items) {
-            const product = await tx.product.update({
-              where: { id: item.productId },
-              data: { stockOnHand: { increment: item.quantity } },
-            });
-            await tx.inventoryMovement.create({
-              data: {
-                productId: item.productId,
-                orderId,
-                userId: adminUserId,
-                type: "ORDER_CANCELLATION",
-                quantityDelta: item.quantity,
-                balanceAfter: product.stockOnHand,
-                idempotencyKey: movementKey(orderId, item.productId, "ORDER_CANCELLATION"),
-              },
+            const variantId = await restockTarget(tx, item);
+            const balanceAfter = await changeStock(tx, { productId: item.productId, variantId }, item.quantity);
+            if (balanceAfter === null) throw new Error("No se pudo reponer el stock del pedido");
+            await recordMovement(tx, {
+              productId: item.productId,
+              variantId,
+              orderId,
+              userId: adminUserId,
+              type: "ORDER_CANCELLATION",
+              quantityDelta: item.quantity,
+              balanceAfter,
+              idempotencyKey: movementKey(orderId, item, "ORDER_CANCELLATION"),
             });
           }
         }
@@ -141,4 +159,4 @@ async function completeOrder(rawOrderId: unknown, adminUserId: string, reason?: 
   return result;
 }
 
-export { cancelOrder, completeOrder, confirmOrder, InvalidOrderTransitionError, OrderStockError };
+export { cancelOrder, completeOrder, confirmOrder, InvalidOrderTransitionError, OrderStockError, OrderVariantError };

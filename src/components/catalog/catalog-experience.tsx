@@ -1,263 +1,240 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { useDeferredValue, useMemo, useRef, useState } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 
 import { ProductGrid } from "@/components/catalog/product-grid";
+import { Swatch } from "@/components/catalog/swatch";
 import { EmptyState } from "@/components/feedback/empty-state";
 import { Button } from "@/components/ui/button";
 import { FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { materialCodeFromLabel, type Category, type Material, type Product } from "@/modules/catalog";
-
-type PriceRange = "all" | "under-3000" | "3000-4000" | "over-4000";
-type SortOrder = "featured" | "newest" | "price-asc" | "price-desc";
+import { Sheet } from "@/components/ui/sheet";
+import {
+  emptyFilters,
+  filterCatalog,
+  materialCodeFromLabel,
+  parseFilters,
+  serializeFilters,
+  type CatalogFacets,
+  type CatalogFilters,
+  type CatalogItem,
+  type SortOrder,
+} from "@/modules/catalog";
 
 type CatalogExperienceProps = {
-  products: Product[];
-  categories: Category[];
-  materials: Material[];
-  initialCategory?: string;
-  initialQuery?: string;
+  items: CatalogItem[];
+  facets: CatalogFacets;
+  /** Categoría o colección fija: la página ya define ese recorte. */
   lockCategory?: boolean;
-  initialMaterials?: Material[];
-  initialPrice?: PriceRange;
-  initialSort?: SortOrder;
-  initialAvailableOnly?: boolean;
 };
 
-function CatalogExperience({
-  products,
-  categories,
-  materials,
-  initialCategory = "all",
-  initialQuery = "",
-  lockCategory = false,
-  initialMaterials = [],
-  initialPrice = "all",
-  initialSort = "featured",
-  initialAvailableOnly = false,
-}: CatalogExperienceProps) {
-  const [query, setQuery] = useState(initialQuery);
-  const [category, setCategory] = useState(initialCategory);
-  const [selectedMaterials, setSelectedMaterials] = useState<Material[]>(initialMaterials);
-  const [priceRange, setPriceRange] = useState<PriceRange>(initialPrice);
-  const [sortOrder, setSortOrder] = useState<SortOrder>(initialSort);
-  const [availableOnly, setAvailableOnly] = useState(initialAvailableOnly);
-  const [showFilters, setShowFilters] = useState(false);
+const sortLabels: Record<SortOrder, string> = {
+  featured: "Destacados",
+  newest: "Más recientes",
+  "price-asc": "Menor precio",
+  "price-desc": "Mayor precio",
+};
 
-  const filteredProducts = useMemo(() => {
-    const normalizedQuery = query.trim().toLocaleLowerCase("es");
+function toggle<T>(list: T[], value: T) {
+  return list.includes(value) ? list.filter((item) => item !== value) : [...list, value];
+}
 
-    return [...products]
-      .filter((product) => category === "all" || product.categorySlug === category)
-      .filter(
-        (product) =>
-          !normalizedQuery ||
-          product.name.toLocaleLowerCase("es").includes(normalizedQuery) ||
-          product.description.toLocaleLowerCase("es").includes(normalizedQuery),
-      )
-      .filter(
-        (product) => selectedMaterials.length === 0 || selectedMaterials.includes(product.material),
-      )
-      .filter((product) => !availableOnly || product.availability === "available")
-      .filter((product) => {
-        const price = BigInt(product.priceMinor);
-        if (priceRange === "under-3000") return price < 300000n;
-        if (priceRange === "3000-4000") return price >= 300000n && price <= 400000n;
-        if (priceRange === "over-4000") return price > 400000n;
-        return true;
-      })
-      .sort((a, b) => {
-        if (sortOrder === "newest") return Number(b.isNew) - Number(a.isNew);
-        if (sortOrder === "price-asc") {
-          const difference = BigInt(a.priceMinor) - BigInt(b.priceMinor);
-          return difference < 0n ? -1 : difference > 0n ? 1 : 0;
-        }
-        if (sortOrder === "price-desc") {
-          const difference = BigInt(b.priceMinor) - BigInt(a.priceMinor);
-          return difference < 0n ? -1 : difference > 0n ? 1 : 0;
-        }
-        return Number(b.featured) - Number(a.featured);
-      });
-  }, [availableOnly, category, priceRange, products, query, selectedMaterials, sortOrder]);
+const checkRow = "flex min-h-11 cursor-pointer items-center gap-3 text-sm";
 
-  function toggleMaterial(material: Material) {
-    setSelectedMaterials((current) =>
-      current.includes(material) ? current.filter((item) => item !== material) : [...current, material],
-    );
+function CatalogExperience({ items, facets, lockCategory = false }: CatalogExperienceProps) {
+  const searchParams = useSearchParams();
+  const sheetRef = useRef<HTMLDialogElement>(null);
+  // La URL es la única fuente de los filtros: se comparten, sobreviven a recargar y vuelven con "atrás".
+  const filters = useMemo(() => {
+    const parsed = parseFilters(searchParams, facets.materials, materialCodeFromLabel);
+    return lockCategory ? { ...parsed, category: "" } : parsed;
+  }, [facets.materials, lockCategory, searchParams]);
+  const [query, setQuery] = useState(filters.query);
+  const [syncedQuery, setSyncedQuery] = useState(filters.query);
+  if (syncedQuery !== filters.query) {
+    setSyncedQuery(filters.query);
+    if (query.trim() !== filters.query) setQuery(filters.query);
   }
 
-  function clearFilters() {
+  const deferredFilters = useDeferredValue(filters);
+  const visibleItems = useMemo(() => filterCatalog(items, deferredFilters), [deferredFilters, items]);
+
+  function apply(changes: Partial<CatalogFilters>) {
+    // Lee la URL vigente: dos cambios seguidos no se pisan aunque React no haya vuelto a renderizar.
+    const current = parseFilters(new URLSearchParams(window.location.search), facets.materials, materialCodeFromLabel);
+    const search = serializeFilters({ ...current, ...changes }, materialCodeFromLabel);
+    window.history.replaceState(null, "", search ? `?${search}` : window.location.pathname);
+  }
+
+  function clear() {
     setQuery("");
-    if (!lockCategory) setCategory("all");
-    setSelectedMaterials([]);
-    setPriceRange("all");
-    setSortOrder("featured");
-    setAvailableOnly(false);
+    apply({ ...emptyFilters, sort: filters.sort });
   }
 
-  const catalogHref = useMemo(() => {
-    const params = new URLSearchParams();
-    if (query.trim()) params.set("q", query.trim());
-    if (category !== "all") params.set("categoria", category);
-    if (selectedMaterials.length) params.set("material", selectedMaterials.map(materialCodeFromLabel).join(","));
-    if (priceRange !== "all") params.set("precio", priceRange);
-    if (sortOrder !== "featured") params.set("orden", sortOrder);
-    if (availableOnly) params.set("disponibles", "1");
-    return `/catalogo${params.size ? `?${params.toString()}` : ""}`;
-  }, [availableOnly, category, priceRange, query, selectedMaterials, sortOrder]);
-
-  const filters = (
-    <div className="grid gap-7">
-      {!lockCategory ? (
-        <fieldset>
-          <legend className="text-sm font-bold">Categoría</legend>
-          <div className="mt-3 grid gap-2">
-            <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-panel px-2 hover:bg-muted">
-              <input
-                type="radio"
-                name="category"
-                value="all"
-                checked={category === "all"}
-                onChange={(event) => setCategory(event.target.value)}
-                className="size-4 accent-dark"
-              />
-              Todas
-            </label>
-            {categories.map((item) => (
-              <label
-                key={item.slug}
-                className="flex min-h-11 cursor-pointer items-center gap-3 rounded-panel px-2 hover:bg-muted"
-              >
-                <input
-                  type="radio"
-                  name="category"
-                  value={item.slug}
-                  checked={category === item.slug}
-                  onChange={(event) => setCategory(event.target.value)}
-                  className="size-4 accent-dark"
-                />
-                {item.name}
-              </label>
-            ))}
-          </div>
-        </fieldset>
-      ) : null}
-
-      <fieldset>
-        <legend className="text-sm font-bold">Material</legend>
-        <div className="mt-3 grid gap-2">
-          {materials.map((material) => (
-            <label
-              key={material}
-              className="flex min-h-11 cursor-pointer items-center gap-3 rounded-panel px-2 hover:bg-muted"
-            >
-              <input
-                type="checkbox"
-                checked={selectedMaterials.includes(material)}
-                onChange={() => toggleMaterial(material)}
-                className="size-4 rounded accent-dark"
-              />
-              {material}
-            </label>
-          ))}
-        </div>
-      </fieldset>
-
-      <div className="grid gap-2">
-        <FieldLabel htmlFor="price-filter">Precio</FieldLabel>
-        <select
-          id="price-filter"
-          value={priceRange}
-          onChange={(event) => setPriceRange(event.target.value as PriceRange)}
-          className="h-12 rounded-control border border-input bg-surface px-4 text-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-champagne/20"
-        >
-          <option value="all">Todos los precios</option>
-          <option value="under-3000">Menos de $ 3.000</option>
-          <option value="3000-4000">$ 3.000 a $ 4.000</option>
-          <option value="over-4000">Más de $ 4.000</option>
-        </select>
-      </div>
-
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 rounded-panel px-2 hover:bg-muted">
-        <input type="checkbox" checked={availableOnly} onChange={(event) => setAvailableOnly(event.target.checked)} className="size-4 rounded accent-dark" />
-        Sólo disponibles
-      </label>
-
-      <Button variant="ghost" onClick={clearFilters}>
-        <X aria-hidden="true" /> Limpiar filtros
-      </Button>
-      <Button asChild><a href={catalogHref}>Aplicar filtros</a></Button>
-    </div>
-  );
+  const categoryName = facets.categories.find((category) => category.slug === filters.category)?.name;
+  const activeChips: { label: string; remove: Partial<CatalogFilters> }[] = [
+    ...(filters.query ? [{ label: `“${filters.query}”`, remove: { query: "" } }] : []),
+    ...(categoryName ? [{ label: categoryName, remove: { category: "" } }] : []),
+    ...filters.materials.map((material) => ({ label: material, remove: { materials: filters.materials.filter((item) => item !== material) } })),
+    ...filters.sizes.map((size) => ({ label: `Talle ${size}`, remove: { sizes: filters.sizes.filter((item) => item !== size) } })),
+    ...filters.colors.map((color) => ({ label: color, remove: { colors: filters.colors.filter((item) => item !== color) } })),
+    ...(filters.minPrice ? [{ label: `Desde $ ${filters.minPrice}`, remove: { minPrice: "" } }] : []),
+    ...(filters.maxPrice ? [{ label: `Hasta $ ${filters.maxPrice}`, remove: { maxPrice: "" } }] : []),
+    ...(filters.availableOnly ? [{ label: "Disponibles", remove: { availableOnly: false } }] : []),
+  ];
+  const count = `${visibleItems.length} ${visibleItems.length === 1 ? "pieza" : "piezas"}`;
 
   return (
     <div>
-      <div className="grid gap-4 border-y border-border py-5 lg:grid-cols-[1fr_auto] lg:items-end">
-        <div className="grid gap-2">
-          <FieldLabel htmlFor="catalog-search">Buscar productos</FieldLabel>
-          <Input
-            id="catalog-search"
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Buscar por nombre o descripción"
-          />
-        </div>
-        <div className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-end gap-3 lg:w-auto">
-          <Button
-            variant="outline"
-            className="lg:hidden"
-            onClick={() => setShowFilters((current) => !current)}
-            aria-expanded={showFilters}
-            aria-controls="mobile-filters"
+      <div className="sticky top-[var(--header-height)] z-30 -mx-[var(--page-gutter)] flex items-center justify-between gap-3 border-y border-border bg-background px-[var(--page-gutter)]">
+        <button type="button" className="-ml-2 inline-flex min-h-13 items-center gap-2.5 px-2 text-sm" onClick={() => sheetRef.current?.showModal()}>
+          <SlidersHorizontal className="size-4 stroke-[1.4]" aria-hidden="true" />
+          Filtrar{activeChips.length ? ` (${activeChips.length})` : ""}
+        </button>
+        <p className="hidden text-sm text-muted-foreground sm:block" aria-live="polite">{count}</p>
+        <label className="flex min-h-13 items-center gap-1 text-sm">
+          <span className="sr-only sm:not-sr-only sm:text-muted-foreground">Ordenar</span>
+          <select
+            value={filters.sort}
+            onChange={(event) => apply({ sort: event.target.value as SortOrder })}
+            className="min-h-11 cursor-pointer bg-transparent px-1 text-base sm:text-sm"
           >
-            <SlidersHorizontal aria-hidden="true" /> Filtros
-          </Button>
-          <div className="grid min-w-0 gap-2 lg:min-w-48">
-            <FieldLabel htmlFor="sort-order">Ordenar</FieldLabel>
-            <select
-              id="sort-order"
-              value={sortOrder}
-              onChange={(event) => setSortOrder(event.target.value as SortOrder)}
-              className="h-12 min-w-0 w-full rounded-control border border-input bg-surface px-4 text-sm focus-visible:border-ring focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-champagne/20"
-            >
-              <option value="featured">Destacados</option>
-              <option value="newest">Nuevos ingresos</option>
-              <option value="price-asc">Menor precio</option>
-              <option value="price-desc">Mayor precio</option>
-            </select>
+            {Object.entries(sortLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+        </label>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-4">
+        <p className="mr-2 text-sm text-muted-foreground sm:hidden">{count}</p>
+        {activeChips.map((chip) => (
+          <button
+            key={chip.label}
+            type="button"
+            onClick={() => { if ("query" in chip.remove) setQuery(""); apply(chip.remove); }}
+            aria-label={`Quitar filtro ${chip.label}`}
+            className="inline-flex min-h-11 items-center gap-2 border border-border px-3 text-sm transition-colors hover:border-foreground"
+          >
+            {chip.label}
+            <X className="size-3.5 stroke-[1.4]" aria-hidden="true" />
+          </button>
+        ))}
+        {activeChips.length ? <button type="button" onClick={clear} className="link-underline min-h-11 px-2 text-sm">Limpiar filtros</button> : null}
+      </div>
+
+      <div className="pt-2 sm:pt-4">
+        {visibleItems.length ? (
+          <ProductGrid items={visibleItems} priorityCount={4} />
+        ) : items.length ? (
+          <EmptyState
+            title="No encontramos piezas con esos filtros"
+            description="Probá quitando alguno o buscando con otra palabra."
+            action={<Button variant="outline" onClick={clear}>Limpiar filtros</Button>}
+          />
+        ) : (
+          <EmptyState title="Todavía no hay piezas publicadas acá" description="Mientras tanto podés recorrer el resto del catálogo." />
+        )}
+      </div>
+
+      <Sheet
+        ref={sheetRef}
+        side="left"
+        title="Filtrar"
+        footer={
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="outline" size="lg" className="px-3" onClick={clear}>Limpiar</Button>
+            <Button size="lg" className="px-3" onClick={() => sheetRef.current?.close()}>Ver {count}</Button>
           </div>
-        </div>
-      </div>
-
-      {showFilters ? (
-        <div id="mobile-filters" className="border-b border-border py-6 lg:hidden">
-          {filters}
-        </div>
-      ) : null}
-
-      <div className="mt-10 grid gap-10 lg:grid-cols-[15rem_minmax(0,1fr)]">
-        <aside className="hidden lg:block" aria-label="Filtros del catálogo">
-          <div className="sticky top-28">{filters}</div>
-        </aside>
-
-        <div>
-          <p className="mb-6 text-sm text-muted-foreground" aria-live="polite">
-            {filteredProducts.length} {filteredProducts.length === 1 ? "resultado" : "resultados"}
-          </p>
-          {filteredProducts.length > 0 ? (
-            <ProductGrid products={filteredProducts} className="lg:grid-cols-3" />
-          ) : (
-            <EmptyState
-              title="No encontramos resultados"
-              description="Probá con otra búsqueda o limpiá los filtros para volver a ver las piezas."
-              action={<Button onClick={clearFilters}>Limpiar filtros</Button>}
+        }
+      >
+        <div className="grid gap-9">
+          <div className="grid gap-2">
+            <FieldLabel htmlFor="catalog-search">Buscar productos</FieldLabel>
+            <Input
+              id="catalog-search"
+              type="search"
+              value={query}
+              onChange={(event) => { setQuery(event.target.value); apply({ query: event.target.value }); }}
+              placeholder="Nombre o descripción"
             />
-          )}
+          </div>
+
+          {!lockCategory && facets.categories.length > 1 ? (
+            <fieldset>
+              <legend className="text-sm font-semibold">Categoría</legend>
+              <div className="mt-2 grid grid-cols-2 gap-x-4">
+                {[{ slug: "", name: "Todas" }, ...facets.categories].map((category) => (
+                  <label key={category.slug} className={checkRow}>
+                    <input type="radio" name="categoria" checked={filters.category === category.slug} onChange={() => apply({ category: category.slug })} className="size-4 accent-dark" />
+                    {category.name}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {facets.sizes.length ? (
+            <fieldset>
+              <legend className="text-sm font-semibold">Talle de anillo</legend>
+              <div className="mt-3 flex flex-wrap gap-2">
+                {facets.sizes.map((size) => (
+                  <label key={size} className="relative cursor-pointer">
+                    <input type="checkbox" checked={filters.sizes.includes(size)} onChange={() => apply({ sizes: toggle(filters.sizes, size) })} className="peer absolute inset-0 size-full cursor-pointer opacity-0" />
+                    <span className="grid h-11 min-w-11 place-items-center rounded-full border border-input px-3 text-sm tabular-nums peer-checked:border-dark peer-checked:bg-dark peer-checked:text-dark-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">{size}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {facets.colors.length ? (
+            <fieldset>
+              <legend className="text-sm font-semibold">Piedra y color</legend>
+              <div className="mt-2 grid grid-cols-2 gap-x-4">
+                {facets.colors.map((color) => (
+                  <label key={color.label} className={checkRow}>
+                    <input type="checkbox" checked={filters.colors.includes(color.label)} onChange={() => apply({ colors: toggle(filters.colors, color.label) })} className="size-4 shrink-0 accent-dark" />
+                    <Swatch {...color} className="size-5 shrink-0" />
+                    {color.label}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          {facets.materials.length > 1 ? (
+            <fieldset>
+              <legend className="text-sm font-semibold">Material</legend>
+              <div className="mt-2 grid grid-cols-2 gap-x-4">
+                {facets.materials.map((material) => (
+                  <label key={material} className={checkRow}>
+                    <input type="checkbox" checked={filters.materials.includes(material)} onChange={() => apply({ materials: toggle(filters.materials, material) })} className="size-4 accent-dark" />
+                    {material}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          ) : null}
+
+          <fieldset>
+            <legend className="text-sm font-semibold">Precio en pesos</legend>
+            <div className="mt-3 grid grid-cols-2 gap-3">
+              {([["minPrice", "Desde"], ["maxPrice", "Hasta"]] as const).map(([key, label]) => (
+                <label key={key} className="grid gap-1 text-sm text-muted-foreground">
+                  {label}
+                  <Input type="text" inputMode="numeric" value={filters[key]} onChange={(event) => apply({ [key]: event.target.value.replace(/\D/g, "").slice(0, 9) })} />
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <label className={checkRow}>
+            <input type="checkbox" checked={filters.availableOnly} onChange={(event) => apply({ availableOnly: event.target.checked })} className="size-4 accent-dark" />
+            Sólo disponibles
+          </label>
         </div>
-      </div>
+      </Sheet>
     </div>
   );
 }

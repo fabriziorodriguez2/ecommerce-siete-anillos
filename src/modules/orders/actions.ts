@@ -15,14 +15,19 @@ async function createOrderRequestAction(
   _state: OrderRequestActionState,
   formData: FormData,
 ): Promise<OrderRequestActionState> {
+  const field = (name: string) => {
+    const value = formData.get(name);
+    return typeof value === "string" ? value.slice(0, 240) : "";
+  };
+  const values = { customerName: field("customerName"), customerPhone: field("customerPhone"), customerAddress: field("customerAddress") };
   try {
     const requestHeaders = await headers();
     const ip = clientIpFromHeaders(requestHeaders);
     await consumePublicOrderRateLimit(securityKey("public-order", ip, getServerEnv().AUTH_SECRET));
   } catch (error: unknown) {
-    if (error instanceof PublicRateLimitError) return { error: error.message };
+    if (error instanceof PublicRateLimitError) return { error: error.message, values };
     logger.error("public_order_rate_limit_failed", { outcome: "unexpected_error" });
-    return { error: "No pudimos validar la solicitud. Intentá nuevamente." };
+    return { error: "No pudimos validar la solicitud. Intentá nuevamente.", values };
   }
 
   let items: unknown;
@@ -30,7 +35,7 @@ async function createOrderRequestAction(
     const rawItems = formData.get("items");
     items = JSON.parse(typeof rawItems === "string" ? rawItems : "null") as unknown;
   } catch {
-    return { error: "El carrito no tiene un formato válido." };
+    return { error: "El carrito no tiene un formato válido.", values };
   }
 
   try {
@@ -48,19 +53,20 @@ async function createOrderRequestAction(
     if (error instanceof z.ZodError) {
       const fieldErrors: NonNullable<OrderRequestActionState["fieldErrors"]> = {};
       for (const issue of error.issues) {
-        const field = issue.path[0];
-        if (field === "customerName" || field === "customerPhone" || field === "customerAddress" || field === "items") {
-          fieldErrors[field] = [...(fieldErrors[field] ?? []), issue.message];
+        const key = issue.path[0];
+        if (key === "customerName" || key === "customerPhone" || key === "customerAddress" || key === "items") {
+          fieldErrors[key] = [...(fieldErrors[key] ?? []), issue.message];
         }
       }
       return {
         error: "Revisá los datos y el contenido del carrito.",
         fieldErrors,
+        values,
       };
     }
-    if (error instanceof OrderRequestError) return { error: error.message };
+    if (error instanceof OrderRequestError) return { error: error.message, values };
     logger.error("public_order_request_failed", { outcome: "unexpected_error" });
-    return { error: "No pudimos registrar la solicitud. Intentá nuevamente." };
+    return { error: "No pudimos registrar la solicitud. Intentá nuevamente.", values };
   }
 }
 

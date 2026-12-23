@@ -5,22 +5,20 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex min-h-11 shrink-0 items-center justify-center gap-2 rounded-control px-5 text-sm font-semibold tracking-[-0.01em] transition-[background-color,color,border-color,box-shadow,transform] duration-200 disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0",
+  "inline-flex min-h-11 shrink-0 cursor-pointer items-center justify-center gap-2 rounded-control px-5 text-sm font-medium tracking-[0.01em] transition-[background-color,color,border-color] duration-200 disabled:pointer-events-none disabled:opacity-45 aria-invalid:border-destructive aria-invalid:ring-2 aria-invalid:ring-destructive/20 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 [&_svg]:stroke-[1.5]",
   {
     variants: {
       variant: {
-        default: "bg-dark text-dark-foreground shadow-soft hover:bg-foreground active:translate-y-px",
-        secondary:
-          "bg-champagne-soft text-champagne-foreground hover:bg-champagne/45 active:translate-y-px",
-        outline:
-          "border border-border bg-surface text-foreground shadow-soft hover:border-champagne hover:bg-champagne-soft/45",
+        default: "bg-dark text-dark-foreground hover:bg-dark/85",
+        secondary: "bg-champagne-soft text-champagne-foreground hover:bg-champagne/45",
+        outline: "border border-foreground/30 bg-transparent text-foreground hover:border-foreground",
         ghost: "text-foreground hover:bg-muted",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
       },
       size: {
         default: "h-11",
         sm: "h-11 px-4 text-sm",
-        lg: "h-12 px-6 text-base",
+        lg: "h-13 px-8 text-[0.9375rem]",
         icon: "size-11 p-0",
       },
     },

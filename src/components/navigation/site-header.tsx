@@ -1,9 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import { LogIn, Menu, Search, ShoppingBag } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { useRef } from "react";
+import { Menu, Search, ShoppingBag } from "lucide-react";
 
 import { Wordmark } from "@/components/brand/wordmark";
+import { ProductSearch } from "@/components/catalog/product-search";
 import { Container } from "@/components/layout/container";
-import { Button } from "@/components/ui/button";
+import { Sheet } from "@/components/ui/sheet";
 
 type NavigationItem = {
   label: string;
@@ -11,106 +16,100 @@ type NavigationItem = {
 };
 
 type SiteHeaderProps = {
+  /** Categorías y colecciones: se ven en la barra y encabezan el menú. */
   items: NavigationItem[];
+  secondaryItems: NavigationItem[];
   cartCount?: number;
-  searchHref?: string;
-  cartHref?: string;
 };
 
-function NavigationLinks({ items, mobile = false }: { items: NavigationItem[]; mobile?: boolean }) {
+const iconButton = "grid size-11 place-items-center transition-colors hover:bg-muted";
+
+function SiteHeader({ items, secondaryItems, cartCount = 0 }: SiteHeaderProps) {
+  const menuRef = useRef<HTMLDialogElement>(null);
+  const searchRef = useRef<HTMLDialogElement>(null);
+  const pathname = usePathname();
+  const closeMenu = () => menuRef.current?.close();
+  const currentPage = (href: string) => (pathname === href ? "page" : undefined);
+
   return (
-    <nav aria-label={mobile ? "Navegación móvil" : "Navegación principal"}>
-      <ul className={mobile ? "grid gap-1 py-3" : "flex items-center gap-1"}>
-        {items.map((item) => (
-          <li key={item.href}>
-            <Link
-              href={item.href}
-              className={
-                mobile
-                  ? "flex min-h-11 items-center rounded-panel px-4 text-sm font-semibold hover:bg-muted"
-                  : "inline-flex min-h-11 items-center px-4 text-[0.75rem] font-bold uppercase tracking-[0.11em] text-muted-foreground transition-colors hover:text-foreground"
-              }
-            >
-              {item.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
+    <header className="sticky top-0 z-40 border-b border-border bg-background">
+      <Container className="grid h-[var(--header-height)] grid-cols-[1fr_auto_1fr] items-center gap-3">
+        <div className="flex min-w-0 items-center">
+          <button type="button" className={`${iconButton} -ml-2.5 lg:hidden`} aria-label="Abrir menú" onClick={() => menuRef.current?.showModal()}>
+            <Menu className="size-5 stroke-[1.4]" aria-hidden="true" />
+          </button>
+          <nav aria-label="Navegación principal" className="hidden min-w-0 lg:block">
+            {/* Los enlaces que no entran en una línea quedan recortados; el menú completo está en el pie. */}
+            <ul className="-ml-3 flex h-11 flex-wrap overflow-hidden">
+              {items.map((item) => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    aria-current={currentPage(item.href)}
+                    className="inline-flex min-h-11 items-center px-3 text-[0.8125rem] text-foreground/80 underline-offset-8 transition-colors hover:text-foreground aria-[current=page]:text-foreground aria-[current=page]:underline aria-[current=page]:decoration-champagne focus-visible:outline-offset-[-2px]"
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
 
-function SiteHeader({
-  items,
-  cartCount = 0,
-  searchHref = "#buscar",
-  cartHref = "#carrito",
-}: SiteHeaderProps) {
-  return (
-    <header className="sticky top-0 z-40 border-b border-border/70 bg-background/92 backdrop-blur-xl">
-      <Container className="max-w-[88rem]">
-        <div className="flex min-h-[4.5rem] items-center justify-between gap-3 lg:min-h-20">
-          <Wordmark />
+        <Wordmark />
 
-          <div className="hidden lg:block">
-            <NavigationLinks items={items} />
-          </div>
-
-          <div className="flex items-center gap-1">
-            <Button variant="outline" size="sm" asChild className="hidden lg:inline-flex">
-              <Link href="/admin/login">
-                <LogIn aria-hidden="true" /> Ingresar
-              </Link>
-            </Button>
-            <Button
-              variant="ghost"
-              size="icon"
-              asChild
-              className="hidden min-[380px]:inline-flex"
-            >
-              <Link href={searchHref} aria-label="Buscar">
-                <Search aria-hidden="true" />
-              </Link>
-            </Button>
-            <Button variant="ghost" size="icon" asChild>
-              <Link href={cartHref} aria-label={`Carrito, ${cartCount} productos`}>
-                <span className="relative">
-                  <ShoppingBag aria-hidden="true" />
-                  {cartCount > 0 ? (
-                    <span className="absolute -right-2.5 -top-2.5 grid min-h-4 min-w-4 place-items-center rounded-full bg-dark px-1 text-[0.625rem] font-bold leading-4 text-dark-foreground">
-                      {cartCount > 99 ? "99+" : cartCount}
-                    </span>
-                  ) : null}
+        <div className="-mr-2.5 flex items-center justify-end">
+          <button type="button" className={iconButton} aria-label="Buscar" onClick={() => searchRef.current?.showModal()}>
+            <Search className="size-5 stroke-[1.4]" aria-hidden="true" />
+          </button>
+          <Link href="/carrito" className={iconButton} aria-label={`Carrito, ${cartCount} ${cartCount === 1 ? "pieza" : "piezas"}`}>
+            <span className="relative">
+              <ShoppingBag className="size-5 stroke-[1.4]" aria-hidden="true" />
+              {cartCount > 0 ? (
+                <span className="absolute -right-2 -top-2 grid min-h-4 min-w-4 place-items-center rounded-full bg-dark px-1 text-[0.625rem] font-semibold leading-4 text-dark-foreground">
+                  {cartCount > 99 ? "99+" : cartCount}
                 </span>
-              </Link>
-            </Button>
-
-            <details className="group relative lg:hidden">
-              <summary className="flex size-11 cursor-pointer list-none items-center justify-center rounded-control text-foreground transition-colors hover:bg-muted focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring [&::-webkit-details-marker]:hidden">
-                <Menu className="size-5" aria-hidden="true" />
-                <span className="sr-only">Abrir navegación</span>
-              </summary>
-              <div className="absolute right-0 top-[calc(100%+0.5rem)] w-[min(20rem,calc(100vw-2rem))] rounded-card border border-border bg-surface p-2 shadow-lifted">
-                <Link
-                  href={searchHref}
-                  className="flex min-h-11 items-center gap-3 rounded-panel px-4 text-sm font-semibold hover:bg-muted min-[380px]:hidden"
-                >
-                  <Search className="size-4" aria-hidden="true" />
-                  Buscar
-                </Link>
-                <NavigationLinks items={items} mobile />
-                <div className="border-t border-border p-2 pt-3">
-                  <Button asChild className="w-full">
-                    <Link href="/admin/login">
-                      <LogIn aria-hidden="true" /> Ingresar como administrador
-                    </Link>
-                  </Button>
-                </div>
-              </div>
-            </details>
-          </div>
+              ) : null}
+            </span>
+          </Link>
         </div>
       </Container>
+
+      <Sheet ref={menuRef} side="left" title="Menú">
+        <nav aria-label="Menú">
+          <ul className="border-b border-border pb-4">
+            {items.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={closeMenu} aria-current={currentPage(item.href)} className="text-title flex min-h-13 items-center text-[1.75rem] aria-[current=page]:text-ring">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <ul className="pt-4">
+            {secondaryItems.map((item) => (
+              <li key={item.href}>
+                <Link href={item.href} onClick={closeMenu} aria-current={currentPage(item.href)} className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground aria-[current=page]:text-foreground">
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </Sheet>
+
+      <Sheet ref={searchRef} side="right" title="Buscar">
+        <ProductSearch onSearch={() => searchRef.current?.close()} />
+        <ul className="mt-8" aria-label="Categorías">
+          {items.map((item) => (
+            <li key={item.href}>
+              <Link href={item.href} onClick={() => searchRef.current?.close()} className="flex min-h-11 items-center text-sm text-muted-foreground hover:text-foreground">
+                {item.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Sheet>
     </header>
   );
 }

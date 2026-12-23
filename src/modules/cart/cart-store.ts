@@ -3,6 +3,11 @@ import type { CartItem } from "./types";
 const STORAGE_KEY = "siete-anillos-cart-v2";
 const EMPTY_CART: CartItem[] = [];
 
+/** Dos variantes del mismo producto son líneas distintas. */
+export function cartLineKey(item: Pick<CartItem, "productId" | "variantId">) {
+  return item.variantId ? `${item.productId}:${item.variantId}` : item.productId;
+}
+
 let items: CartItem[] = EMPTY_CART;
 let loaded = false;
 const listeners = new Set<() => void>();
@@ -13,6 +18,7 @@ function isCartItem(value: unknown): value is CartItem {
   const candidate = value as Record<string, unknown>;
   return (
     typeof candidate.productId === "string" &&
+    (candidate.variantId === undefined || typeof candidate.variantId === "string") &&
     typeof candidate.quantity === "number" &&
     Number.isInteger(candidate.quantity) &&
     candidate.quantity > 0 &&
@@ -37,8 +43,10 @@ function readStorage() {
 function emit(nextItems: CartItem[]) {
   items = nextItems;
 
-  if (typeof window !== "undefined") {
+  try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+  } catch {
+    // Sin almacenamiento (navegación privada, cuota llena) el carrito sigue vivo en esta visita.
   }
 
   listeners.forEach((listener) => listener());
@@ -74,28 +82,24 @@ export const cartStore = {
   getServerSnapshot() {
     return EMPTY_CART;
   },
-  add(productId: string, quantity = 1) {
-    const existing = items.find((item) => item.productId === productId);
-    const nextQuantity = Math.min(99, (existing?.quantity ?? 0) + quantity);
-    const nextItems = existing
-      ? items.map((item) => (item.productId === productId ? { ...item, quantity: nextQuantity } : item))
-      : [...items, { productId, quantity: Math.max(1, Math.min(99, quantity)) }];
-    emit(nextItems);
-  },
-  update(productId: string, quantity: number) {
-    if (quantity <= 0) {
-      emit(items.filter((item) => item.productId !== productId));
-      return;
-    }
-
+  add(productId: string, quantity = 1, variantId?: string) {
+    const added: CartItem = { productId, quantity: Math.max(1, Math.min(99, quantity)), ...(variantId ? { variantId } : {}) };
+    const key = cartLineKey(added);
     emit(
-      items.map((item) =>
-        item.productId === productId ? { ...item, quantity: Math.min(99, quantity) } : item,
-      ),
+      items.some((item) => cartLineKey(item) === key)
+        ? items.map((item) => (cartLineKey(item) === key ? { ...item, quantity: Math.min(99, item.quantity + quantity) } : item))
+        : [...items, added],
     );
   },
-  remove(productId: string) {
-    emit(items.filter((item) => item.productId !== productId));
+  update(lineKey: string, quantity: number) {
+    if (quantity <= 0) {
+      cartStore.remove(lineKey);
+      return;
+    }
+    emit(items.map((item) => (cartLineKey(item) === lineKey ? { ...item, quantity: Math.min(99, quantity) } : item)));
+  },
+  remove(lineKey: string) {
+    emit(items.filter((item) => cartLineKey(item) !== lineKey));
   },
   clear() {
     emit(EMPTY_CART);

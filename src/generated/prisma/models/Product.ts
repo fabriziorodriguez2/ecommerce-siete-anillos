@@ -28,25 +28,32 @@ export type AggregateProduct = {
 
 export type ProductAvgAggregateOutputType = {
   priceMinor: number | null
+  compareAtPriceMinor: number | null
   stockOnHand: number | null
 }
 
 export type ProductSumAggregateOutputType = {
   priceMinor: bigint | null
+  compareAtPriceMinor: bigint | null
   stockOnHand: number | null
 }
 
 export type ProductMinAggregateOutputType = {
   id: string | null
   categoryId: string | null
+  collectionId: string | null
   sku: string | null
   name: string | null
   slug: string | null
   description: string | null
   material: $Enums.ProductMaterial | null
   priceMinor: bigint | null
+  compareAtPriceMinor: bigint | null
   currency: string | null
   stockOnHand: number | null
+  hasVariants: boolean | null
+  inquiryEnabled: boolean | null
+  inquiryMessage: string | null
   status: $Enums.ProductStatus | null
   isFeatured: boolean | null
   createdAt: Date | null
@@ -56,14 +63,19 @@ export type ProductMinAggregateOutputType = {
 export type ProductMaxAggregateOutputType = {
   id: string | null
   categoryId: string | null
+  collectionId: string | null
   sku: string | null
   name: string | null
   slug: string | null
   description: string | null
   material: $Enums.ProductMaterial | null
   priceMinor: bigint | null
+  compareAtPriceMinor: bigint | null
   currency: string | null
   stockOnHand: number | null
+  hasVariants: boolean | null
+  inquiryEnabled: boolean | null
+  inquiryMessage: string | null
   status: $Enums.ProductStatus | null
   isFeatured: boolean | null
   createdAt: Date | null
@@ -73,14 +85,19 @@ export type ProductMaxAggregateOutputType = {
 export type ProductCountAggregateOutputType = {
   id: number
   categoryId: number
+  collectionId: number
   sku: number
   name: number
   slug: number
   description: number
   material: number
   priceMinor: number
+  compareAtPriceMinor: number
   currency: number
   stockOnHand: number
+  hasVariants: number
+  inquiryEnabled: number
+  inquiryMessage: number
   status: number
   isFeatured: number
   createdAt: number
@@ -91,25 +108,32 @@ export type ProductCountAggregateOutputType = {
 
 export type ProductAvgAggregateInputType = {
   priceMinor?: true
+  compareAtPriceMinor?: true
   stockOnHand?: true
 }
 
 export type ProductSumAggregateInputType = {
   priceMinor?: true
+  compareAtPriceMinor?: true
   stockOnHand?: true
 }
 
 export type ProductMinAggregateInputType = {
   id?: true
   categoryId?: true
+  collectionId?: true
   sku?: true
   name?: true
   slug?: true
   description?: true
   material?: true
   priceMinor?: true
+  compareAtPriceMinor?: true
   currency?: true
   stockOnHand?: true
+  hasVariants?: true
+  inquiryEnabled?: true
+  inquiryMessage?: true
   status?: true
   isFeatured?: true
   createdAt?: true
@@ -119,14 +143,19 @@ export type ProductMinAggregateInputType = {
 export type ProductMaxAggregateInputType = {
   id?: true
   categoryId?: true
+  collectionId?: true
   sku?: true
   name?: true
   slug?: true
   description?: true
   material?: true
   priceMinor?: true
+  compareAtPriceMinor?: true
   currency?: true
   stockOnHand?: true
+  hasVariants?: true
+  inquiryEnabled?: true
+  inquiryMessage?: true
   status?: true
   isFeatured?: true
   createdAt?: true
@@ -136,14 +165,19 @@ export type ProductMaxAggregateInputType = {
 export type ProductCountAggregateInputType = {
   id?: true
   categoryId?: true
+  collectionId?: true
   sku?: true
   name?: true
   slug?: true
   description?: true
   material?: true
   priceMinor?: true
+  compareAtPriceMinor?: true
   currency?: true
   stockOnHand?: true
+  hasVariants?: true
+  inquiryEnabled?: true
+  inquiryMessage?: true
   status?: true
   isFeatured?: true
   createdAt?: true
@@ -240,14 +274,19 @@ export type ProductGroupByArgs<ExtArgs extends runtime.Types.Extensions.Internal
 export type ProductGroupByOutputType = {
   id: string
   categoryId: string
+  collectionId: string | null
   sku: string
   name: string
   slug: string
   description: string
   material: $Enums.ProductMaterial
   priceMinor: bigint
+  compareAtPriceMinor: bigint | null
   currency: string
   stockOnHand: number
+  hasVariants: boolean
+  inquiryEnabled: boolean
+  inquiryMessage: string | null
   status: $Enums.ProductStatus
   isFeatured: boolean
   createdAt: Date
@@ -280,19 +319,27 @@ export type ProductWhereInput = {
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   id?: Prisma.UuidFilter<"Product"> | string
   categoryId?: Prisma.UuidFilter<"Product"> | string
+  collectionId?: Prisma.UuidNullableFilter<"Product"> | string | null
   sku?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   slug?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   material?: Prisma.EnumProductMaterialFilter<"Product"> | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFilter<"Product"> | bigint | number
+  compareAtPriceMinor?: Prisma.BigIntNullableFilter<"Product"> | bigint | number | null
   currency?: Prisma.StringFilter<"Product"> | string
   stockOnHand?: Prisma.IntFilter<"Product"> | number
+  hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryEnabled?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryMessage?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  collection?: Prisma.XOR<Prisma.CollectionNullableScalarRelationFilter, Prisma.CollectionWhereInput> | null
+  options?: Prisma.ProductOptionListRelationFilter
+  variants?: Prisma.ProductVariantListRelationFilter
   images?: Prisma.ProductImageListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -301,19 +348,27 @@ export type ProductWhereInput = {
 export type ProductOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  collectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   material?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
+  hasVariants?: Prisma.SortOrder
+  inquiryEnabled?: Prisma.SortOrder
+  inquiryMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   category?: Prisma.CategoryOrderByWithRelationInput
+  collection?: Prisma.CollectionOrderByWithRelationInput
+  options?: Prisma.ProductOptionOrderByRelationAggregateInput
+  variants?: Prisma.ProductVariantOrderByRelationAggregateInput
   images?: Prisma.ProductImageOrderByRelationAggregateInput
   orderItems?: Prisma.OrderItemOrderByRelationAggregateInput
   inventoryMovements?: Prisma.InventoryMovementOrderByRelationAggregateInput
@@ -327,17 +382,25 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
   OR?: Prisma.ProductWhereInput[]
   NOT?: Prisma.ProductWhereInput | Prisma.ProductWhereInput[]
   categoryId?: Prisma.UuidFilter<"Product"> | string
+  collectionId?: Prisma.UuidNullableFilter<"Product"> | string | null
   name?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   material?: Prisma.EnumProductMaterialFilter<"Product"> | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFilter<"Product"> | bigint | number
+  compareAtPriceMinor?: Prisma.BigIntNullableFilter<"Product"> | bigint | number | null
   currency?: Prisma.StringFilter<"Product"> | string
   stockOnHand?: Prisma.IntFilter<"Product"> | number
+  hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryEnabled?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryMessage?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   category?: Prisma.XOR<Prisma.CategoryScalarRelationFilter, Prisma.CategoryWhereInput>
+  collection?: Prisma.XOR<Prisma.CollectionNullableScalarRelationFilter, Prisma.CollectionWhereInput> | null
+  options?: Prisma.ProductOptionListRelationFilter
+  variants?: Prisma.ProductVariantListRelationFilter
   images?: Prisma.ProductImageListRelationFilter
   orderItems?: Prisma.OrderItemListRelationFilter
   inventoryMovements?: Prisma.InventoryMovementListRelationFilter
@@ -346,14 +409,19 @@ export type ProductWhereUniqueInput = Prisma.AtLeast<{
 export type ProductOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  collectionId?: Prisma.SortOrderInput | Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   material?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrderInput | Prisma.SortOrder
   currency?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
+  hasVariants?: Prisma.SortOrder
+  inquiryEnabled?: Prisma.SortOrder
+  inquiryMessage?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -371,14 +439,19 @@ export type ProductScalarWhereWithAggregatesInput = {
   NOT?: Prisma.ProductScalarWhereWithAggregatesInput | Prisma.ProductScalarWhereWithAggregatesInput[]
   id?: Prisma.UuidWithAggregatesFilter<"Product"> | string
   categoryId?: Prisma.UuidWithAggregatesFilter<"Product"> | string
+  collectionId?: Prisma.UuidNullableWithAggregatesFilter<"Product"> | string | null
   sku?: Prisma.StringWithAggregatesFilter<"Product"> | string
   name?: Prisma.StringWithAggregatesFilter<"Product"> | string
   slug?: Prisma.StringWithAggregatesFilter<"Product"> | string
   description?: Prisma.StringWithAggregatesFilter<"Product"> | string
   material?: Prisma.EnumProductMaterialWithAggregatesFilter<"Product"> | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntWithAggregatesFilter<"Product"> | bigint | number
+  compareAtPriceMinor?: Prisma.BigIntNullableWithAggregatesFilter<"Product"> | bigint | number | null
   currency?: Prisma.StringWithAggregatesFilter<"Product"> | string
   stockOnHand?: Prisma.IntWithAggregatesFilter<"Product"> | number
+  hasVariants?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  inquiryEnabled?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
+  inquiryMessage?: Prisma.StringNullableWithAggregatesFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusWithAggregatesFilter<"Product"> | $Enums.ProductStatus
   isFeatured?: Prisma.BoolWithAggregatesFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Product"> | Date | string
@@ -393,13 +466,20 @@ export type ProductCreateInput = {
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -408,18 +488,25 @@ export type ProductCreateInput = {
 export type ProductUncheckedCreateInput = {
   id?: string
   categoryId: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
@@ -433,13 +520,20 @@ export type ProductUpdateInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -448,18 +542,25 @@ export type ProductUpdateInput = {
 export type ProductUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
@@ -468,14 +569,19 @@ export type ProductUncheckedUpdateInput = {
 export type ProductCreateManyInput = {
   id?: string
   categoryId: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
@@ -490,8 +596,12 @@ export type ProductUpdateManyMutationInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -501,14 +611,19 @@ export type ProductUpdateManyMutationInput = {
 export type ProductUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -528,14 +643,19 @@ export type ProductOrderByRelationAggregateInput = {
 export type ProductCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  collectionId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   material?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
+  hasVariants?: Prisma.SortOrder
+  inquiryEnabled?: Prisma.SortOrder
+  inquiryMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -544,20 +664,26 @@ export type ProductCountOrderByAggregateInput = {
 
 export type ProductAvgOrderByAggregateInput = {
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
 }
 
 export type ProductMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  collectionId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   material?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
+  hasVariants?: Prisma.SortOrder
+  inquiryEnabled?: Prisma.SortOrder
+  inquiryMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -567,14 +693,19 @@ export type ProductMaxOrderByAggregateInput = {
 export type ProductMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   categoryId?: Prisma.SortOrder
+  collectionId?: Prisma.SortOrder
   sku?: Prisma.SortOrder
   name?: Prisma.SortOrder
   slug?: Prisma.SortOrder
   description?: Prisma.SortOrder
   material?: Prisma.SortOrder
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrder
   currency?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
+  hasVariants?: Prisma.SortOrder
+  inquiryEnabled?: Prisma.SortOrder
+  inquiryMessage?: Prisma.SortOrder
   status?: Prisma.SortOrder
   isFeatured?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
@@ -583,6 +714,7 @@ export type ProductMinOrderByAggregateInput = {
 
 export type ProductSumOrderByAggregateInput = {
   priceMinor?: Prisma.SortOrder
+  compareAtPriceMinor?: Prisma.SortOrder
   stockOnHand?: Prisma.SortOrder
 }
 
@@ -633,6 +765,48 @@ export type ProductUncheckedUpdateManyWithoutCategoryNestedInput = {
   deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
 }
 
+export type ProductCreateNestedManyWithoutCollectionInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput> | Prisma.ProductCreateWithoutCollectionInput[] | Prisma.ProductUncheckedCreateWithoutCollectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCollectionInput | Prisma.ProductCreateOrConnectWithoutCollectionInput[]
+  createMany?: Prisma.ProductCreateManyCollectionInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUncheckedCreateNestedManyWithoutCollectionInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput> | Prisma.ProductCreateWithoutCollectionInput[] | Prisma.ProductUncheckedCreateWithoutCollectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCollectionInput | Prisma.ProductCreateOrConnectWithoutCollectionInput[]
+  createMany?: Prisma.ProductCreateManyCollectionInputEnvelope
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+}
+
+export type ProductUpdateManyWithoutCollectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput> | Prisma.ProductCreateWithoutCollectionInput[] | Prisma.ProductUncheckedCreateWithoutCollectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCollectionInput | Prisma.ProductCreateOrConnectWithoutCollectionInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutCollectionInput | Prisma.ProductUpsertWithWhereUniqueWithoutCollectionInput[]
+  createMany?: Prisma.ProductCreateManyCollectionInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutCollectionInput | Prisma.ProductUpdateWithWhereUniqueWithoutCollectionInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutCollectionInput | Prisma.ProductUpdateManyWithWhereWithoutCollectionInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
+export type ProductUncheckedUpdateManyWithoutCollectionNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput> | Prisma.ProductCreateWithoutCollectionInput[] | Prisma.ProductUncheckedCreateWithoutCollectionInput[]
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutCollectionInput | Prisma.ProductCreateOrConnectWithoutCollectionInput[]
+  upsert?: Prisma.ProductUpsertWithWhereUniqueWithoutCollectionInput | Prisma.ProductUpsertWithWhereUniqueWithoutCollectionInput[]
+  createMany?: Prisma.ProductCreateManyCollectionInputEnvelope
+  set?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  disconnect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  delete?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  connect?: Prisma.ProductWhereUniqueInput | Prisma.ProductWhereUniqueInput[]
+  update?: Prisma.ProductUpdateWithWhereUniqueWithoutCollectionInput | Prisma.ProductUpdateWithWhereUniqueWithoutCollectionInput[]
+  updateMany?: Prisma.ProductUpdateManyWithWhereWithoutCollectionInput | Prisma.ProductUpdateManyWithWhereWithoutCollectionInput[]
+  deleteMany?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
+}
+
 export type EnumProductMaterialFieldUpdateOperationsInput = {
   set?: $Enums.ProductMaterial
 }
@@ -645,8 +819,44 @@ export type BigIntFieldUpdateOperationsInput = {
   divide?: bigint | number
 }
 
+export type NullableBigIntFieldUpdateOperationsInput = {
+  set?: bigint | number | null
+  increment?: bigint | number
+  decrement?: bigint | number
+  multiply?: bigint | number
+  divide?: bigint | number
+}
+
 export type EnumProductStatusFieldUpdateOperationsInput = {
   set?: $Enums.ProductStatus
+}
+
+export type ProductCreateNestedOneWithoutOptionsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutOptionsInput, Prisma.ProductUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOptionsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutOptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutOptionsInput, Prisma.ProductUncheckedCreateWithoutOptionsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutOptionsInput
+  upsert?: Prisma.ProductUpsertWithoutOptionsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutOptionsInput, Prisma.ProductUpdateWithoutOptionsInput>, Prisma.ProductUncheckedUpdateWithoutOptionsInput>
+}
+
+export type ProductCreateNestedOneWithoutVariantsInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutVariantsInput, Prisma.ProductUncheckedCreateWithoutVariantsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutVariantsInput
+  connect?: Prisma.ProductWhereUniqueInput
+}
+
+export type ProductUpdateOneRequiredWithoutVariantsNestedInput = {
+  create?: Prisma.XOR<Prisma.ProductCreateWithoutVariantsInput, Prisma.ProductUncheckedCreateWithoutVariantsInput>
+  connectOrCreate?: Prisma.ProductCreateOrConnectWithoutVariantsInput
+  upsert?: Prisma.ProductUpsertWithoutVariantsInput
+  connect?: Prisma.ProductWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.ProductUpdateToOneWithWhereWithoutVariantsInput, Prisma.ProductUpdateWithoutVariantsInput>, Prisma.ProductUncheckedUpdateWithoutVariantsInput>
 }
 
 export type ProductCreateNestedOneWithoutImagesInput = {
@@ -699,12 +909,19 @@ export type ProductCreateWithoutCategoryInput = {
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
@@ -712,18 +929,25 @@ export type ProductCreateWithoutCategoryInput = {
 
 export type ProductUncheckedCreateWithoutCategoryInput = {
   id?: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
@@ -761,18 +985,341 @@ export type ProductScalarWhereInput = {
   NOT?: Prisma.ProductScalarWhereInput | Prisma.ProductScalarWhereInput[]
   id?: Prisma.UuidFilter<"Product"> | string
   categoryId?: Prisma.UuidFilter<"Product"> | string
+  collectionId?: Prisma.UuidNullableFilter<"Product"> | string | null
   sku?: Prisma.StringFilter<"Product"> | string
   name?: Prisma.StringFilter<"Product"> | string
   slug?: Prisma.StringFilter<"Product"> | string
   description?: Prisma.StringFilter<"Product"> | string
   material?: Prisma.EnumProductMaterialFilter<"Product"> | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFilter<"Product"> | bigint | number
+  compareAtPriceMinor?: Prisma.BigIntNullableFilter<"Product"> | bigint | number | null
   currency?: Prisma.StringFilter<"Product"> | string
   stockOnHand?: Prisma.IntFilter<"Product"> | number
+  hasVariants?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryEnabled?: Prisma.BoolFilter<"Product"> | boolean
+  inquiryMessage?: Prisma.StringNullableFilter<"Product"> | string | null
   status?: Prisma.EnumProductStatusFilter<"Product"> | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFilter<"Product"> | boolean
   createdAt?: Prisma.DateTimeFilter<"Product"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Product"> | Date | string
+}
+
+export type ProductCreateWithoutCollectionInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutCollectionInput = {
+  id?: string
+  categoryId: string
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutCollectionInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput>
+}
+
+export type ProductCreateManyCollectionInputEnvelope = {
+  data: Prisma.ProductCreateManyCollectionInput | Prisma.ProductCreateManyCollectionInput[]
+  skipDuplicates?: boolean
+}
+
+export type ProductUpsertWithWhereUniqueWithoutCollectionInput = {
+  where: Prisma.ProductWhereUniqueInput
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutCollectionInput, Prisma.ProductUncheckedUpdateWithoutCollectionInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutCollectionInput, Prisma.ProductUncheckedCreateWithoutCollectionInput>
+}
+
+export type ProductUpdateWithWhereUniqueWithoutCollectionInput = {
+  where: Prisma.ProductWhereUniqueInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutCollectionInput, Prisma.ProductUncheckedUpdateWithoutCollectionInput>
+}
+
+export type ProductUpdateManyWithWhereWithoutCollectionInput = {
+  where: Prisma.ProductScalarWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateManyMutationInput, Prisma.ProductUncheckedUpdateManyWithoutCollectionInput>
+}
+
+export type ProductCreateWithoutOptionsInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutOptionsInput = {
+  id?: string
+  categoryId: string
+  collectionId?: string | null
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutOptionsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutOptionsInput, Prisma.ProductUncheckedCreateWithoutOptionsInput>
+}
+
+export type ProductUpsertWithoutOptionsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutOptionsInput, Prisma.ProductUncheckedUpdateWithoutOptionsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutOptionsInput, Prisma.ProductUncheckedCreateWithoutOptionsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutOptionsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutOptionsInput, Prisma.ProductUncheckedUpdateWithoutOptionsInput>
+}
+
+export type ProductUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutOptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductCreateWithoutVariantsInput = {
+  id?: string
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
+}
+
+export type ProductUncheckedCreateWithoutVariantsInput = {
+  id?: string
+  categoryId: string
+  collectionId?: string | null
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
+  orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
+}
+
+export type ProductCreateOrConnectWithoutVariantsInput = {
+  where: Prisma.ProductWhereUniqueInput
+  create: Prisma.XOR<Prisma.ProductCreateWithoutVariantsInput, Prisma.ProductUncheckedCreateWithoutVariantsInput>
+}
+
+export type ProductUpsertWithoutVariantsInput = {
+  update: Prisma.XOR<Prisma.ProductUpdateWithoutVariantsInput, Prisma.ProductUncheckedUpdateWithoutVariantsInput>
+  create: Prisma.XOR<Prisma.ProductCreateWithoutVariantsInput, Prisma.ProductUncheckedCreateWithoutVariantsInput>
+  where?: Prisma.ProductWhereInput
+}
+
+export type ProductUpdateToOneWithWhereWithoutVariantsInput = {
+  where?: Prisma.ProductWhereInput
+  data: Prisma.XOR<Prisma.ProductUpdateWithoutVariantsInput, Prisma.ProductUncheckedUpdateWithoutVariantsInput>
+}
+
+export type ProductUpdateWithoutVariantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutVariantsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateWithoutImagesInput = {
@@ -783,13 +1330,20 @@ export type ProductCreateWithoutImagesInput = {
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
 }
@@ -797,18 +1351,25 @@ export type ProductCreateWithoutImagesInput = {
 export type ProductUncheckedCreateWithoutImagesInput = {
   id?: string
   categoryId: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
 }
@@ -837,13 +1398,20 @@ export type ProductUpdateWithoutImagesInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
 }
@@ -851,18 +1419,25 @@ export type ProductUpdateWithoutImagesInput = {
 export type ProductUncheckedUpdateWithoutImagesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
 }
@@ -875,13 +1450,20 @@ export type ProductCreateWithoutOrderItemsInput = {
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementCreateNestedManyWithoutProductInput
 }
@@ -889,18 +1471,25 @@ export type ProductCreateWithoutOrderItemsInput = {
 export type ProductUncheckedCreateWithoutOrderItemsInput = {
   id?: string
   categoryId: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedCreateNestedManyWithoutProductInput
 }
@@ -929,13 +1518,20 @@ export type ProductUpdateWithoutOrderItemsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
 }
@@ -943,18 +1539,25 @@ export type ProductUpdateWithoutOrderItemsInput = {
 export type ProductUncheckedUpdateWithoutOrderItemsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
 }
@@ -967,13 +1570,20 @@ export type ProductCreateWithoutInventoryMovementsInput = {
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
   category: Prisma.CategoryCreateNestedOneWithoutProductsInput
+  collection?: Prisma.CollectionCreateNestedOneWithoutProductsInput
+  options?: Prisma.ProductOptionCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemCreateNestedManyWithoutProductInput
 }
@@ -981,18 +1591,25 @@ export type ProductCreateWithoutInventoryMovementsInput = {
 export type ProductUncheckedCreateWithoutInventoryMovementsInput = {
   id?: string
   categoryId: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
   updatedAt?: Date | string
+  options?: Prisma.ProductOptionUncheckedCreateNestedManyWithoutProductInput
+  variants?: Prisma.ProductVariantUncheckedCreateNestedManyWithoutProductInput
   images?: Prisma.ProductImageUncheckedCreateNestedManyWithoutProductInput
   orderItems?: Prisma.OrderItemUncheckedCreateNestedManyWithoutProductInput
 }
@@ -1021,13 +1638,20 @@ export type ProductUpdateWithoutInventoryMovementsInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
 }
@@ -1035,32 +1659,44 @@ export type ProductUpdateWithoutInventoryMovementsInput = {
 export type ProductUncheckedUpdateWithoutInventoryMovementsInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
 }
 
 export type ProductCreateManyCategoryInput = {
   id?: string
+  collectionId?: string | null
   sku: string
   name: string
   slug: string
   description: string
   material?: $Enums.ProductMaterial
   priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
   currency?: string
   stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
   status?: $Enums.ProductStatus
   isFeatured?: boolean
   createdAt?: Date | string
@@ -1075,12 +1711,19 @@ export type ProductUpdateWithoutCategoryInput = {
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  collection?: Prisma.CollectionUpdateOneWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
@@ -1088,18 +1731,25 @@ export type ProductUpdateWithoutCategoryInput = {
 
 export type ProductUncheckedUpdateWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
   images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
   orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
   inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
@@ -1107,14 +1757,113 @@ export type ProductUncheckedUpdateWithoutCategoryInput = {
 
 export type ProductUncheckedUpdateManyWithoutCategoryInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  collectionId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   sku?: Prisma.StringFieldUpdateOperationsInput | string
   name?: Prisma.StringFieldUpdateOperationsInput | string
   slug?: Prisma.StringFieldUpdateOperationsInput | string
   description?: Prisma.StringFieldUpdateOperationsInput | string
   material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
   priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
   currency?: Prisma.StringFieldUpdateOperationsInput | string
   stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type ProductCreateManyCollectionInput = {
+  id?: string
+  categoryId: string
+  sku: string
+  name: string
+  slug: string
+  description: string
+  material?: $Enums.ProductMaterial
+  priceMinor: bigint | number
+  compareAtPriceMinor?: bigint | number | null
+  currency?: string
+  stockOnHand?: number
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: string | null
+  status?: $Enums.ProductStatus
+  isFeatured?: boolean
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type ProductUpdateWithoutCollectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  category?: Prisma.CategoryUpdateOneRequiredWithoutProductsNestedInput
+  options?: Prisma.ProductOptionUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateWithoutCollectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
+  isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  options?: Prisma.ProductOptionUncheckedUpdateManyWithoutProductNestedInput
+  variants?: Prisma.ProductVariantUncheckedUpdateManyWithoutProductNestedInput
+  images?: Prisma.ProductImageUncheckedUpdateManyWithoutProductNestedInput
+  orderItems?: Prisma.OrderItemUncheckedUpdateManyWithoutProductNestedInput
+  inventoryMovements?: Prisma.InventoryMovementUncheckedUpdateManyWithoutProductNestedInput
+}
+
+export type ProductUncheckedUpdateManyWithoutCollectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  categoryId?: Prisma.StringFieldUpdateOperationsInput | string
+  sku?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  slug?: Prisma.StringFieldUpdateOperationsInput | string
+  description?: Prisma.StringFieldUpdateOperationsInput | string
+  material?: Prisma.EnumProductMaterialFieldUpdateOperationsInput | $Enums.ProductMaterial
+  priceMinor?: Prisma.BigIntFieldUpdateOperationsInput | bigint | number
+  compareAtPriceMinor?: Prisma.NullableBigIntFieldUpdateOperationsInput | bigint | number | null
+  currency?: Prisma.StringFieldUpdateOperationsInput | string
+  stockOnHand?: Prisma.IntFieldUpdateOperationsInput | number
+  hasVariants?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  inquiryMessage?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumProductStatusFieldUpdateOperationsInput | $Enums.ProductStatus
   isFeatured?: Prisma.BoolFieldUpdateOperationsInput | boolean
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
@@ -1127,12 +1876,16 @@ export type ProductUncheckedUpdateManyWithoutCategoryInput = {
  */
 
 export type ProductCountOutputType = {
+  options: number
+  variants: number
   images: number
   orderItems: number
   inventoryMovements: number
 }
 
 export type ProductCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  options?: boolean | ProductCountOutputTypeCountOptionsArgs
+  variants?: boolean | ProductCountOutputTypeCountVariantsArgs
   images?: boolean | ProductCountOutputTypeCountImagesArgs
   orderItems?: boolean | ProductCountOutputTypeCountOrderItemsArgs
   inventoryMovements?: boolean | ProductCountOutputTypeCountInventoryMovementsArgs
@@ -1146,6 +1899,20 @@ export type ProductCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Exte
    * Select specific fields to fetch from the ProductCountOutputType
    */
   select?: Prisma.ProductCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountOptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductOptionWhereInput
+}
+
+/**
+ * ProductCountOutputType without action
+ */
+export type ProductCountOutputTypeCountVariantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.ProductVariantWhereInput
 }
 
 /**
@@ -1173,19 +1940,27 @@ export type ProductCountOutputTypeCountInventoryMovementsArgs<ExtArgs extends ru
 export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   categoryId?: boolean
+  collectionId?: boolean
   sku?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
   material?: boolean
   priceMinor?: boolean
+  compareAtPriceMinor?: boolean
   currency?: boolean
   stockOnHand?: boolean
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: boolean
   status?: boolean
   isFeatured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
+  options?: boolean | Prisma.Product$optionsArgs<ExtArgs>
+  variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Product$inventoryMovementsArgs<ExtArgs>
@@ -1195,59 +1970,79 @@ export type ProductSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
 export type ProductSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   categoryId?: boolean
+  collectionId?: boolean
   sku?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
   material?: boolean
   priceMinor?: boolean
+  compareAtPriceMinor?: boolean
   currency?: boolean
   stockOnHand?: boolean
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: boolean
   status?: boolean
   isFeatured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   categoryId?: boolean
+  collectionId?: boolean
   sku?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
   material?: boolean
   priceMinor?: boolean
+  compareAtPriceMinor?: boolean
   currency?: boolean
   stockOnHand?: boolean
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: boolean
   status?: boolean
   isFeatured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
 }, ExtArgs["result"]["product"]>
 
 export type ProductSelectScalar = {
   id?: boolean
   categoryId?: boolean
+  collectionId?: boolean
   sku?: boolean
   name?: boolean
   slug?: boolean
   description?: boolean
   material?: boolean
   priceMinor?: boolean
+  compareAtPriceMinor?: boolean
   currency?: boolean
   stockOnHand?: boolean
+  hasVariants?: boolean
+  inquiryEnabled?: boolean
+  inquiryMessage?: boolean
   status?: boolean
   isFeatured?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "sku" | "name" | "slug" | "description" | "material" | "priceMinor" | "currency" | "stockOnHand" | "status" | "isFeatured" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
+export type ProductOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "categoryId" | "collectionId" | "sku" | "name" | "slug" | "description" | "material" | "priceMinor" | "compareAtPriceMinor" | "currency" | "stockOnHand" | "hasVariants" | "inquiryEnabled" | "inquiryMessage" | "status" | "isFeatured" | "createdAt" | "updatedAt", ExtArgs["result"]["product"]>
 export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
+  options?: boolean | Prisma.Product$optionsArgs<ExtArgs>
+  variants?: boolean | Prisma.Product$variantsArgs<ExtArgs>
   images?: boolean | Prisma.Product$imagesArgs<ExtArgs>
   orderItems?: boolean | Prisma.Product$orderItemsArgs<ExtArgs>
   inventoryMovements?: boolean | Prisma.Product$inventoryMovementsArgs<ExtArgs>
@@ -1255,15 +2050,20 @@ export type ProductInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs
 }
 export type ProductIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
 }
 export type ProductIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   category?: boolean | Prisma.CategoryDefaultArgs<ExtArgs>
+  collection?: boolean | Prisma.Product$collectionArgs<ExtArgs>
 }
 
 export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Product"
   objects: {
     category: Prisma.$CategoryPayload<ExtArgs>
+    collection: Prisma.$CollectionPayload<ExtArgs> | null
+    options: Prisma.$ProductOptionPayload<ExtArgs>[]
+    variants: Prisma.$ProductVariantPayload<ExtArgs>[]
     images: Prisma.$ProductImagePayload<ExtArgs>[]
     orderItems: Prisma.$OrderItemPayload<ExtArgs>[]
     inventoryMovements: Prisma.$InventoryMovementPayload<ExtArgs>[]
@@ -1271,14 +2071,25 @@ export type $ProductPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     categoryId: string
+    collectionId: string | null
     sku: string
     name: string
     slug: string
     description: string
     material: $Enums.ProductMaterial
+    /**
+     * Precio de venta si es simple; precio sugerido para nuevas combinaciones si tiene variantes.
+     */
     priceMinor: bigint
+    compareAtPriceMinor: bigint | null
     currency: string
+    /**
+     * Simple: stock vendible. Con variantes: unidades todavía sin asignar (no vendibles).
+     */
     stockOnHand: number
+    hasVariants: boolean
+    inquiryEnabled: boolean
+    inquiryMessage: string | null
     status: $Enums.ProductStatus
     isFeatured: boolean
     createdAt: Date
@@ -1678,6 +2489,9 @@ readonly fields: ProductFieldRefs;
 export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   category<T extends Prisma.CategoryDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.CategoryDefaultArgs<ExtArgs>>): Prisma.Prisma__CategoryClient<runtime.Types.Result.GetResult<Prisma.$CategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  collection<T extends Prisma.Product$collectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$collectionArgs<ExtArgs>>): Prisma.Prisma__CollectionClient<runtime.Types.Result.GetResult<Prisma.$CollectionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  options<T extends Prisma.Product$optionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$optionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductOptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  variants<T extends Prisma.Product$variantsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$variantsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductVariantPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   images<T extends Prisma.Product$imagesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$imagesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ProductImagePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   orderItems<T extends Prisma.Product$orderItemsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$orderItemsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$OrderItemPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   inventoryMovements<T extends Prisma.Product$inventoryMovementsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Product$inventoryMovementsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InventoryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1712,14 +2526,19 @@ export interface Prisma__ProductClient<T, Null = never, ExtArgs extends runtime.
 export interface ProductFieldRefs {
   readonly id: Prisma.FieldRef<"Product", 'String'>
   readonly categoryId: Prisma.FieldRef<"Product", 'String'>
+  readonly collectionId: Prisma.FieldRef<"Product", 'String'>
   readonly sku: Prisma.FieldRef<"Product", 'String'>
   readonly name: Prisma.FieldRef<"Product", 'String'>
   readonly slug: Prisma.FieldRef<"Product", 'String'>
   readonly description: Prisma.FieldRef<"Product", 'String'>
   readonly material: Prisma.FieldRef<"Product", 'ProductMaterial'>
   readonly priceMinor: Prisma.FieldRef<"Product", 'BigInt'>
+  readonly compareAtPriceMinor: Prisma.FieldRef<"Product", 'BigInt'>
   readonly currency: Prisma.FieldRef<"Product", 'String'>
   readonly stockOnHand: Prisma.FieldRef<"Product", 'Int'>
+  readonly hasVariants: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly inquiryEnabled: Prisma.FieldRef<"Product", 'Boolean'>
+  readonly inquiryMessage: Prisma.FieldRef<"Product", 'String'>
   readonly status: Prisma.FieldRef<"Product", 'ProductStatus'>
   readonly isFeatured: Prisma.FieldRef<"Product", 'Boolean'>
   readonly createdAt: Prisma.FieldRef<"Product", 'DateTime'>
@@ -2122,6 +2941,73 @@ export type ProductDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inter
    * Limit how many Products to delete.
    */
   limit?: number
+}
+
+/**
+ * Product.collection
+ */
+export type Product$collectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Collection
+   */
+  select?: Prisma.CollectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Collection
+   */
+  omit?: Prisma.CollectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.CollectionInclude<ExtArgs> | null
+  where?: Prisma.CollectionWhereInput
+}
+
+/**
+ * Product.options
+ */
+export type Product$optionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductOption
+   */
+  select?: Prisma.ProductOptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductOption
+   */
+  omit?: Prisma.ProductOptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductOptionInclude<ExtArgs> | null
+  where?: Prisma.ProductOptionWhereInput
+  orderBy?: Prisma.ProductOptionOrderByWithRelationInput | Prisma.ProductOptionOrderByWithRelationInput[]
+  cursor?: Prisma.ProductOptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductOptionScalarFieldEnum | Prisma.ProductOptionScalarFieldEnum[]
+}
+
+/**
+ * Product.variants
+ */
+export type Product$variantsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the ProductVariant
+   */
+  select?: Prisma.ProductVariantSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the ProductVariant
+   */
+  omit?: Prisma.ProductVariantOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.ProductVariantInclude<ExtArgs> | null
+  where?: Prisma.ProductVariantWhereInput
+  orderBy?: Prisma.ProductVariantOrderByWithRelationInput | Prisma.ProductVariantOrderByWithRelationInput[]
+  cursor?: Prisma.ProductVariantWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.ProductVariantScalarFieldEnum | Prisma.ProductVariantScalarFieldEnum[]
 }
 
 /**

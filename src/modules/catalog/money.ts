@@ -28,3 +28,15 @@ export function multiplyMinor(priceMinor: string, quantity: number) {
 export function sumMinor(values: string[]) {
   return values.reduce((total, value) => total + BigInt(value), 0n).toString();
 }
+
+/** Convierte lo que escribe una persona ("1350", "1350,50") a unidades menores; `null` si no es válido. */
+export function decimalInputToMinor(value: string) {
+  const match = /^(\d{1,13})(?:[.,](\d{1,2}))?$/.exec(value.trim());
+  if (!match) return null;
+  return (BigInt(match[1]) * 100n + BigInt((match[2] ?? "").padEnd(2, "0") || "0")).toString();
+}
+
+export function minorToInput(priceMinor: string) {
+  const minor = BigInt(priceMinor);
+  return minor % 100n ? minorToDecimalString(priceMinor) : (minor / 100n).toString();
+}

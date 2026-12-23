@@ -1,37 +1,26 @@
 "use client";
 
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { Search } from "lucide-react";
 
-import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
-function ProductSearch() {
-  const [query, setQuery] = useState("");
+function ProductSearch({ onSearch }: { onSearch?: () => void }) {
   const router = useRouter();
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const normalized = query.trim();
-    router.push(normalized ? `/catalogo?q=${encodeURIComponent(normalized)}` : "/catalogo");
+    const query = String(new FormData(event.currentTarget).get("q") ?? "").trim();
+    onSearch?.();
+    router.push(query ? `/catalogo?q=${encodeURIComponent(query)}` : "/catalogo");
   }
 
   return (
-    <form
-      role="search"
-      onSubmit={handleSubmit}
-      className="flex items-center gap-2 rounded-control border border-border bg-surface p-1.5 shadow-card"
-    >
-      <Search className="ml-3 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      <Input
-        value={query}
-        onChange={(event) => setQuery(event.target.value)}
-        className="h-11 border-0 bg-transparent px-1 shadow-none focus-visible:ring-0"
-        placeholder="¿Qué estás buscando?"
-        aria-label="Buscar productos"
-      />
-      <Button type="submit">Buscar</Button>
+    <form role="search" action="/catalogo" onSubmit={handleSubmit} className="relative">
+      <Input name="q" type="search" enterKeyHint="search" autoComplete="off" className="pr-14" placeholder="Anillo, cadena, dije…" aria-label="Buscar productos" />
+      <button className="absolute right-0 top-0 grid size-12 place-items-center" aria-label="Buscar">
+        <Search className="size-5 stroke-[1.4]" aria-hidden="true" />
+      </button>
     </form>
   );
 }

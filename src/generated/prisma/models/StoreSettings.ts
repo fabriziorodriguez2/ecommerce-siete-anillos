@@ -38,6 +38,9 @@ export type StoreSettingsMinAggregateOutputType = {
   id: number | null
   whatsappPhone: string | null
   whatsappIntro: string | null
+  announcementEnabled: boolean | null
+  announcementText: string | null
+  announcementHref: string | null
   updatedById: string | null
   updatedAt: Date | null
 }
@@ -46,6 +49,9 @@ export type StoreSettingsMaxAggregateOutputType = {
   id: number | null
   whatsappPhone: string | null
   whatsappIntro: string | null
+  announcementEnabled: boolean | null
+  announcementText: string | null
+  announcementHref: string | null
   updatedById: string | null
   updatedAt: Date | null
 }
@@ -54,6 +60,9 @@ export type StoreSettingsCountAggregateOutputType = {
   id: number
   whatsappPhone: number
   whatsappIntro: number
+  announcementEnabled: number
+  announcementText: number
+  announcementHref: number
   updatedById: number
   updatedAt: number
   _all: number
@@ -72,6 +81,9 @@ export type StoreSettingsMinAggregateInputType = {
   id?: true
   whatsappPhone?: true
   whatsappIntro?: true
+  announcementEnabled?: true
+  announcementText?: true
+  announcementHref?: true
   updatedById?: true
   updatedAt?: true
 }
@@ -80,6 +92,9 @@ export type StoreSettingsMaxAggregateInputType = {
   id?: true
   whatsappPhone?: true
   whatsappIntro?: true
+  announcementEnabled?: true
+  announcementText?: true
+  announcementHref?: true
   updatedById?: true
   updatedAt?: true
 }
@@ -88,6 +103,9 @@ export type StoreSettingsCountAggregateInputType = {
   id?: true
   whatsappPhone?: true
   whatsappIntro?: true
+  announcementEnabled?: true
+  announcementText?: true
+  announcementHref?: true
   updatedById?: true
   updatedAt?: true
   _all?: true
@@ -183,6 +201,9 @@ export type StoreSettingsGroupByOutputType = {
   id: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled: boolean
+  announcementText: string | null
+  announcementHref: string | null
   updatedById: string
   updatedAt: Date
   _count: StoreSettingsCountAggregateOutputType | null
@@ -214,6 +235,9 @@ export type StoreSettingsWhereInput = {
   id?: Prisma.IntFilter<"StoreSettings"> | number
   whatsappPhone?: Prisma.StringFilter<"StoreSettings"> | string
   whatsappIntro?: Prisma.StringFilter<"StoreSettings"> | string
+  announcementEnabled?: Prisma.BoolFilter<"StoreSettings"> | boolean
+  announcementText?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
+  announcementHref?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
   updatedById?: Prisma.UuidFilter<"StoreSettings"> | string
   updatedAt?: Prisma.DateTimeFilter<"StoreSettings"> | Date | string
   updatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -223,6 +247,9 @@ export type StoreSettingsOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   whatsappPhone?: Prisma.SortOrder
   whatsappIntro?: Prisma.SortOrder
+  announcementEnabled?: Prisma.SortOrder
+  announcementText?: Prisma.SortOrderInput | Prisma.SortOrder
+  announcementHref?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   updatedBy?: Prisma.UserOrderByWithRelationInput
@@ -235,6 +262,9 @@ export type StoreSettingsWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.StoreSettingsWhereInput | Prisma.StoreSettingsWhereInput[]
   whatsappPhone?: Prisma.StringFilter<"StoreSettings"> | string
   whatsappIntro?: Prisma.StringFilter<"StoreSettings"> | string
+  announcementEnabled?: Prisma.BoolFilter<"StoreSettings"> | boolean
+  announcementText?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
+  announcementHref?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
   updatedById?: Prisma.UuidFilter<"StoreSettings"> | string
   updatedAt?: Prisma.DateTimeFilter<"StoreSettings"> | Date | string
   updatedBy?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
@@ -244,6 +274,9 @@ export type StoreSettingsOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   whatsappPhone?: Prisma.SortOrder
   whatsappIntro?: Prisma.SortOrder
+  announcementEnabled?: Prisma.SortOrder
+  announcementText?: Prisma.SortOrderInput | Prisma.SortOrder
+  announcementHref?: Prisma.SortOrderInput | Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.StoreSettingsCountOrderByAggregateInput
@@ -260,6 +293,9 @@ export type StoreSettingsScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"StoreSettings"> | number
   whatsappPhone?: Prisma.StringWithAggregatesFilter<"StoreSettings"> | string
   whatsappIntro?: Prisma.StringWithAggregatesFilter<"StoreSettings"> | string
+  announcementEnabled?: Prisma.BoolWithAggregatesFilter<"StoreSettings"> | boolean
+  announcementText?: Prisma.StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
+  announcementHref?: Prisma.StringNullableWithAggregatesFilter<"StoreSettings"> | string | null
   updatedById?: Prisma.UuidWithAggregatesFilter<"StoreSettings"> | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"StoreSettings"> | Date | string
 }
@@ -268,6 +304,9 @@ export type StoreSettingsCreateInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedAt?: Date | string
   updatedBy: Prisma.UserCreateNestedOneWithoutSettingsUpdatesInput
 }
@@ -276,6 +315,9 @@ export type StoreSettingsUncheckedCreateInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedById: string
   updatedAt?: Date | string
 }
@@ -284,6 +326,9 @@ export type StoreSettingsUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedBy?: Prisma.UserUpdateOneRequiredWithoutSettingsUpdatesNestedInput
 }
@@ -292,6 +337,9 @@ export type StoreSettingsUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -300,6 +348,9 @@ export type StoreSettingsCreateManyInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedById: string
   updatedAt?: Date | string
 }
@@ -308,6 +359,9 @@ export type StoreSettingsUpdateManyMutationInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -315,6 +369,9 @@ export type StoreSettingsUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedById?: Prisma.StringFieldUpdateOperationsInput | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -333,6 +390,9 @@ export type StoreSettingsCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsappPhone?: Prisma.SortOrder
   whatsappIntro?: Prisma.SortOrder
+  announcementEnabled?: Prisma.SortOrder
+  announcementText?: Prisma.SortOrder
+  announcementHref?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -345,6 +405,9 @@ export type StoreSettingsMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsappPhone?: Prisma.SortOrder
   whatsappIntro?: Prisma.SortOrder
+  announcementEnabled?: Prisma.SortOrder
+  announcementText?: Prisma.SortOrder
+  announcementHref?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -353,6 +416,9 @@ export type StoreSettingsMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   whatsappPhone?: Prisma.SortOrder
   whatsappIntro?: Prisma.SortOrder
+  announcementEnabled?: Prisma.SortOrder
+  announcementText?: Prisma.SortOrder
+  announcementHref?: Prisma.SortOrder
   updatedById?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
@@ -407,6 +473,9 @@ export type StoreSettingsCreateWithoutUpdatedByInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedAt?: Date | string
 }
 
@@ -414,6 +483,9 @@ export type StoreSettingsUncheckedCreateWithoutUpdatedByInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedAt?: Date | string
 }
 
@@ -450,6 +522,9 @@ export type StoreSettingsScalarWhereInput = {
   id?: Prisma.IntFilter<"StoreSettings"> | number
   whatsappPhone?: Prisma.StringFilter<"StoreSettings"> | string
   whatsappIntro?: Prisma.StringFilter<"StoreSettings"> | string
+  announcementEnabled?: Prisma.BoolFilter<"StoreSettings"> | boolean
+  announcementText?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
+  announcementHref?: Prisma.StringNullableFilter<"StoreSettings"> | string | null
   updatedById?: Prisma.UuidFilter<"StoreSettings"> | string
   updatedAt?: Prisma.DateTimeFilter<"StoreSettings"> | Date | string
 }
@@ -458,6 +533,9 @@ export type StoreSettingsCreateManyUpdatedByInput = {
   id?: number
   whatsappPhone: string
   whatsappIntro: string
+  announcementEnabled?: boolean
+  announcementText?: string | null
+  announcementHref?: string | null
   updatedAt?: Date | string
 }
 
@@ -465,6 +543,9 @@ export type StoreSettingsUpdateWithoutUpdatedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -472,6 +553,9 @@ export type StoreSettingsUncheckedUpdateWithoutUpdatedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -479,6 +563,9 @@ export type StoreSettingsUncheckedUpdateManyWithoutUpdatedByInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   whatsappPhone?: Prisma.StringFieldUpdateOperationsInput | string
   whatsappIntro?: Prisma.StringFieldUpdateOperationsInput | string
+  announcementEnabled?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  announcementText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  announcementHref?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
@@ -488,6 +575,9 @@ export type StoreSettingsSelect<ExtArgs extends runtime.Types.Extensions.Interna
   id?: boolean
   whatsappPhone?: boolean
   whatsappIntro?: boolean
+  announcementEnabled?: boolean
+  announcementText?: boolean
+  announcementHref?: boolean
   updatedById?: boolean
   updatedAt?: boolean
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -497,6 +587,9 @@ export type StoreSettingsSelectCreateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   whatsappPhone?: boolean
   whatsappIntro?: boolean
+  announcementEnabled?: boolean
+  announcementText?: boolean
+  announcementHref?: boolean
   updatedById?: boolean
   updatedAt?: boolean
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -506,6 +599,9 @@ export type StoreSettingsSelectUpdateManyAndReturn<ExtArgs extends runtime.Types
   id?: boolean
   whatsappPhone?: boolean
   whatsappIntro?: boolean
+  announcementEnabled?: boolean
+  announcementText?: boolean
+  announcementHref?: boolean
   updatedById?: boolean
   updatedAt?: boolean
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
@@ -515,11 +611,14 @@ export type StoreSettingsSelectScalar = {
   id?: boolean
   whatsappPhone?: boolean
   whatsappIntro?: boolean
+  announcementEnabled?: boolean
+  announcementText?: boolean
+  announcementHref?: boolean
   updatedById?: boolean
   updatedAt?: boolean
 }
 
-export type StoreSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "whatsappPhone" | "whatsappIntro" | "updatedById" | "updatedAt", ExtArgs["result"]["storeSettings"]>
+export type StoreSettingsOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "whatsappPhone" | "whatsappIntro" | "announcementEnabled" | "announcementText" | "announcementHref" | "updatedById" | "updatedAt", ExtArgs["result"]["storeSettings"]>
 export type StoreSettingsInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   updatedBy?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
@@ -539,6 +638,9 @@ export type $StoreSettingsPayload<ExtArgs extends runtime.Types.Extensions.Inter
     id: number
     whatsappPhone: string
     whatsappIntro: string
+    announcementEnabled: boolean
+    announcementText: string | null
+    announcementHref: string | null
     updatedById: string
     updatedAt: Date
   }, ExtArgs["result"]["storeSettings"]>
@@ -968,6 +1070,9 @@ export interface StoreSettingsFieldRefs {
   readonly id: Prisma.FieldRef<"StoreSettings", 'Int'>
   readonly whatsappPhone: Prisma.FieldRef<"StoreSettings", 'String'>
   readonly whatsappIntro: Prisma.FieldRef<"StoreSettings", 'String'>
+  readonly announcementEnabled: Prisma.FieldRef<"StoreSettings", 'Boolean'>
+  readonly announcementText: Prisma.FieldRef<"StoreSettings", 'String'>
+  readonly announcementHref: Prisma.FieldRef<"StoreSettings", 'String'>
   readonly updatedById: Prisma.FieldRef<"StoreSettings", 'String'>
   readonly updatedAt: Prisma.FieldRef<"StoreSettings", 'DateTime'>
 }

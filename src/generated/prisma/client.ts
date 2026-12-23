@@ -24,7 +24,7 @@ export * as $Enums from './enums'
 export * from "./enums"
 /**
  * ## Prisma Client
- *
+ * 
  * Type-safe database client for TypeScript
  * @example
  * ```
@@ -34,7 +34,7 @@ export * from "./enums"
  * // Fetch zero or more Users
  * const users = await prisma.user.findMany()
  * ```
- *
+ * 
  * Read more in our [docs](https://pris.ly/d/client).
  */
 export const PrismaClient = $Class.getPrismaClientClass()
@@ -43,12 +43,12 @@ export { Prisma }
 
 /**
  * Model User
- *
+ * 
  */
 export type User = Prisma.UserModel
 /**
  * Model AdminAuditEvent
- *
+ * 
  */
 export type AdminAuditEvent = Prisma.AdminAuditEventModel
 /**
@@ -67,10 +67,40 @@ export type PublicThrottle = Prisma.PublicThrottleModel
  */
 export type Category = Prisma.CategoryModel
 /**
+ * Model Collection
+ * 
+ */
+export type Collection = Prisma.CollectionModel
+/**
  * Model Product
  * 
  */
 export type Product = Prisma.ProductModel
+/**
+ * Model ProductOption
+ * 
+ */
+export type ProductOption = Prisma.ProductOptionModel
+/**
+ * Model ProductOptionValue
+ * 
+ */
+export type ProductOptionValue = Prisma.ProductOptionValueModel
+/**
+ * Model ProductVariant
+ * 
+ */
+export type ProductVariant = Prisma.ProductVariantModel
+/**
+ * Model ProductVariantValue
+ * Las FK compuestas garantizan que variante, característica y valor pertenezcan al mismo producto.
+ */
+export type ProductVariantValue = Prisma.ProductVariantValueModel
+/**
+ * Model ProductVariantImage
+ * 
+ */
+export type ProductVariantImage = Prisma.ProductVariantImageModel
 /**
  * Model ProductImage
  * 
@@ -101,3 +131,13 @@ export type OrderStatusHistory = Prisma.OrderStatusHistoryModel
  * 
  */
 export type StoreSettings = Prisma.StoreSettingsModel
+/**
+ * Model SizeGuideSettings
+ * Guía de talles. Sin publicar no se muestran equivalencias ni calculadora.
+ */
+export type SizeGuideSettings = Prisma.SizeGuideSettingsModel
+/**
+ * Model RingSizeEquivalence
+ * Medidas en centésimas de milímetro para evitar coma flotante.
+ */
+export type RingSizeEquivalence = Prisma.RingSizeEquivalenceModel

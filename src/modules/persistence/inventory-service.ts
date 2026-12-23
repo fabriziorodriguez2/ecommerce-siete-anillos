@@ -8,6 +8,44 @@ import { inventoryAdjustmentSchema } from "@/modules/persistence/validation";
 
 class InsufficientStockError extends Error {}
 class ProductNotFoundError extends Error {}
+class VariantRequiredError extends Error {}
+
+type StockTarget = { productId: string; variantId?: string | null };
+
+/**
+ * Único punto que suma o resta stock. Cada unidad vive en un solo lugar: la variante, o el producto
+ * (simple, o saldo todavía sin asignar). Devuelve el saldo resultante, o `null` si no alcanza.
+ */
+async function changeStock(tx: Prisma.TransactionClient, { productId, variantId }: StockTarget, delta: number) {
+  const enough = delta < 0 ? { stockOnHand: { gte: -delta } } : {};
+  const data = { stockOnHand: { increment: delta } };
+  if (variantId) {
+    const updated = await tx.productVariant.updateMany({ where: { id: variantId, productId, archivedAt: null, ...enough }, data });
+    if (updated.count !== 1) return null;
+    return (await tx.productVariant.findUniqueOrThrow({ where: { id: variantId } })).stockOnHand;
+  }
+  const updated = await tx.product.updateMany({ where: { id: productId, ...enough }, data });
+  if (updated.count !== 1) return null;
+  return (await tx.product.findUniqueOrThrow({ where: { id: productId } })).stockOnHand;
+}
+
+function recordMovement(tx: Prisma.TransactionClient, data: Prisma.InventoryMovementUncheckedCreateInput) {
+  return tx.inventoryMovement.create({ data });
+}
+
+/** Traslada unidades entre el saldo sin asignar y una variante. Cantidad positiva: hacia la variante. */
+async function transferStock(
+  tx: Prisma.TransactionClient,
+  input: { productId: string; variantId: string; quantity: number; adminUserId: string; reason: string; idempotencyKey: string },
+) {
+  const { productId, variantId, quantity, reason } = input;
+  const common = { productId, userId: input.adminUserId, type: "STOCK_TRANSFER" as const, reason };
+  const productBalance = await changeStock(tx, { productId }, -quantity);
+  const variantBalance = await changeStock(tx, { productId, variantId }, quantity);
+  if (productBalance === null || variantBalance === null) throw new InsufficientStockError("No hay unidades suficientes para trasladar");
+  await recordMovement(tx, { ...common, quantityDelta: -quantity, balanceAfter: productBalance, idempotencyKey: `${input.idempotencyKey}:product` });
+  await recordMovement(tx, { ...common, variantId, quantityDelta: quantity, balanceAfter: variantBalance, idempotencyKey: input.idempotencyKey });
+}
 
 async function adjustInventory(input: unknown, adminUserId: string) {
   const adjustment = inventoryAdjustmentSchema.parse(input);
@@ -19,33 +57,27 @@ async function adjustInventory(input: unknown, adminUserId: string) {
         const existing = await tx.inventoryMovement.findUnique({ where: { idempotencyKey } });
         if (existing) return existing;
 
-        const updated = await tx.product.updateMany({
-          where: {
-            id: adjustment.productId,
-            ...(adjustment.quantityDelta < 0
-              ? { stockOnHand: { gte: -adjustment.quantityDelta } }
-              : {}),
-          },
-          data: { stockOnHand: { increment: adjustment.quantityDelta } },
+        const product = await tx.product.findUnique({
+          where: { id: adjustment.productId },
+          select: { hasVariants: true, variants: { where: { id: adjustment.variantId ?? undefined, archivedAt: null }, select: { id: true } } },
         });
-
-        if (updated.count === 0) {
-          const exists = await tx.product.count({ where: { id: adjustment.productId } });
-          if (exists === 0) throw new ProductNotFoundError("Producto inexistente");
-          throw new InsufficientStockError("El ajuste dejaría stock negativo");
+        if (!product || (adjustment.variantId && !product.variants.length)) throw new ProductNotFoundError("Producto inexistente");
+        // En un producto con variantes el saldo sin asignar sólo puede reducirse: lo nuevo entra por la variante.
+        if (product.hasVariants ? !adjustment.variantId && adjustment.quantityDelta > 0 : adjustment.variantId) {
+          throw new VariantRequiredError("Elegí la variante a ajustar");
         }
 
-        const product = await tx.product.findUniqueOrThrow({ where: { id: adjustment.productId } });
-        return tx.inventoryMovement.create({
-          data: {
-            productId: product.id,
-            userId: adminUserId,
-            type: "MANUAL_ADJUSTMENT",
-            quantityDelta: adjustment.quantityDelta,
-            balanceAfter: product.stockOnHand,
-            reason: adjustment.reason,
-            idempotencyKey,
-          },
+        const balanceAfter = await changeStock(tx, adjustment, adjustment.quantityDelta);
+        if (balanceAfter === null) throw new InsufficientStockError("El ajuste dejaría stock negativo");
+        return recordMovement(tx, {
+          productId: adjustment.productId,
+          variantId: adjustment.variantId,
+          userId: adminUserId,
+          type: "MANUAL_ADJUSTMENT",
+          quantityDelta: adjustment.quantityDelta,
+          balanceAfter,
+          reason: adjustment.reason,
+          idempotencyKey,
         });
       },
       { isolationLevel: Prisma.TransactionIsolationLevel.Serializable },
@@ -54,6 +86,7 @@ async function adjustInventory(input: unknown, adminUserId: string) {
   logger.info("inventory_adjustment_completed", {
     movementId: movement.id,
     productId: adjustment.productId,
+    variantId: adjustment.variantId,
     adminUserId,
     balanceAfter: movement.balanceAfter,
   });
@@ -91,4 +124,13 @@ async function recordOpeningBalance(
   });
 }
 
-export { adjustInventory, InsufficientStockError, ProductNotFoundError, recordOpeningBalance };
+export {
+  adjustInventory,
+  changeStock,
+  InsufficientStockError,
+  ProductNotFoundError,
+  recordMovement,
+  recordOpeningBalance,
+  transferStock,
+  VariantRequiredError,
+};
